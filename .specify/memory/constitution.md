@@ -1,50 +1,74 @@
-# [PROJECT_NAME] Constitution
-<!-- Example: Spec Constitution, TaskFlow Constitution, etc. -->
+# Конституция Elitvid
 
-## Core Principles
+Высший документ для нового кода сайта. При конфликте с другим правилом (AGENTS.md, docs, скилы)
+побеждает конституция. Карта текущей системы — `docs/ai/CONSTITUTION.md`; два файла не склеивать.
+Конкретные образцы и команды — `AGENTS.md` и `resources/views/AGENTS.md`.
 
-### [PRINCIPLE_1_NAME]
-<!-- Example: I. Library-First -->
-[PRINCIPLE_1_DESCRIPTION]
-<!-- Example: Every feature starts as a standalone library; Libraries must be self-contained, independently testable, documented; Clear purpose required - no organizational-only libraries -->
+## Основные принципы
 
-### [PRINCIPLE_2_NAME]
-<!-- Example: II. CLI Interface -->
-[PRINCIPLE_2_DESCRIPTION]
-<!-- Example: Every library exposes functionality via CLI; Text in/out protocol: stdin/args → stdout, errors → stderr; Support JSON + human-readable formats -->
+### I. Слои бэкенда (НЕОБСУЖДАЕМО)
+- Новый серверный код фичи идёт по слоям Controller → Form Request → DTO → Service → Repository.
+- Controller только принимает запрос и вызывает сервис с DTO; валидация — в Form Request,
+  данные собирает `toData()`. DTO без логики. Service выполняет сценарий и не обращается к
+  моделям и базе напрямую. Repository — единственный слой запросов.
+- Существующий код, который обходит слои, образцом для нового не служит.
 
-### [PRINCIPLE_3_NAME]
-<!-- Example: III. Test-First (NON-NEGOTIABLE) -->
-[PRINCIPLE_3_DESCRIPTION]
-<!-- Example: TDD mandatory: Tests written → User approved → Tests fail → Then implement; Red-Green-Refactor cycle strictly enforced -->
+Причина: одинаковое устройство позволяет менять и проверять фичи по отдельности.
 
-### [PRINCIPLE_4_NAME]
-<!-- Example: IV. Integration Testing -->
-[PRINCIPLE_4_DESCRIPTION]
-<!-- Example: Focus areas requiring integration tests: New library contract tests, Contract changes, Inter-service communication, Shared schemas -->
+### II. Правила предметной области — на бэкенде
+- Доступен ли товар, можно ли оформить заказ и любые подобные решения считает бэкенд.
+  Blade показывает готовое значение и не заводит второй источник истины.
+- Публичный сайт и админка отдают Blade. JSON — только там, где экран его уже ждёт.
+- Тексты и картинки, которые редактируются в админке, во вьюхи не хардкодятся.
 
-### [PRINCIPLE_5_NAME]
-<!-- Example: V. Observability, VI. Versioning & Breaking Changes, VII. Simplicity -->
-[PRINCIPLE_5_DESCRIPTION]
-<!-- Example: Text I/O ensures debuggability; Structured logging required; Or: MAJOR.MINOR.BUILD format; Or: Start simple, YAGNI principles -->
+### III. Зафиксированный стек и минимум зависимостей (НЕОБСУЖДАЕМО)
+- Версии PHP 8.5, Laravel 13 и установленных библиотек не меняются; `composer update` не запускается.
+- Новая библиотека (PHP или интерфейса) — только если без неё задачу не сделать, с обоснованием
+  в спецификации и в версии, совместимой с PHP 8.5.
+- Новый сборщик, фреймворк интерфейса или экран на React — только по спецификации.
 
-## [SECTION_2_NAME]
-<!-- Example: Additional Constraints, Security Requirements, Performance Standards, etc. -->
+### IV. Доступ по ролям — в маршрутах
+- Роли — `App\Enums\UserRole` (`admin`, `manager`, `viewer`). Доступ задаётся middleware в
+  `routes/web.php`: пишущие маршруты закрыты для `viewer`, удаление — только `admin`.
+- Скрытая кнопка или пункт меню не заменяет middleware.
 
-[SECTION_2_CONTENT]
-<!-- Example: Technology stack requirements, compliance standards, deployment policies, etc. -->
+### V. Самопроверка результата
+- Задача не готова без названной и пройденной проверки; рассказ «должно работать» проверкой не считается.
+- Бэкенд: `phpunit` в контейнере, на отдельной базе `elitvid_testing`; запуск — с разрешения владельца.
+- Вёрстка: затронутая страница открыта на 1440 и 320 px, горизонтальной прокрутки нет,
+  результат соответствует задаче и макету. Есть `quickstart.md` у спеки — сценарий пройден.
+- Изменения через админку записываются для повтора на проде.
 
-## [SECTION_3_NAME]
-<!-- Example: Development Workflow, Review Process, Quality Gates, etc. -->
+### VI. Ясность задачи — режим детектива
+- В пограничных и неоднозначных случаях агент ничего не решает за владельца: задаёт вопросы
+  по одному, пока задача не станет ясна, и пересказывает «как я понял».
+- Вопросы ради вопросов запрещены: задача ясна — выполнять. Пробелы не заполняются догадкой.
 
-[SECTION_3_CONTENT]
-<!-- Example: Code review requirements, testing gates, deployment approval process, etc. -->
+### VII. Самоподдерживающаяся документация
+- Документацию `docs/ai/` и `docs/human/` агент обновляет сам в каждой задаче, которая меняет
+  поведение сайта или админки, и по просьбе владельца. Значимые решения — `docs/ai/decisions/`.
+- Граф кода `docs/ai/graphify-out/` собран с текущего коммита.
+- Файлы правил и документации ≤ 150 строк; растёт — дробить и ставить ссылки.
 
-## Governance
-<!-- Example: Constitution supersedes all other practices; Amendments require documentation, approval, migration plan -->
+### VIII. Минимальность и читаемость
+- Меняются только файлы, нужные задаче; соседнее не чинится заодно.
+- Без абстракций, опций и кода «на будущее». В Service и Repository нет внутреннего метода с
+  одним вызывающим. Код понятен разработчику уровня middle.
 
-[GOVERNANCE_RULES]
-<!-- Example: All PRs/reviews must verify compliance; Complexity must be justified; Use [GUIDANCE_FILE] for runtime development guidance -->
+## Технологический стек
+- PHP 8.5, Laravel 13, Blade с серверным рендером; MariaDB, Redis, Nginx — в Docker.
+- Публичная часть — jQuery и Swiper; админка — jQuery, Bootstrap, TinyMCE. Тесты — PHPUnit.
+- Смена стека — только через запись решения в `docs/ai/decisions/` и согласие владельца.
 
-**Version**: [CONSTITUTION_VERSION] | **Ratified**: [RATIFICATION_DATE] | **Last Amended**: [LAST_AMENDED_DATE]
-<!-- Example: Version: 2.1.1 | Ratified: 2025-06-13 | Last Amended: 2025-07-16 -->
+## Процесс разработки
+- Изменение кода, миграций, конфигов или базы сайта — только через spec-kit:
+  specify → clarify → plan → tasks → implement. Ветка и папка спеки — `NNN-имя`.
+- Каждый план spec-kit проверяется на соответствие этой конституции.
+- Commit — только по просьбе владельца. `git push` — никогда.
+
+## Управление
+- Изменения конституции: предложение агента → согласие владельца → правка с повышением версии
+  (MAJOR — смена или удаление принципа, MINOR — новый принцип или раздел, PATCH — уточнение).
+- Соответствие проверяется в каждом `/speckit-plan` и перед «готово».
+
+**Version**: 1.0.0 | **Ratified**: 2026-12-03 | **Last Amended**: 2026-12-03
