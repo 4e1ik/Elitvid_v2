@@ -39,6 +39,15 @@ services:
             retries: 12
     redis:
         image: redis:latest
+    # Браузер для make test-frontend и make lighthouse; стенд внутри сети — http://web
+    playwright:
+        image: mcr.microsoft.com/playwright:v1.65.2-noble
+        profiles: [tools]
+        working_dir: /var/www/html
+        volumes:
+            - ./:/var/www/html
+        depends_on:
+            - web
 
 volumes:
     mysql_data:

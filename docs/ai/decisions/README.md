@@ -14,4 +14,4 @@
 ## Последствия
 ```
 
-Пока решений нет.
+- [0001](0001-proverki-v-konteinere-playwright.md) — проверки вёрстки в контейнере Playwright, адрес localhost:8080.

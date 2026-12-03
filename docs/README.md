@@ -10,6 +10,7 @@
 | [ai/SERVICE_MAP.md](ai/SERVICE_MAP.md) | ищешь модуль, маршрут, точку входа |
 | [ai/layers.md](ai/layers.md) | пишешь любой серверный код: правила слоёв и эталоны `ai/examples/` |
 | `ai/decisions/` | хочешь понять, почему сделано так; принимаешь значимое решение |
+| [routes.md](routes.md) | реестр маршрутов: метод, адрес, обработчик, доступ |
 | `ai/graphify-out/` | граф кода: `graphify query "<вопрос>" --graph docs/ai/graphify-out/graph.json` |
 | [../AGENTS.md](../AGENTS.md) | точка входа: процесс, «готово», граф |
 | [../app/AGENTS.md](../app/AGENTS.md) | правила бэкенда и проверка перед «готово» |

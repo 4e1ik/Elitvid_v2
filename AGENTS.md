@@ -14,9 +14,11 @@
 | `app/`, `routes/`, `database/`, `config/`, `tests/` | бэкенд | [app/AGENTS.md](app/AGENTS.md) |
 | `resources/views/`, `public/elitvid_assets/` | Blade, стили, скрипты | [resources/views/AGENTS.md](resources/views/AGENTS.md) |
 | `specs/<NNN-фича>/` | фичи spec-kit (spec, plan, tasks); ветка и папка — `NNN-имя` | раздел «Процесс» |
+| `tests/visual/` | Playwright-проверки вёрстки и Lighthouse (`make test-frontend`, `make lighthouse`) | [resources/views/AGENTS.md](resources/views/AGENTS.md) |
+| `docs/routes.md` | реестр маршрутов, сверяется тестом | [app/AGENTS.md](app/AGENTS.md) |
 | `docs/` | документация для агента (`docs/ai/`) и человека (`docs/human/`) | [docs/README.md](docs/README.md) |
 | `docs/superpowers/` | черновики обсуждений; в `specs/` не переносить | — |
-| `scripts/` | `init.sh`, проверки `check-docs.sh` и `stop-checks.sh` | — |
+| `scripts/` | `init.sh`, проверки `check-docs.sh`, `stop-checks.sh`, `npm-audit.mjs` | — |
 | `mcp-scripts/<сервер>/` | скрипты выгрузки из MCP и правок через админку | раздел «MCP» |
 | `open-questions.md` | неразрешённые вопросы по задачам | раздел «Общение» |
 | `admin-changes-prod.md`, `prod-uploads/` | что повторить на проде после правок через админку | раздел «Процесс» |
@@ -85,8 +87,11 @@
 ## Определение «готово»
 Задача не завершена, пока не выполнено всё, что к ней относится:
 - [ ] Правок кода сайта не было → в отчёте строка «Проверка: правок кода не было».
-- [ ] Правки были → «Проверка перед «готово»» из `app/AGENTS.md` и, для вёрстки,
-      из `resources/views/AGENTS.md` пройдена, результат в отчёте.
+- [ ] Тесты написаны до кода (вместе с тестами безопасности), `make test` зелёный.
+- [ ] `make lint` чистый, `make audit` без новых уязвимостей (подробно — `app/AGENTS.md`).
+- [ ] Затронута вёрстка → самопроверка из `resources/views/AGENTS.md` пройдена на 320 / 768 / 1440:
+      `make test-frontend` зелёный, скриншоты просмотрены, `make lighthouse` без ухудшений.
+- [ ] Сценарий задачи пройден руками на http://localhost:8080; результат каждой проверки — в отчёте.
 - [ ] Изменены только файлы, нужные задаче; чужие тесты не правились без записанной причины.
 - [ ] Документация `docs/ai/` и `docs/human/` обновлена по изменённому поведению.
 - [ ] `check-docs.sh` проходит, граф собран с текущего коммита.

@@ -1,0 +1,15 @@
+includes:
+    - vendor/larastan/larastan/extension.neon
+    - phpstan-baseline.neon
+
+parameters:
+    paths:
+        - app
+        - routes
+    # Уровень 6: типы нового кода. Старые ошибки — в phpstan-baseline.neon (руками не править,
+    # уменьшается при исправлении старого кода). Решение — specs/014-quality-checks/research.md, R1.
+    level: 6
+    excludePaths:
+        # Не подключён ни к одному маршруту; тип `Response|mixed` в PHP недопустим (non-ignorable,
+        # в базовую линию не берётся). Удалить или починить — вопрос в open-questions.md.
+        - app/Http/Controllers/Admin/Auth/ProfileController.php

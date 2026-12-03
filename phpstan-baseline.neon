@@ -1,0 +1,1639 @@
+parameters:
+	ignoreErrors:
+		-
+			message: '#^Comparison operation "\>" between int\<1, 10\> and 10 is always false\.$#'
+			identifier: greater.alwaysFalse
+			count: 1
+			path: app/Console/Commands/AnalyzeSitePerformance.php
+
+		-
+			message: '#^Method App\\Console\\Commands\\AnalyzeSitePerformance\:\:analyzeBasicMetrics\(\) return type has no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: app/Console/Commands/AnalyzeSitePerformance.php
+
+		-
+			message: '#^Method App\\Console\\Commands\\AnalyzeSitePerformance\:\:analyzeResources\(\) return type has no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: app/Console/Commands/AnalyzeSitePerformance.php
+
+		-
+			message: '#^Method App\\Console\\Commands\\AnalyzeSitePerformance\:\:displayBasicMetrics\(\) has parameter \$metrics with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: app/Console/Commands/AnalyzeSitePerformance.php
+
+		-
+			message: '#^Method App\\Console\\Commands\\AnalyzeSitePerformance\:\:displayRecommendations\(\) has parameter \$metrics with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: app/Console/Commands/AnalyzeSitePerformance.php
+
+		-
+			message: '#^Method App\\Console\\Commands\\AnalyzeSitePerformance\:\:displayResources\(\) has parameter \$resources with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: app/Console/Commands/AnalyzeSitePerformance.php
+
+		-
+			message: '#^Method App\\Console\\Commands\\AnalyzeSitePerformance\:\:handle\(\) has no return type specified\.$#'
+			identifier: missingType.return
+			count: 1
+			path: app/Console/Commands/AnalyzeSitePerformance.php
+
+		-
+			message: '#^Method App\\Console\\Commands\\ConvertImagesToWebP\:\:convertImagesTable\(\) has parameter \$errorDetails with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: app/Console/Commands/ConvertImagesToWebP.php
+
+		-
+			message: '#^Method App\\Console\\Commands\\ConvertImagesToWebP\:\:convertImagesTable\(\) return type has no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: app/Console/Commands/ConvertImagesToWebP.php
+
+		-
+			message: '#^Method App\\Console\\Commands\\ConvertImagesToWebP\:\:convertStaticImagesTable\(\) has parameter \$errorDetails with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: app/Console/Commands/ConvertImagesToWebP.php
+
+		-
+			message: '#^Method App\\Console\\Commands\\ConvertImagesToWebP\:\:convertStaticImagesTable\(\) return type has no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: app/Console/Commands/ConvertImagesToWebP.php
+
+		-
+			message: '#^Method App\\Console\\Commands\\ConvertImagesToWebP\:\:handle\(\) has no return type specified\.$#'
+			identifier: missingType.return
+			count: 1
+			path: app/Console/Commands/ConvertImagesToWebP.php
+
+		-
+			message: '#^Right side of && is always true\.$#'
+			identifier: booleanAnd.rightAlwaysTrue
+			count: 1
+			path: app/Console/Commands/ConvertImagesToWebP.php
+
+		-
+			message: '#^Method App\\Console\\Commands\\MigrateOldProductsData\:\:handle\(\) has no return type specified\.$#'
+			identifier: missingType.return
+			count: 1
+			path: app/Console/Commands/MigrateOldProductsData.php
+
+		-
+			message: '#^Method App\\Console\\Commands\\MigrateOldProductsData\:\:migrateBenchImages\(\) has parameter \$productMapping with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: app/Console/Commands/MigrateOldProductsData.php
+
+		-
+			message: '#^Method App\\Console\\Commands\\MigrateOldProductsData\:\:migrateBenchProducts\(\) return type has no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: app/Console/Commands/MigrateOldProductsData.php
+
+		-
+			message: '#^Method App\\Console\\Commands\\MigrateOldProductsData\:\:migratePotImages\(\) has parameter \$productMapping with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: app/Console/Commands/MigrateOldProductsData.php
+
+		-
+			message: '#^Method App\\Console\\Commands\\MigrateOldProductsData\:\:migratePotProducts\(\) return type has no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: app/Console/Commands/MigrateOldProductsData.php
+
+		-
+			message: '#^Method App\\Helpers\\GenerateUniqueNameHelper\:\:generateUniqueName\(\) has no return type specified\.$#'
+			identifier: missingType.return
+			count: 1
+			path: app/Helpers/GenerateUniqueNameHelper.php
+
+		-
+			message: '#^Method App\\Helpers\\WebResponse\:\:error\(\) has no return type specified\.$#'
+			identifier: missingType.return
+			count: 1
+			path: app/Helpers/WebResponse.php
+
+		-
+			message: '#^Method App\\Helpers\\WebResponse\:\:success\(\) has no return type specified\.$#'
+			identifier: missingType.return
+			count: 1
+			path: app/Helpers/WebResponse.php
+
+		-
+			message: '#^Method App\\Helpers\\WebResponse\:\:success\(\) has parameter \$response with no type specified\.$#'
+			identifier: missingType.parameter
+			count: 1
+			path: app/Helpers/WebResponse.php
+
+		-
+			message: '#^Function save_image\(\) has no return type specified\.$#'
+			identifier: missingType.return
+			count: 1
+			path: app/Helpers/save_image.php
+
+		-
+			message: '#^Function save_image\(\) has parameter \$file with no type specified\.$#'
+			identifier: missingType.parameter
+			count: 1
+			path: app/Helpers/save_image.php
+
+		-
+			message: '#^Function save_image\(\) has parameter \$image with no type specified\.$#'
+			identifier: missingType.parameter
+			count: 1
+			path: app/Helpers/save_image.php
+
+		-
+			message: '#^Method App\\Http\\Controllers\\Admin\\AdminController\:\:create\(\) has no return type specified\.$#'
+			identifier: missingType.return
+			count: 1
+			path: app/Http/Controllers/Admin/AdminController.php
+
+		-
+			message: '#^Method App\\Http\\Controllers\\Admin\\AdminController\:\:create\(\) has parameter \$route with no type specified\.$#'
+			identifier: missingType.parameter
+			count: 1
+			path: app/Http/Controllers/Admin/AdminController.php
+
+		-
+			message: '#^Method App\\Http\\Controllers\\Admin\\AdminController\:\:index\(\) has no return type specified\.$#'
+			identifier: missingType.return
+			count: 1
+			path: app/Http/Controllers/Admin/AdminController.php
+
+		-
+			message: '#^Method App\\Http\\Controllers\\Admin\\AdminController\:\:static_images\(\) has no return type specified\.$#'
+			identifier: missingType.return
+			count: 1
+			path: app/Http/Controllers/Admin/AdminController.php
+
+		-
+			message: '#^Method App\\Http\\Controllers\\Admin\\AdminController\:\:static_images\(\) has parameter \$page with no type specified\.$#'
+			identifier: missingType.parameter
+			count: 1
+			path: app/Http/Controllers/Admin/AdminController.php
+
+		-
+			message: '#^Relation ''imageable'' is not found in App\\Models\\Image model\.$#'
+			identifier: larastan.relationExistence
+			count: 1
+			path: app/Http/Controllers/Admin/AdminController.php
+
+		-
+			message: '#^Method App\\Http\\Controllers\\Admin\\Auth\\LoginController\:\:index\(\) has no return type specified\.$#'
+			identifier: missingType.return
+			count: 1
+			path: app/Http/Controllers/Admin/Auth/LoginController.php
+
+		-
+			message: '#^Method App\\Http\\Controllers\\Admin\\Auth\\LoginController\:\:login\(\) has no return type specified\.$#'
+			identifier: missingType.return
+			count: 1
+			path: app/Http/Controllers/Admin/Auth/LoginController.php
+
+		-
+			message: '#^Method App\\Http\\Controllers\\Admin\\Auth\\LoginController\:\:logout\(\) has no return type specified\.$#'
+			identifier: missingType.return
+			count: 1
+			path: app/Http/Controllers/Admin/Auth/LoginController.php
+
+		-
+			message: '#^If condition is always true\.$#'
+			identifier: if.alwaysTrue
+			count: 1
+			path: app/Http/Controllers/Admin/Auth/RegisterController.php
+
+		-
+			message: '#^Method App\\Http\\Controllers\\Admin\\Auth\\RegisterController\:\:index\(\) has no return type specified\.$#'
+			identifier: missingType.return
+			count: 1
+			path: app/Http/Controllers/Admin/Auth/RegisterController.php
+
+		-
+			message: '#^Method App\\Http\\Controllers\\Admin\\Auth\\RegisterController\:\:registration\(\) has no return type specified\.$#'
+			identifier: missingType.return
+			count: 1
+			path: app/Http/Controllers/Admin/Auth/RegisterController.php
+
+		-
+			message: '#^Method App\\Http\\Controllers\\Admin\\BenchController\:\:lines\(\) has no return type specified\.$#'
+			identifier: missingType.return
+			count: 1
+			path: app/Http/Controllers/Admin/BenchController.php
+
+		-
+			message: '#^Method App\\Http\\Controllers\\Admin\\BenchController\:\:solo\(\) has no return type specified\.$#'
+			identifier: missingType.return
+			count: 1
+			path: app/Http/Controllers/Admin/BenchController.php
+
+		-
+			message: '#^Method App\\Http\\Controllers\\Admin\\BenchController\:\:stones\(\) has no return type specified\.$#'
+			identifier: missingType.return
+			count: 1
+			path: app/Http/Controllers/Admin/BenchController.php
+
+		-
+			message: '#^Method App\\Http\\Controllers\\Admin\\BenchController\:\:street_furniture\(\) has no return type specified\.$#'
+			identifier: missingType.return
+			count: 1
+			path: app/Http/Controllers/Admin/BenchController.php
+
+		-
+			message: '#^Method App\\Http\\Controllers\\Admin\\BenchController\:\:verona\(\) has no return type specified\.$#'
+			identifier: missingType.return
+			count: 1
+			path: app/Http/Controllers/Admin/BenchController.php
+
+		-
+			message: '#^Method App\\Http\\Controllers\\Admin\\BlogController\:\:create\(\) has no return type specified\.$#'
+			identifier: missingType.return
+			count: 1
+			path: app/Http/Controllers/Admin/BlogController.php
+
+		-
+			message: '#^Method App\\Http\\Controllers\\Admin\\BlogController\:\:destroy\(\) has no return type specified\.$#'
+			identifier: missingType.return
+			count: 1
+			path: app/Http/Controllers/Admin/BlogController.php
+
+		-
+			message: '#^Method App\\Http\\Controllers\\Admin\\BlogController\:\:edit\(\) has no return type specified\.$#'
+			identifier: missingType.return
+			count: 1
+			path: app/Http/Controllers/Admin/BlogController.php
+
+		-
+			message: '#^Method App\\Http\\Controllers\\Admin\\BlogController\:\:index\(\) has no return type specified\.$#'
+			identifier: missingType.return
+			count: 1
+			path: app/Http/Controllers/Admin/BlogController.php
+
+		-
+			message: '#^Method App\\Http\\Controllers\\Admin\\BlogController\:\:show\(\) has no return type specified\.$#'
+			identifier: missingType.return
+			count: 1
+			path: app/Http/Controllers/Admin/BlogController.php
+
+		-
+			message: '#^Method App\\Http\\Controllers\\Admin\\BlogController\:\:store\(\) has no return type specified\.$#'
+			identifier: missingType.return
+			count: 1
+			path: app/Http/Controllers/Admin/BlogController.php
+
+		-
+			message: '#^Method App\\Http\\Controllers\\Admin\\BlogController\:\:update\(\) has no return type specified\.$#'
+			identifier: missingType.return
+			count: 1
+			path: app/Http/Controllers/Admin/BlogController.php
+
+		-
+			message: '#^Method App\\Http\\Controllers\\Admin\\ImageController\:\:destroy\(\) has no return type specified\.$#'
+			identifier: missingType.return
+			count: 1
+			path: app/Http/Controllers/Admin/ImageController.php
+
+		-
+			message: '#^Method App\\Http\\Controllers\\Admin\\ImageController\:\:update\(\) has no return type specified\.$#'
+			identifier: missingType.return
+			count: 1
+			path: app/Http/Controllers/Admin/ImageController.php
+
+		-
+			message: '#^Method App\\Http\\Controllers\\Admin\\MailController\:\:index\(\) has no return type specified\.$#'
+			identifier: missingType.return
+			count: 1
+			path: app/Http/Controllers/Admin/MailController.php
+
+		-
+			message: '#^Method App\\Http\\Controllers\\Admin\\OrderController\:\:export\(\) has no return type specified\.$#'
+			identifier: missingType.return
+			count: 1
+			path: app/Http/Controllers/Admin/OrderController.php
+
+		-
+			message: '#^Method App\\Http\\Controllers\\Admin\\OrderController\:\:index\(\) has no return type specified\.$#'
+			identifier: missingType.return
+			count: 1
+			path: app/Http/Controllers/Admin/OrderController.php
+
+		-
+			message: '#^Access to an undefined property App\\Models\\PageContent\:\:\$pageName\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Http/Controllers/Admin/PageContentController.php
+
+		-
+			message: '#^Method App\\Http\\Controllers\\Admin\\PageContentController\:\:edit\(\) has no return type specified\.$#'
+			identifier: missingType.return
+			count: 1
+			path: app/Http/Controllers/Admin/PageContentController.php
+
+		-
+			message: '#^Method App\\Http\\Controllers\\Admin\\PageContentController\:\:index\(\) has no return type specified\.$#'
+			identifier: missingType.return
+			count: 1
+			path: app/Http/Controllers/Admin/PageContentController.php
+
+		-
+			message: '#^Method App\\Http\\Controllers\\Admin\\PageContentController\:\:update\(\) has no return type specified\.$#'
+			identifier: missingType.return
+			count: 1
+			path: app/Http/Controllers/Admin/PageContentController.php
+
+		-
+			message: '#^Method App\\Http\\Controllers\\Admin\\PotController\:\:round_pots\(\) has no return type specified\.$#'
+			identifier: missingType.return
+			count: 1
+			path: app/Http/Controllers/Admin/PotController.php
+
+		-
+			message: '#^Method App\\Http\\Controllers\\Admin\\PotController\:\:square_rectangular_pots\(\) has no return type specified\.$#'
+			identifier: missingType.return
+			count: 1
+			path: app/Http/Controllers/Admin/PotController.php
+
+		-
+			message: '#^Method App\\Http\\Controllers\\Admin\\ProductController\:\:destroy\(\) has no return type specified\.$#'
+			identifier: missingType.return
+			count: 1
+			path: app/Http/Controllers/Admin/ProductController.php
+
+		-
+			message: '#^Method App\\Http\\Controllers\\Admin\\ProductController\:\:edit\(\) has no return type specified\.$#'
+			identifier: missingType.return
+			count: 1
+			path: app/Http/Controllers/Admin/ProductController.php
+
+		-
+			message: '#^Method App\\Http\\Controllers\\Admin\\ProductController\:\:store\(\) has no return type specified\.$#'
+			identifier: missingType.return
+			count: 1
+			path: app/Http/Controllers/Admin/ProductController.php
+
+		-
+			message: '#^Method App\\Http\\Controllers\\Admin\\ProductController\:\:update\(\) has no return type specified\.$#'
+			identifier: missingType.return
+			count: 1
+			path: app/Http/Controllers/Admin/ProductController.php
+
+		-
+			message: '#^Relation ''bench'' is not found in App\\Models\\Product model\.$#'
+			identifier: larastan.relationExistence
+			count: 1
+			path: app/Http/Controllers/Admin/ProductController.php
+
+		-
+			message: '#^Relation ''images'' is not found in App\\Models\\Product model\.$#'
+			identifier: larastan.relationExistence
+			count: 1
+			path: app/Http/Controllers/Admin/ProductController.php
+
+		-
+			message: '#^Relation ''pot'' is not found in App\\Models\\Product model\.$#'
+			identifier: larastan.relationExistence
+			count: 1
+			path: app/Http/Controllers/Admin/ProductController.php
+
+		-
+			message: '#^Relation ''urn'' is not found in App\\Models\\Product model\.$#'
+			identifier: larastan.relationExistence
+			count: 1
+			path: app/Http/Controllers/Admin/ProductController.php
+
+		-
+			message: '#^Variable \$route on left side of \?\? always exists and is not nullable\.$#'
+			identifier: nullCoalesce.variable
+			count: 3
+			path: app/Http/Controllers/Admin/ProductController.php
+
+		-
+			message: '#^Method App\\Http\\Controllers\\Admin\\StaticImagesController\:\:update\(\) has no return type specified\.$#'
+			identifier: missingType.return
+			count: 1
+			path: app/Http/Controllers/Admin/StaticImagesController.php
+
+		-
+			message: '#^Method App\\Http\\Controllers\\Admin\\StaticPageController\:\:create\(\) has no return type specified\.$#'
+			identifier: missingType.return
+			count: 1
+			path: app/Http/Controllers/Admin/StaticPageController.php
+
+		-
+			message: '#^Method App\\Http\\Controllers\\Admin\\StaticPageController\:\:destroy\(\) has no return type specified\.$#'
+			identifier: missingType.return
+			count: 1
+			path: app/Http/Controllers/Admin/StaticPageController.php
+
+		-
+			message: '#^Method App\\Http\\Controllers\\Admin\\StaticPageController\:\:edit\(\) has no return type specified\.$#'
+			identifier: missingType.return
+			count: 1
+			path: app/Http/Controllers/Admin/StaticPageController.php
+
+		-
+			message: '#^Method App\\Http\\Controllers\\Admin\\StaticPageController\:\:index\(\) has no return type specified\.$#'
+			identifier: missingType.return
+			count: 1
+			path: app/Http/Controllers/Admin/StaticPageController.php
+
+		-
+			message: '#^Method App\\Http\\Controllers\\Admin\\StaticPageController\:\:store\(\) has no return type specified\.$#'
+			identifier: missingType.return
+			count: 1
+			path: app/Http/Controllers/Admin/StaticPageController.php
+
+		-
+			message: '#^Method App\\Http\\Controllers\\Admin\\StaticPageController\:\:update\(\) has no return type specified\.$#'
+			identifier: missingType.return
+			count: 1
+			path: app/Http/Controllers/Admin/StaticPageController.php
+
+		-
+			message: '#^Method App\\Http\\Controllers\\Admin\\UrnController\:\:index\(\) has no return type specified\.$#'
+			identifier: missingType.return
+			count: 1
+			path: app/Http/Controllers/Admin/UrnController.php
+
+		-
+			message: '#^Method App\\Http\\Controllers\\Admin\\UserController\:\:create\(\) has no return type specified\.$#'
+			identifier: missingType.return
+			count: 1
+			path: app/Http/Controllers/Admin/UserController.php
+
+		-
+			message: '#^Method App\\Http\\Controllers\\Admin\\UserController\:\:destroy\(\) has no return type specified\.$#'
+			identifier: missingType.return
+			count: 1
+			path: app/Http/Controllers/Admin/UserController.php
+
+		-
+			message: '#^Method App\\Http\\Controllers\\Admin\\UserController\:\:edit\(\) has no return type specified\.$#'
+			identifier: missingType.return
+			count: 1
+			path: app/Http/Controllers/Admin/UserController.php
+
+		-
+			message: '#^Method App\\Http\\Controllers\\Admin\\UserController\:\:index\(\) has no return type specified\.$#'
+			identifier: missingType.return
+			count: 1
+			path: app/Http/Controllers/Admin/UserController.php
+
+		-
+			message: '#^Method App\\Http\\Controllers\\Admin\\UserController\:\:store\(\) has no return type specified\.$#'
+			identifier: missingType.return
+			count: 1
+			path: app/Http/Controllers/Admin/UserController.php
+
+		-
+			message: '#^Method App\\Http\\Controllers\\Admin\\UserController\:\:update\(\) has no return type specified\.$#'
+			identifier: missingType.return
+			count: 1
+			path: app/Http/Controllers/Admin/UserController.php
+
+		-
+			message: '#^Access to an undefined property App\\Models\\Product\:\:\$bench\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Http/Controllers/BenchController.php
+
+		-
+			message: '#^Method App\\Http\\Controllers\\BenchController\:\:benches\(\) has no return type specified\.$#'
+			identifier: missingType.return
+			count: 1
+			path: app/Http/Controllers/BenchController.php
+
+		-
+			message: '#^Method App\\Http\\Controllers\\BenchController\:\:lines_benches\(\) has no return type specified\.$#'
+			identifier: missingType.return
+			count: 1
+			path: app/Http/Controllers/BenchController.php
+
+		-
+			message: '#^Method App\\Http\\Controllers\\BenchController\:\:show_bench_product\(\) has no return type specified\.$#'
+			identifier: missingType.return
+			count: 1
+			path: app/Http/Controllers/BenchController.php
+
+		-
+			message: '#^Method App\\Http\\Controllers\\BenchController\:\:solo_benches\(\) has no return type specified\.$#'
+			identifier: missingType.return
+			count: 1
+			path: app/Http/Controllers/BenchController.php
+
+		-
+			message: '#^Method App\\Http\\Controllers\\BenchController\:\:stones_benches\(\) has no return type specified\.$#'
+			identifier: missingType.return
+			count: 1
+			path: app/Http/Controllers/BenchController.php
+
+		-
+			message: '#^Method App\\Http\\Controllers\\BenchController\:\:street_furniture_product\(\) has no return type specified\.$#'
+			identifier: missingType.return
+			count: 1
+			path: app/Http/Controllers/BenchController.php
+
+		-
+			message: '#^Method App\\Http\\Controllers\\BenchController\:\:verona_benches\(\) has no return type specified\.$#'
+			identifier: missingType.return
+			count: 1
+			path: app/Http/Controllers/BenchController.php
+
+		-
+			message: '#^Relation ''bench'' is not found in App\\Models\\Product model\.$#'
+			identifier: larastan.relationExistence
+			count: 10
+			path: app/Http/Controllers/BenchController.php
+
+		-
+			message: '#^Relation ''gallery_images'' is not found in App\\Models\\Gallery model\.$#'
+			identifier: larastan.relationExistence
+			count: 1
+			path: app/Http/Controllers/BenchController.php
+
+		-
+			message: '#^Relation ''images'' is not found in App\\Models\\Product model\.$#'
+			identifier: larastan.relationExistence
+			count: 6
+			path: app/Http/Controllers/BenchController.php
+
+		-
+			message: '#^Using nullsafe property access "\?\-\>meta_description" on left side of \?\? is unnecessary\. Use \-\> instead\.$#'
+			identifier: nullsafe.neverNull
+			count: 1
+			path: app/Http/Controllers/BenchController.php
+
+		-
+			message: '#^Using nullsafe property access "\?\-\>meta_title" on left side of \?\? is unnecessary\. Use \-\> instead\.$#'
+			identifier: nullsafe.neverNull
+			count: 1
+			path: app/Http/Controllers/BenchController.php
+
+		-
+			message: '#^Method App\\Http\\Controllers\\BollardsAndFencingController\:\:bollards_and_fencing\(\) has no return type specified\.$#'
+			identifier: missingType.return
+			count: 1
+			path: app/Http/Controllers/BollardsAndFencingController.php
+
+		-
+			message: '#^Method App\\Http\\Controllers\\CartController\:\:add\(\) has no return type specified\.$#'
+			identifier: missingType.return
+			count: 1
+			path: app/Http/Controllers/CartController.php
+
+		-
+			message: '#^Method App\\Http\\Controllers\\CartController\:\:clear\(\) has no return type specified\.$#'
+			identifier: missingType.return
+			count: 1
+			path: app/Http/Controllers/CartController.php
+
+		-
+			message: '#^Method App\\Http\\Controllers\\CartController\:\:place\(\) has no return type specified\.$#'
+			identifier: missingType.return
+			count: 1
+			path: app/Http/Controllers/CartController.php
+
+		-
+			message: '#^Method App\\Http\\Controllers\\CartController\:\:show\(\) has no return type specified\.$#'
+			identifier: missingType.return
+			count: 1
+			path: app/Http/Controllers/CartController.php
+
+		-
+			message: '#^Method App\\Http\\Controllers\\CartController\:\:update\(\) has no return type specified\.$#'
+			identifier: missingType.return
+			count: 1
+			path: app/Http/Controllers/CartController.php
+
+		-
+			message: '#^Method App\\Http\\Controllers\\MailAttachmentController\:\:show\(\) has no return type specified\.$#'
+			identifier: missingType.return
+			count: 1
+			path: app/Http/Controllers/MailAttachmentController.php
+
+		-
+			message: '#^Method App\\Http\\Controllers\\MailController\:\:send\(\) has no return type specified\.$#'
+			identifier: missingType.return
+			count: 1
+			path: app/Http/Controllers/MailController.php
+
+		-
+			message: '#^Method App\\Http\\Controllers\\MainController\:\:blog_posts\(\) has no return type specified\.$#'
+			identifier: missingType.return
+			count: 1
+			path: app/Http/Controllers/MainController.php
+
+		-
+			message: '#^Method App\\Http\\Controllers\\MainController\:\:decorations\(\) has no return type specified\.$#'
+			identifier: missingType.return
+			count: 1
+			path: app/Http/Controllers/MainController.php
+
+		-
+			message: '#^Method App\\Http\\Controllers\\MainController\:\:directions\(\) has no return type specified\.$#'
+			identifier: missingType.return
+			count: 1
+			path: app/Http/Controllers/MainController.php
+
+		-
+			message: '#^Method App\\Http\\Controllers\\MainController\:\:flowerbeds\(\) has no return type specified\.$#'
+			identifier: missingType.return
+			count: 1
+			path: app/Http/Controllers/MainController.php
+
+		-
+			message: '#^Method App\\Http\\Controllers\\MainController\:\:index\(\) has no return type specified\.$#'
+			identifier: missingType.return
+			count: 1
+			path: app/Http/Controllers/MainController.php
+
+		-
+			message: '#^Method App\\Http\\Controllers\\MainController\:\:show_blog_post\(\) has no return type specified\.$#'
+			identifier: missingType.return
+			count: 1
+			path: app/Http/Controllers/MainController.php
+
+		-
+			message: '#^Method App\\Http\\Controllers\\MainController\:\:sitemap\(\) has no return type specified\.$#'
+			identifier: missingType.return
+			count: 1
+			path: app/Http/Controllers/MainController.php
+
+		-
+			message: '#^Method App\\Http\\Controllers\\MainController\:\:test\(\) has no return type specified\.$#'
+			identifier: missingType.return
+			count: 1
+			path: app/Http/Controllers/MainController.php
+
+		-
+			message: '#^Using nullsafe property access "\?\-\>category_description" on left side of \?\? is unnecessary\. Use \-\> instead\.$#'
+			identifier: nullsafe.neverNull
+			count: 1
+			path: app/Http/Controllers/MainController.php
+
+		-
+			message: '#^Access to an undefined property App\\Models\\Product\:\:\$pot\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Http/Controllers/PotController.php
+
+		-
+			message: '#^Method App\\Http\\Controllers\\PotController\:\:pots\(\) has no return type specified\.$#'
+			identifier: missingType.return
+			count: 1
+			path: app/Http/Controllers/PotController.php
+
+		-
+			message: '#^Method App\\Http\\Controllers\\PotController\:\:round_pots\(\) has no return type specified\.$#'
+			identifier: missingType.return
+			count: 1
+			path: app/Http/Controllers/PotController.php
+
+		-
+			message: '#^Method App\\Http\\Controllers\\PotController\:\:show_pot_product\(\) has no return type specified\.$#'
+			identifier: missingType.return
+			count: 1
+			path: app/Http/Controllers/PotController.php
+
+		-
+			message: '#^Method App\\Http\\Controllers\\PotController\:\:square_rectangular_pots\(\) has no return type specified\.$#'
+			identifier: missingType.return
+			count: 1
+			path: app/Http/Controllers/PotController.php
+
+		-
+			message: '#^Relation ''gallery_images'' is not found in App\\Models\\Gallery model\.$#'
+			identifier: larastan.relationExistence
+			count: 1
+			path: app/Http/Controllers/PotController.php
+
+		-
+			message: '#^Relation ''images'' is not found in App\\Models\\Product model\.$#'
+			identifier: larastan.relationExistence
+			count: 4
+			path: app/Http/Controllers/PotController.php
+
+		-
+			message: '#^Relation ''pot'' is not found in App\\Models\\Product model\.$#'
+			identifier: larastan.relationExistence
+			count: 6
+			path: app/Http/Controllers/PotController.php
+
+		-
+			message: '#^Using nullsafe property access "\?\-\>meta_description" on left side of \?\? is unnecessary\. Use \-\> instead\.$#'
+			identifier: nullsafe.neverNull
+			count: 1
+			path: app/Http/Controllers/PotController.php
+
+		-
+			message: '#^Using nullsafe property access "\?\-\>meta_title" on left side of \?\? is unnecessary\. Use \-\> instead\.$#'
+			identifier: nullsafe.neverNull
+			count: 1
+			path: app/Http/Controllers/PotController.php
+
+		-
+			message: '#^Access to an undefined property App\\Models\\Product\:\:\$bench\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Http/Controllers/SitemapController.php
+
+		-
+			message: '#^Access to an undefined property App\\Models\\Product\:\:\$pot\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Http/Controllers/SitemapController.php
+
+		-
+			message: '#^Method App\\Http\\Controllers\\SitemapController\:\:generateSitemap\(\) has no return type specified\.$#'
+			identifier: missingType.return
+			count: 1
+			path: app/Http/Controllers/SitemapController.php
+
+		-
+			message: '#^Method App\\Http\\Controllers\\SitemapController\:\:generateSitemap\(\) has parameter \$urls with no type specified\.$#'
+			identifier: missingType.parameter
+			count: 1
+			path: app/Http/Controllers/SitemapController.php
+
+		-
+			message: '#^Method App\\Http\\Controllers\\SitemapController\:\:index\(\) has no return type specified\.$#'
+			identifier: missingType.return
+			count: 1
+			path: app/Http/Controllers/SitemapController.php
+
+		-
+			message: '#^Relation ''bench'' is not found in App\\Models\\Product model\.$#'
+			identifier: larastan.relationExistence
+			count: 1
+			path: app/Http/Controllers/SitemapController.php
+
+		-
+			message: '#^Relation ''pot'' is not found in App\\Models\\Product model\.$#'
+			identifier: larastan.relationExistence
+			count: 1
+			path: app/Http/Controllers/SitemapController.php
+
+		-
+			message: '#^Method App\\Http\\Controllers\\StaticPagesController\:\:index\(\) has no return type specified\.$#'
+			identifier: missingType.return
+			count: 1
+			path: app/Http/Controllers/StaticPagesController.php
+
+		-
+			message: '#^Method App\\Http\\Controllers\\UrnController\:\:show_urn_product\(\) has no return type specified\.$#'
+			identifier: missingType.return
+			count: 1
+			path: app/Http/Controllers/UrnController.php
+
+		-
+			message: '#^Method App\\Http\\Controllers\\UrnController\:\:urns\(\) has no return type specified\.$#'
+			identifier: missingType.return
+			count: 1
+			path: app/Http/Controllers/UrnController.php
+
+		-
+			message: '#^Method App\\Http\\Middleware\\DenyRolesMiddleware\:\:handle\(\) has no return type specified\.$#'
+			identifier: missingType.return
+			count: 1
+			path: app/Http/Middleware/DenyRolesMiddleware.php
+
+		-
+			message: '#^Method App\\Http\\Middleware\\DenyRolesMiddleware\:\:handle\(\) has parameter \$roles with no type specified\.$#'
+			identifier: missingType.parameter
+			count: 1
+			path: app/Http/Middleware/DenyRolesMiddleware.php
+
+		-
+			message: '#^Method App\\Http\\Middleware\\RoleAccessMiddleware\:\:handle\(\) has no return type specified\.$#'
+			identifier: missingType.return
+			count: 1
+			path: app/Http/Middleware/RoleAccessMiddleware.php
+
+		-
+			message: '#^Method App\\Http\\Middleware\\RoleAccessMiddleware\:\:handle\(\) has parameter \$roles with no type specified\.$#'
+			identifier: missingType.parameter
+			count: 1
+			path: app/Http/Middleware/RoleAccessMiddleware.php
+
+		-
+			message: '#^Method App\\Http\\Requests\\AddToCartRequest\:\:rules\(\) return type has no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: app/Http/Requests/AddToCartRequest.php
+
+		-
+			message: '#^Method App\\Http\\Requests\\Auth\\LoginRequest\:\:rules\(\) return type has no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: app/Http/Requests/Auth/LoginRequest.php
+
+		-
+			message: '#^Method App\\Http\\Requests\\CreateProductRequest\:\:messages\(\) return type has no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: app/Http/Requests/CreateProductRequest.php
+
+		-
+			message: '#^Method App\\Http\\Requests\\CreateProductRequest\:\:rules\(\) return type has no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: app/Http/Requests/CreateProductRequest.php
+
+		-
+			message: '#^Method App\\Http\\Requests\\CreateStaticPageRequest\:\:rules\(\) return type has no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: app/Http/Requests/CreateStaticPageRequest.php
+
+		-
+			message: '#^Method App\\Http\\Requests\\ImageRequest\:\:rules\(\) return type has no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: app/Http/Requests/ImageRequest.php
+
+		-
+			message: '#^Method App\\Http\\Requests\\OrderFilterRequest\:\:rules\(\) return type has no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: app/Http/Requests/OrderFilterRequest.php
+
+		-
+			message: '#^Method App\\Http\\Requests\\PlaceOrderRequest\:\:rules\(\) return type has no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: app/Http/Requests/PlaceOrderRequest.php
+
+		-
+			message: '#^Method App\\Http\\Requests\\ProfileUpdateRequest\:\:rules\(\) return type has no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: app/Http/Requests/ProfileUpdateRequest.php
+
+		-
+			message: '#^Method App\\Http\\Requests\\UpdateCartRequest\:\:rules\(\) return type has no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: app/Http/Requests/UpdateCartRequest.php
+
+		-
+			message: '#^Method App\\Http\\Requests\\UpdateImageRequest\:\:messages\(\) return type has no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: app/Http/Requests/UpdateImageRequest.php
+
+		-
+			message: '#^Method App\\Http\\Requests\\UpdateImageRequest\:\:rules\(\) return type has no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: app/Http/Requests/UpdateImageRequest.php
+
+		-
+			message: '#^Method App\\Http\\Requests\\UpdatePageContentRequest\:\:rules\(\) return type has no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: app/Http/Requests/UpdatePageContentRequest.php
+
+		-
+			message: '#^Method App\\Http\\Requests\\UpdateProductRequest\:\:messages\(\) return type has no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: app/Http/Requests/UpdateProductRequest.php
+
+		-
+			message: '#^Method App\\Http\\Requests\\UpdateProductRequest\:\:rules\(\) return type has no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: app/Http/Requests/UpdateProductRequest.php
+
+		-
+			message: '#^Method App\\Http\\Requests\\UpdateProductRequest\:\:withValidator\(\) has no return type specified\.$#'
+			identifier: missingType.return
+			count: 1
+			path: app/Http/Requests/UpdateProductRequest.php
+
+		-
+			message: '#^Method App\\Http\\Requests\\UpdateProductRequest\:\:withValidator\(\) has parameter \$validator with no type specified\.$#'
+			identifier: missingType.parameter
+			count: 1
+			path: app/Http/Requests/UpdateProductRequest.php
+
+		-
+			message: '#^Parameter \#1 \$array \(array\<int, Illuminate\\Http\\UploadedFile\>\) to function array_filter does not contain falsy values, the array will always stay the same\.$#'
+			identifier: arrayFilter.same
+			count: 1
+			path: app/Http/Requests/UpdateProductRequest.php
+
+		-
+			message: '#^Method App\\Http\\Requests\\UpdateStaticPageRequest\:\:rules\(\) return type has no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: app/Http/Requests/UpdateStaticPageRequest.php
+
+		-
+			message: '#^Method App\\Http\\Requests\\UserRequest\:\:rules\(\) return type has no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: app/Http/Requests/UserRequest.php
+
+		-
+			message: '#^Method App\\Mail\\FeedbackMail\:\:__construct\(\) has parameter \$data with no type specified\.$#'
+			identifier: missingType.parameter
+			count: 1
+			path: app/Mail/FeedbackMail.php
+
+		-
+			message: '#^Property App\\Mail\\FeedbackMail\:\:\$data has no type specified\.$#'
+			identifier: missingType.property
+			count: 1
+			path: app/Mail/FeedbackMail.php
+
+		-
+			message: '#^Method App\\Models\\Bench\:\:product\(\) has no return type specified\.$#'
+			identifier: missingType.return
+			count: 1
+			path: app/Models/Bench.php
+
+		-
+			message: '#^Class App\\Models\\BenchImage uses generic trait Illuminate\\Database\\Eloquent\\Factories\\HasFactory but does not specify its types\: TFactory$#'
+			identifier: missingType.generics
+			count: 1
+			path: app/Models/BenchImage.php
+
+		-
+			message: '#^Class App\\Models\\BenchProduct uses generic trait Illuminate\\Database\\Eloquent\\Factories\\HasFactory but does not specify its types\: TFactory$#'
+			identifier: missingType.generics
+			count: 1
+			path: app/Models/BenchProduct.php
+
+		-
+			message: '#^Method App\\Models\\BenchProduct\:\:bench_images\(\) has no return type specified\.$#'
+			identifier: missingType.return
+			count: 1
+			path: app/Models/BenchProduct.php
+
+		-
+			message: '#^Class App\\Models\\Blog uses generic trait Illuminate\\Database\\Eloquent\\Factories\\HasFactory but does not specify its types\: TFactory$#'
+			identifier: missingType.generics
+			count: 1
+			path: app/Models/Blog.php
+
+		-
+			message: '#^Method App\\Models\\Blog\:\:getMainImageAttribute\(\) has no return type specified\.$#'
+			identifier: missingType.return
+			count: 1
+			path: app/Models/Blog.php
+
+		-
+			message: '#^Method App\\Models\\Blog\:\:getMainImageAttribute\(\) has parameter \$value with no type specified\.$#'
+			identifier: missingType.parameter
+			count: 1
+			path: app/Models/Blog.php
+
+		-
+			message: '#^Method App\\Models\\Blog\:\:images\(\) has no return type specified\.$#'
+			identifier: missingType.return
+			count: 1
+			path: app/Models/Blog.php
+
+		-
+			message: '#^Class App\\Models\\Gallery uses generic trait Illuminate\\Database\\Eloquent\\Factories\\HasFactory but does not specify its types\: TFactory$#'
+			identifier: missingType.generics
+			count: 1
+			path: app/Models/Gallery.php
+
+		-
+			message: '#^Method App\\Models\\Gallery\:\:galleriable\(\) has no return type specified\.$#'
+			identifier: missingType.return
+			count: 1
+			path: app/Models/Gallery.php
+
+		-
+			message: '#^Method App\\Models\\Gallery\:\:gallery_images\(\) has no return type specified\.$#'
+			identifier: missingType.return
+			count: 1
+			path: app/Models/Gallery.php
+
+		-
+			message: '#^Method App\\Models\\Gallery\:\:images\(\) has no return type specified\.$#'
+			identifier: missingType.return
+			count: 1
+			path: app/Models/Gallery.php
+
+		-
+			message: '#^Class App\\Models\\GalleryImage uses generic trait Illuminate\\Database\\Eloquent\\Factories\\HasFactory but does not specify its types\: TFactory$#'
+			identifier: missingType.generics
+			count: 1
+			path: app/Models/GalleryImage.php
+
+		-
+			message: '#^Method App\\Models\\Image\:\:imageable\(\) has no return type specified\.$#'
+			identifier: missingType.return
+			count: 1
+			path: app/Models/Image.php
+
+		-
+			message: '#^Class App\\Models\\Login uses generic trait Illuminate\\Database\\Eloquent\\Factories\\HasFactory but does not specify its types\: TFactory$#'
+			identifier: missingType.generics
+			count: 1
+			path: app/Models/Login.php
+
+		-
+			message: '#^Method App\\Models\\Order\:\:items\(\) return type with generic class Illuminate\\Database\\Eloquent\\Relations\\HasMany does not specify its types\: TRelatedModel, TDeclaringModel$#'
+			identifier: missingType.generics
+			count: 1
+			path: app/Models/Order.php
+
+		-
+			message: '#^Method App\\Models\\OrderItem\:\:order\(\) return type with generic class Illuminate\\Database\\Eloquent\\Relations\\BelongsTo does not specify its types\: TRelatedModel, TDeclaringModel$#'
+			identifier: missingType.generics
+			count: 1
+			path: app/Models/OrderItem.php
+
+		-
+			message: '#^Class App\\Models\\PageContent uses generic trait Illuminate\\Database\\Eloquent\\Factories\\HasFactory but does not specify its types\: TFactory$#'
+			identifier: missingType.generics
+			count: 1
+			path: app/Models/PageContent.php
+
+		-
+			message: '#^Method App\\Models\\PageContent\:\:gallery\(\) has no return type specified\.$#'
+			identifier: missingType.return
+			count: 1
+			path: app/Models/PageContent.php
+
+		-
+			message: '#^Method App\\Models\\PageContent\:\:getGalleryTypeByPage\(\) is unused\.$#'
+			identifier: method.unused
+			count: 1
+			path: app/Models/PageContent.php
+
+		-
+			message: '#^Method App\\Models\\Pot\:\:product\(\) has no return type specified\.$#'
+			identifier: missingType.return
+			count: 1
+			path: app/Models/Pot.php
+
+		-
+			message: '#^Class App\\Models\\PotImage uses generic trait Illuminate\\Database\\Eloquent\\Factories\\HasFactory but does not specify its types\: TFactory$#'
+			identifier: missingType.generics
+			count: 1
+			path: app/Models/PotImage.php
+
+		-
+			message: '#^Class App\\Models\\PotProduct uses generic trait Illuminate\\Database\\Eloquent\\Factories\\HasFactory but does not specify its types\: TFactory$#'
+			identifier: missingType.generics
+			count: 1
+			path: app/Models/PotProduct.php
+
+		-
+			message: '#^Method App\\Models\\PotProduct\:\:pot_images\(\) has no return type specified\.$#'
+			identifier: missingType.return
+			count: 1
+			path: app/Models/PotProduct.php
+
+		-
+			message: '#^Access to an undefined property App\\Models\\Product\:\:\$images\.$#'
+			identifier: property.notFound
+			count: 2
+			path: app/Models/Product.php
+
+		-
+			message: '#^Method App\\Models\\Product\:\:bench\(\) has no return type specified\.$#'
+			identifier: missingType.return
+			count: 1
+			path: app/Models/Product.php
+
+		-
+			message: '#^Method App\\Models\\Product\:\:images\(\) has no return type specified\.$#'
+			identifier: missingType.return
+			count: 1
+			path: app/Models/Product.php
+
+		-
+			message: '#^Method App\\Models\\Product\:\:pot\(\) has no return type specified\.$#'
+			identifier: missingType.return
+			count: 1
+			path: app/Models/Product.php
+
+		-
+			message: '#^Method App\\Models\\Product\:\:urn\(\) has no return type specified\.$#'
+			identifier: missingType.return
+			count: 1
+			path: app/Models/Product.php
+
+		-
+			message: '#^Class App\\Models\\Register uses generic trait Illuminate\\Database\\Eloquent\\Factories\\HasFactory but does not specify its types\: TFactory$#'
+			identifier: missingType.generics
+			count: 1
+			path: app/Models/Register.php
+
+		-
+			message: '#^Class App\\Models\\StaticImages uses generic trait Illuminate\\Database\\Eloquent\\Factories\\HasFactory but does not specify its types\: TFactory$#'
+			identifier: missingType.generics
+			count: 1
+			path: app/Models/StaticImages.php
+
+		-
+			message: '#^Method App\\Models\\StaticPage\:\:gallery\(\) has no return type specified\.$#'
+			identifier: missingType.return
+			count: 1
+			path: app/Models/StaticPage.php
+
+		-
+			message: '#^Method App\\Models\\StaticPage\:\:images\(\) has no return type specified\.$#'
+			identifier: missingType.return
+			count: 1
+			path: app/Models/StaticPage.php
+
+		-
+			message: '#^Method App\\Models\\Urn\:\:product\(\) has no return type specified\.$#'
+			identifier: missingType.return
+			count: 1
+			path: app/Models/Urn.php
+
+		-
+			message: '#^Class App\\Models\\User uses generic trait Illuminate\\Database\\Eloquent\\Factories\\HasFactory but does not specify its types\: TFactory$#'
+			identifier: missingType.generics
+			count: 1
+			path: app/Models/User.php
+
+		-
+			message: '#^PHPDoc type array\<int, string\> of property App\\Models\\User\:\:\$fillable is not covariant with PHPDoc type list\<string\> of overridden property Illuminate\\Database\\Eloquent\\Model\:\:\$fillable\.$#'
+			identifier: property.phpDocType
+			count: 1
+			path: app/Models/User.php
+
+		-
+			message: '#^PHPDoc type array\<int, string\> of property App\\Models\\User\:\:\$hidden is not covariant with PHPDoc type list\<string\> of overridden property Illuminate\\Database\\Eloquent\\Model\:\:\$hidden\.$#'
+			identifier: property.phpDocType
+			count: 1
+			path: app/Models/User.php
+
+		-
+			message: '#^Method App\\Repositories\\Admin\\BenchRepository\:\:getBenches\(\) has no return type specified\.$#'
+			identifier: missingType.return
+			count: 1
+			path: app/Repositories/Admin/BenchRepository.php
+
+		-
+			message: '#^Relation ''bench'' is not found in App\\Models\\Product model\.$#'
+			identifier: larastan.relationExistence
+			count: 2
+			path: app/Repositories/Admin/BenchRepository.php
+
+		-
+			message: '#^Method App\\Repositories\\Admin\\MailRepository\:\:getAll\(\) has no return type specified\.$#'
+			identifier: missingType.return
+			count: 1
+			path: app/Repositories/Admin/MailRepository.php
+
+		-
+			message: '#^Method App\\Repositories\\Admin\\PageContentRepository\:\:getAllPages\(\) has no return type specified\.$#'
+			identifier: missingType.return
+			count: 1
+			path: app/Repositories/Admin/PageContentRepository.php
+
+		-
+			message: '#^Method App\\Repositories\\Admin\\PageContentRepository\:\:getPageContentById\(\) has no return type specified\.$#'
+			identifier: missingType.return
+			count: 1
+			path: app/Repositories/Admin/PageContentRepository.php
+
+		-
+			message: '#^Method App\\Repositories\\Admin\\PageContentRepository\:\:getPageContentById\(\) has parameter \$id with no type specified\.$#'
+			identifier: missingType.parameter
+			count: 1
+			path: app/Repositories/Admin/PageContentRepository.php
+
+		-
+			message: '#^Relation ''gallery'' is not found in App\\Models\\PageContent model\.$#'
+			identifier: larastan.relationExistence
+			count: 2
+			path: app/Repositories/Admin/PageContentRepository.php
+
+		-
+			message: '#^Method App\\Repositories\\Admin\\PotRepository\:\:getPots\(\) has no return type specified\.$#'
+			identifier: missingType.return
+			count: 1
+			path: app/Repositories/Admin/PotRepository.php
+
+		-
+			message: '#^Relation ''pot'' is not found in App\\Models\\Product model\.$#'
+			identifier: larastan.relationExistence
+			count: 2
+			path: app/Repositories/Admin/PotRepository.php
+
+		-
+			message: '#^Method App\\Repositories\\Admin\\StaticPageRepository\:\:getAll\(\) has no return type specified\.$#'
+			identifier: missingType.return
+			count: 1
+			path: app/Repositories/Admin/StaticPageRepository.php
+
+		-
+			message: '#^Method App\\Repositories\\Admin\\StaticPageRepository\:\:getById\(\) has no return type specified\.$#'
+			identifier: missingType.return
+			count: 1
+			path: app/Repositories/Admin/StaticPageRepository.php
+
+		-
+			message: '#^Method App\\Repositories\\Admin\\StaticPageRepository\:\:getBySlug\(\) has no return type specified\.$#'
+			identifier: missingType.return
+			count: 1
+			path: app/Repositories/Admin/StaticPageRepository.php
+
+		-
+			message: '#^Relation ''gallery'' is not found in App\\Models\\StaticPage model\.$#'
+			identifier: larastan.relationExistence
+			count: 3
+			path: app/Repositories/Admin/StaticPageRepository.php
+
+		-
+			message: '#^Relation ''images'' is not found in App\\Models\\StaticPage model\.$#'
+			identifier: larastan.relationExistence
+			count: 3
+			path: app/Repositories/Admin/StaticPageRepository.php
+
+		-
+			message: '#^Method App\\Repositories\\Admin\\UrnRepository\:\:all\(\) return type with generic class Illuminate\\Database\\Eloquent\\Collection does not specify its types\: TKey, TModel$#'
+			identifier: missingType.generics
+			count: 1
+			path: app/Repositories/Admin/UrnRepository.php
+
+		-
+			message: '#^Relation ''urn'' is not found in App\\Models\\Product model\.$#'
+			identifier: larastan.relationExistence
+			count: 1
+			path: app/Repositories/Admin/UrnRepository.php
+
+		-
+			message: '#^Method App\\Repositories\\Admin\\UserRepository\:\:create\(\) has no return type specified\.$#'
+			identifier: missingType.return
+			count: 1
+			path: app/Repositories/Admin/UserRepository.php
+
+		-
+			message: '#^Method App\\Repositories\\Admin\\UserRepository\:\:create\(\) has parameter \$data with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: app/Repositories/Admin/UserRepository.php
+
+		-
+			message: '#^Method App\\Repositories\\Admin\\UserRepository\:\:destroy\(\) has no return type specified\.$#'
+			identifier: missingType.return
+			count: 1
+			path: app/Repositories/Admin/UserRepository.php
+
+		-
+			message: '#^Method App\\Repositories\\Admin\\UserRepository\:\:update\(\) has no return type specified\.$#'
+			identifier: missingType.return
+			count: 1
+			path: app/Repositories/Admin/UserRepository.php
+
+		-
+			message: '#^Method App\\Repositories\\Admin\\UserRepository\:\:update\(\) has parameter \$data with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: app/Repositories/Admin/UserRepository.php
+
+		-
+			message: '#^Result of static method Illuminate\\Database\\Connection\:\:transaction\(\) \(void\) is used\.$#'
+			identifier: staticMethod.void
+			count: 3
+			path: app/Repositories/Admin/UserRepository.php
+
+		-
+			message: '#^Access to an undefined property App\\Models\\Product\:\:\$bench\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Repositories/BenchRepository.php
+
+		-
+			message: '#^Relation ''bench'' is not found in App\\Models\\Product model\.$#'
+			identifier: larastan.relationExistence
+			count: 1
+			path: app/Repositories/BenchRepository.php
+
+		-
+			message: '#^Method App\\Repositories\\CartRepository\:\:all\(\) return type has no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: app/Repositories/CartRepository.php
+
+		-
+			message: '#^Method App\\Repositories\\CartRepository\:\:save\(\) has parameter \$items with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: app/Repositories/CartRepository.php
+
+		-
+			message: '#^Method App\\Repositories\\OrderRepository\:\:create\(\) has parameter \$lines with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: app/Repositories/OrderRepository.php
+
+		-
+			message: '#^Method App\\Repositories\\OrderRepository\:\:matching\(\) return type with generic class Illuminate\\Database\\Eloquent\\Builder does not specify its types\: TModel$#'
+			identifier: missingType.generics
+			count: 1
+			path: app/Repositories/OrderRepository.php
+
+		-
+			message: '#^Method App\\Repositories\\PageContentRepository\:\:getPageContent\(\) has no return type specified\.$#'
+			identifier: missingType.return
+			count: 1
+			path: app/Repositories/PageContentRepository.php
+
+		-
+			message: '#^Relation ''gallery'' is not found in App\\Models\\PageContent model\.$#'
+			identifier: larastan.relationExistence
+			count: 1
+			path: app/Repositories/PageContentRepository.php
+
+		-
+			message: '#^Method App\\Repositories\\StaticImagesRepository\:\:getStaticImagesForPage\(\) return type has no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: app/Repositories/StaticImagesRepository.php
+
+		-
+			message: '#^Method App\\Repositories\\StaticPageRepository\:\:getAllStaticPages\(\) has no return type specified\.$#'
+			identifier: missingType.return
+			count: 1
+			path: app/Repositories/StaticPageRepository.php
+
+		-
+			message: '#^Method App\\Repositories\\UrnRepository\:\:active\(\) return type with generic class Illuminate\\Database\\Eloquent\\Collection does not specify its types\: TKey, TModel$#'
+			identifier: missingType.generics
+			count: 1
+			path: app/Repositories/UrnRepository.php
+
+		-
+			message: '#^Method App\\Repositories\\UrnRepository\:\:random\(\) return type with generic class Illuminate\\Database\\Eloquent\\Collection does not specify its types\: TKey, TModel$#'
+			identifier: missingType.generics
+			count: 1
+			path: app/Repositories/UrnRepository.php
+
+		-
+			message: '#^Relation ''images'' is not found in App\\Models\\Product model\.$#'
+			identifier: larastan.relationExistence
+			count: 3
+			path: app/Repositories/UrnRepository.php
+
+		-
+			message: '#^Relation ''urn'' is not found in App\\Models\\Product model\.$#'
+			identifier: larastan.relationExistence
+			count: 3
+			path: app/Repositories/UrnRepository.php
+
+		-
+			message: '#^Access to an undefined property App\\Models\\Blog\:\:\$images\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Services/Admin/BlogService.php
+
+		-
+			message: '#^Method App\\Services\\Admin\\BlogService\:\:create\(\) has no return type specified\.$#'
+			identifier: missingType.return
+			count: 1
+			path: app/Services/Admin/BlogService.php
+
+		-
+			message: '#^Method App\\Services\\Admin\\BlogService\:\:create\(\) has parameter \$data with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: app/Services/Admin/BlogService.php
+
+		-
+			message: '#^Method App\\Services\\Admin\\BlogService\:\:delete\(\) has no return type specified\.$#'
+			identifier: missingType.return
+			count: 1
+			path: app/Services/Admin/BlogService.php
+
+		-
+			message: '#^Method App\\Services\\Admin\\BlogService\:\:update\(\) has no return type specified\.$#'
+			identifier: missingType.return
+			count: 1
+			path: app/Services/Admin/BlogService.php
+
+		-
+			message: '#^Method App\\Services\\Admin\\BlogService\:\:update\(\) has parameter \$data with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: app/Services/Admin/BlogService.php
+
+		-
+			message: '#^Result of static method Illuminate\\Database\\Connection\:\:transaction\(\) \(void\) is used\.$#'
+			identifier: staticMethod.void
+			count: 2
+			path: app/Services/Admin/BlogService.php
+
+		-
+			message: '#^Access to an undefined property Illuminate\\Database\\Eloquent\\Model\:\:\$created_at\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Services/Admin/OrderService.php
+
+		-
+			message: '#^Access to an undefined property Illuminate\\Database\\Eloquent\\Model\:\:\$email\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Services/Admin/OrderService.php
+
+		-
+			message: '#^Access to an undefined property Illuminate\\Database\\Eloquent\\Model\:\:\$items\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Services/Admin/OrderService.php
+
+		-
+			message: '#^Access to an undefined property Illuminate\\Database\\Eloquent\\Model\:\:\$name\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Services/Admin/OrderService.php
+
+		-
+			message: '#^Access to an undefined property Illuminate\\Database\\Eloquent\\Model\:\:\$phone\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Services/Admin/OrderService.php
+
+		-
+			message: '#^Method App\\Services\\Admin\\OrderService\:\:page\(\) return type with generic interface Illuminate\\Contracts\\Pagination\\LengthAwarePaginator does not specify its types\: TKey, TValue$#'
+			identifier: missingType.generics
+			count: 1
+			path: app/Services/Admin/OrderService.php
+
+		-
+			message: '#^Access to an undefined property App\\Models\\PageContent\:\:\$gallery\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Services/Admin/PageContentService.php
+
+		-
+			message: '#^Method App\\Services\\Admin\\PageContentService\:\:update\(\) has no return type specified\.$#'
+			identifier: missingType.return
+			count: 1
+			path: app/Services/Admin/PageContentService.php
+
+		-
+			message: '#^Method App\\Services\\Admin\\PageContentService\:\:update\(\) has parameter \$data with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: app/Services/Admin/PageContentService.php
+
+		-
+			message: '#^Result of static method Illuminate\\Database\\Connection\:\:transaction\(\) \(void\) is used\.$#'
+			identifier: staticMethod.void
+			count: 1
+			path: app/Services/Admin/PageContentService.php
+
+		-
+			message: '#^Variable \$data in isset\(\) always exists and is not nullable\.$#'
+			identifier: isset.variable
+			count: 1
+			path: app/Services/Admin/PageContentService.php
+
+		-
+			message: '#^Method App\\Services\\Admin\\PotService\:\:getPots\(\) has no return type specified\.$#'
+			identifier: missingType.return
+			count: 1
+			path: app/Services/Admin/PotService.php
+
+		-
+			message: '#^Access to an undefined property App\\Models\\Product\:\:\$bench\.$#'
+			identifier: property.notFound
+			count: 2
+			path: app/Services/Admin/ProductService.php
+
+		-
+			message: '#^Access to an undefined property App\\Models\\Product\:\:\$images\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Services/Admin/ProductService.php
+
+		-
+			message: '#^Access to an undefined property App\\Models\\Product\:\:\$pot\.$#'
+			identifier: property.notFound
+			count: 2
+			path: app/Services/Admin/ProductService.php
+
+		-
+			message: '#^Access to an undefined property App\\Models\\Product\:\:\$urn\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Services/Admin/ProductService.php
+
+		-
+			message: '#^Method App\\Services\\Admin\\ProductService\:\:store\(\) has no return type specified\.$#'
+			identifier: missingType.return
+			count: 1
+			path: app/Services/Admin/ProductService.php
+
+		-
+			message: '#^Method App\\Services\\Admin\\ProductService\:\:store\(\) has parameter \$data with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: app/Services/Admin/ProductService.php
+
+		-
+			message: '#^Method App\\Services\\Admin\\ProductService\:\:update\(\) has no return type specified\.$#'
+			identifier: missingType.return
+			count: 1
+			path: app/Services/Admin/ProductService.php
+
+		-
+			message: '#^Method App\\Services\\Admin\\ProductService\:\:update\(\) has parameter \$data with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: app/Services/Admin/ProductService.php
+
+		-
+			message: '#^Access to an undefined property App\\Models\\StaticPage\:\:\$gallery\.$#'
+			identifier: property.notFound
+			count: 2
+			path: app/Services/Admin/StaticPageService.php
+
+		-
+			message: '#^Access to an undefined property App\\Models\\StaticPage\:\:\$images\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Services/Admin/StaticPageService.php
+
+		-
+			message: '#^Method App\\Services\\Admin\\StaticPageService\:\:store\(\) has parameter \$data with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: app/Services/Admin/StaticPageService.php
+
+		-
+			message: '#^Method App\\Services\\Admin\\StaticPageService\:\:update\(\) has parameter \$data with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: app/Services/Admin/StaticPageService.php
+
+		-
+			message: '#^Strict comparison using \=\=\= between mixed and true will always evaluate to false\.$#'
+			identifier: identical.alwaysFalse
+			count: 2
+			path: app/Services/Admin/StaticPageService.php
+
+		-
+			message: '#^Method App\\Services\\CartService\:\:lines\(\) return type has no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: app/Services/CartService.php
+
+		-
+			message: '#^Call to an undefined method Illuminate\\Database\\Eloquent\\Model\:\:images\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: app/Services/ImageService.php
+
+		-
+			message: '#^Call to function is_array\(\) with array will always evaluate to true\.$#'
+			identifier: function.alreadyNarrowedType
+			count: 1
+			path: app/Services/ImageService.php
+
+		-
+			message: '#^Method App\\Services\\ImageService\:\:save\(\) has parameter \$imageData with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: app/Services/ImageService.php
+
+		-
+			message: '#^Method App\\Services\\ImageService\:\:save\(\) has parameter \$images with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: app/Services/ImageService.php
+
+		-
+			message: '#^Method App\\Services\\ImageService\:\:update\(\) has parameter \$data with no type specified\.$#'
+			identifier: missingType.parameter
+			count: 1
+			path: app/Services/ImageService.php
+
+		-
+			message: '#^Parameter \#1 \$view of function view expects view\-string\|null, string given\.$#'
+			identifier: argument.type
+			count: 1
+			path: app/View/Components/AppLayout.php
+
+		-
+			message: '#^Parameter \#1 \$view of function view expects view\-string\|null, string given\.$#'
+			identifier: argument.type
+			count: 1
+			path: app/View/Components/GuestLayout.php
+
+		-
+			message: '#^Using nullsafe property access "\?\-\>title" on left side of \?\? is unnecessary\. Use \-\> instead\.$#'
+			identifier: nullsafe.neverNull
+			count: 1
+			path: routes/breadcrumbs.php

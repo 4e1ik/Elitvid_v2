@@ -1,0 +1,114 @@
+{
+  "/": {
+    "mobile": {
+      "performance": 77,
+      "seo": 100,
+      "accessibility": 95,
+      "best-practices": 73
+    },
+    "desktop": {
+      "performance": 98,
+      "seo": 100,
+      "accessibility": 95,
+      "best-practices": 73
+    }
+  },
+  "/napravleniya": {
+    "mobile": {
+      "performance": 80,
+      "seo": 100,
+      "accessibility": 94,
+      "best-practices": 73
+    },
+    "desktop": {
+      "performance": 99,
+      "seo": 100,
+      "accessibility": 90,
+      "best-practices": 73
+    }
+  },
+  "/napravleniya/skami": {
+    "mobile": {
+      "performance": 72,
+      "seo": 100,
+      "accessibility": 95,
+      "best-practices": 73
+    },
+    "desktop": {
+      "performance": 98,
+      "seo": 100,
+      "accessibility": 95,
+      "best-practices": 73
+    }
+  },
+  "/napravleniya/kashpo": {
+    "mobile": {
+      "performance": 72,
+      "seo": 100,
+      "accessibility": 95,
+      "best-practices": 73
+    },
+    "desktop": {
+      "performance": 98,
+      "seo": 100,
+      "accessibility": 95,
+      "best-practices": 73
+    }
+  },
+  "/napravleniya/sbornye-klumby": {
+    "mobile": {
+      "performance": 76,
+      "seo": 100,
+      "accessibility": 94,
+      "best-practices": 73
+    },
+    "desktop": {
+      "performance": 99,
+      "seo": 100,
+      "accessibility": 94,
+      "best-practices": 73
+    }
+  },
+  "/napravleniya/urny": {
+    "mobile": {
+      "performance": 69,
+      "seo": 100,
+      "accessibility": 95,
+      "best-practices": 73
+    },
+    "desktop": {
+      "performance": 98,
+      "seo": 100,
+      "accessibility": 95,
+      "best-practices": 73
+    }
+  },
+  "/blog": {
+    "mobile": {
+      "performance": 74,
+      "seo": 100,
+      "accessibility": 88,
+      "best-practices": 73
+    },
+    "desktop": {
+      "performance": 97,
+      "seo": 100,
+      "accessibility": 81,
+      "best-practices": 73
+    }
+  },
+  "/cart": {
+    "mobile": {
+      "performance": 94,
+      "seo": 100,
+      "accessibility": 93,
+      "best-practices": 73
+    },
+    "desktop": {
+      "performance": 100,
+      "seo": 100,
+      "accessibility": 90,
+      "best-practices": 73
+    }
+  }
+}
