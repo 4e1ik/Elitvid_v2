@@ -3652,5 +3652,1369 @@
     "seen": 1795712490.8766139,
     "ast_hash": "a7c0c40f8102624ce1d2a01003330a3b",
     "semantic_hash": "a7c0c40f8102624ce1d2a01003330a3b"
+  },
+  ".specify/extensions.yml": {
+    "mtime": 1794660490.5998538,
+    "seen": 1796318528.8230278,
+    "ast_hash": "41da053e53301452b823a35e2ff15dd1",
+    "semantic_hash": "41da053e53301452b823a35e2ff15dd1"
+  },
+  ".specify/extensions/agent-context/agent-context-config.yml": {
+    "mtime": 1794660351.8257802,
+    "seen": 1796318528.8230941,
+    "ast_hash": "294467e4a488d0b2f384915b9793cc7b",
+    "semantic_hash": "294467e4a488d0b2f384915b9793cc7b"
+  },
+  ".specify/extensions/agent-context/agent-context-defaults.json": {
+    "mtime": 1794660351.8259544,
+    "seen": 1796318528.823124,
+    "ast_hash": "52df051f08476fabc918dc0a6e3ddb66",
+    "semantic_hash": "52df051f08476fabc918dc0a6e3ddb66",
+    "ast_empty": true
+  },
+  ".specify/extensions/agent-context/extension.yml": {
+    "mtime": 1794660351.8261142,
+    "seen": 1796318528.823125,
+    "ast_hash": "c380bced61bc95b5ac3882916358d49b",
+    "semantic_hash": "c380bced61bc95b5ac3882916358d49b"
+  },
+  ".specify/init-options.json": {
+    "mtime": 1795272660.9282918,
+    "seen": 1796318528.823296,
+    "ast_hash": "e760dd7a33026ff5c053c05c65ae1a22",
+    "semantic_hash": "e760dd7a33026ff5c053c05c65ae1a22",
+    "ast_empty": true
+  },
+  ".specify/integration.json": {
+    "mtime": 1795274201.083243,
+    "seen": 1796318528.823297,
+    "ast_hash": "b309604112f04a1b600d121ee89bd778",
+    "semantic_hash": "b309604112f04a1b600d121ee89bd778",
+    "ast_empty": true
+  },
+  ".specify/integrations/claude.manifest.json": {
+    "mtime": 1795274201.083706,
+    "seen": 1796318528.823298,
+    "ast_hash": "256f5cbe4fb94cb7f91106ee6a28e0d0",
+    "semantic_hash": "256f5cbe4fb94cb7f91106ee6a28e0d0",
+    "ast_empty": true
+  },
+  ".specify/integrations/cursor-agent.manifest.json": {
+    "mtime": 1794660490.6059473,
+    "seen": 1796318528.8232992,
+    "ast_hash": "b855b46b475a1b7b6b0ae6000a96c26a",
+    "semantic_hash": "b855b46b475a1b7b6b0ae6000a96c26a",
+    "ast_empty": true
+  },
+  ".specify/integrations/speckit.manifest.json": {
+    "mtime": 1795272660.9071038,
+    "seen": 1796318528.8233001,
+    "ast_hash": "36c62677a5b1d6eae62d138a70a21ee7",
+    "semantic_hash": "36c62677a5b1d6eae62d138a70a21ee7",
+    "ast_empty": true
+  },
+  ".specify/memory/.constitution-template.json": {
+    "mtime": 1794660404.1166525,
+    "seen": 1796318528.823301,
+    "ast_hash": "7e3332a78cec1722b4351c6bf52dfc51",
+    "semantic_hash": "7e3332a78cec1722b4351c6bf52dfc51",
+    "ast_empty": true
+  },
+  ".specify/workflows/speckit/workflow.yml": {
+    "mtime": 1794660352.1312714,
+    "seen": 1796318528.823539,
+    "ast_hash": "e85bd795c8a1bad1168a223eec732604",
+    "semantic_hash": "e85bd795c8a1bad1168a223eec732604"
+  },
+  ".specify/workflows/workflow-registry.json": {
+    "mtime": 1794660404.1149433,
+    "seen": 1796318528.823562,
+    "ast_hash": "18aeda063880794b7c2e722dbbcae424",
+    "semantic_hash": "18aeda063880794b7c2e722dbbcae424",
+    "ast_empty": true
+  },
+  "Elitvid_v2/style.css": {
+    "mtime": 1768024921.8604815,
+    "seen": 1796318528.823733,
+    "ast_hash": "7c118805f62efca15d283f6af35df505",
+    "semantic_hash": "7c118805f62efca15d283f6af35df505",
+    "ast_empty": true
+  },
+  "docker-compose.yml": {
+    "mtime": 1794653955.0830567,
+    "seen": 1796318528.831373,
+    "ast_hash": "11089d49e61063fa386c8dce48e38b7d",
+    "semantic_hash": "11089d49e61063fa386c8dce48e38b7d"
+  },
+  "miminium-master/asset/css/bootstrap.min.css": {
+    "mtime": 1768024921.8713725,
+    "seen": 1796318528.8315961,
+    "ast_hash": "5d5357cb3704e1f43a1f5bfed2aebf42",
+    "semantic_hash": "5d5357cb3704e1f43a1f5bfed2aebf42",
+    "ast_empty": true
+  },
+  "miminium-master/asset/css/jquery.ui.min.css": {
+    "mtime": 1768024921.871476,
+    "seen": 1796318528.831597,
+    "ast_hash": "6d39b0da37016744ffb72bf7e02b0ebc",
+    "semantic_hash": "6d39b0da37016744ffb72bf7e02b0ebc",
+    "ast_empty": true
+  },
+  "miminium-master/asset/css/plugins/animate.min.css": {
+    "mtime": 1768024921.8716047,
+    "seen": 1796318528.831598,
+    "ast_hash": "9b94c61c3f2d88793232935a0faeaf59",
+    "semantic_hash": "9b94c61c3f2d88793232935a0faeaf59",
+    "ast_empty": true
+  },
+  "miminium-master/asset/css/plugins/bootstrap-material-datetimepicker.css": {
+    "mtime": 1768024921.8716753,
+    "seen": 1796318528.831599,
+    "ast_hash": "9b13336ae0925b1100fc9cbc9682e397",
+    "semantic_hash": "9b13336ae0925b1100fc9cbc9682e397",
+    "ast_empty": true
+  },
+  "miminium-master/asset/css/plugins/codemirror.css": {
+    "mtime": 1768024921.8717375,
+    "seen": 1796318528.831599,
+    "ast_hash": "2336fb49f85e9fa887ada9af35223dce",
+    "semantic_hash": "2336fb49f85e9fa887ada9af35223dce",
+    "ast_empty": true
+  },
+  "miminium-master/asset/css/plugins/datatables.bootstrap.min.css": {
+    "mtime": 1768024921.8718004,
+    "seen": 1796318528.8316002,
+    "ast_hash": "4486edc8769ef3858b54dc91ddde6924",
+    "semantic_hash": "4486edc8769ef3858b54dc91ddde6924",
+    "ast_empty": true
+  },
+  "miminium-master/asset/css/plugins/dropzone.css": {
+    "mtime": 1768024921.8718913,
+    "seen": 1796318528.831601,
+    "ast_hash": "9909fdfd5ef51ea2ce7bf3fc3db80406",
+    "semantic_hash": "9909fdfd5ef51ea2ce7bf3fc3db80406",
+    "ast_empty": true
+  },
+  "miminium-master/asset/css/plugins/font-awesome.min.css": {
+    "mtime": 1768024921.871976,
+    "seen": 1796318528.8316019,
+    "ast_hash": "d829a2d587a2ff9422bbd564afe7c594",
+    "semantic_hash": "d829a2d587a2ff9422bbd564afe7c594",
+    "ast_empty": true
+  },
+  "miminium-master/asset/css/plugins/fullcalendar.min.css": {
+    "mtime": 1768024921.8720539,
+    "seen": 1796318528.8316019,
+    "ast_hash": "d2ced5530e2497efc1caa4fefeb4bf5b",
+    "semantic_hash": "d2ced5530e2497efc1caa4fefeb4bf5b",
+    "ast_empty": true
+  },
+  "miminium-master/asset/css/plugins/handsontable.full.min.css": {
+    "mtime": 1768024921.8721294,
+    "seen": 1796318528.831603,
+    "ast_hash": "b66a1e7a2608b86c9afa94ea4b17cf30",
+    "semantic_hash": "b66a1e7a2608b86c9afa94ea4b17cf30",
+    "ast_empty": true
+  },
+  "miminium-master/asset/css/plugins/hover.min.css": {
+    "mtime": 1768024921.872266,
+    "seen": 1796318528.831604,
+    "ast_hash": "a7e15908c3776c9001054c66f9790e0c",
+    "semantic_hash": "a7e15908c3776c9001054c66f9790e0c",
+    "ast_empty": true
+  },
+  "miminium-master/asset/css/plugins/icheck/skins/all.css": {
+    "mtime": 1768024921.8724232,
+    "seen": 1796318528.831604,
+    "ast_hash": "984e2d0a73d42ce940e24d16e7b7636f",
+    "semantic_hash": "984e2d0a73d42ce940e24d16e7b7636f",
+    "ast_empty": true
+  },
+  "miminium-master/asset/css/plugins/icheck/skins/flat/_all.css": {
+    "mtime": 1768024921.8725293,
+    "seen": 1796318528.831605,
+    "ast_hash": "892896b79b39649e4a3905602f25048c",
+    "semantic_hash": "892896b79b39649e4a3905602f25048c",
+    "ast_empty": true
+  },
+  "miminium-master/asset/css/plugins/icheck/skins/flat/aero.css": {
+    "mtime": 1768024921.8725965,
+    "seen": 1796318528.831606,
+    "ast_hash": "0fc4916423050ff2365aa067166a1692",
+    "semantic_hash": "0fc4916423050ff2365aa067166a1692",
+    "ast_empty": true
+  },
+  "miminium-master/asset/css/plugins/icheck/skins/flat/blue.css": {
+    "mtime": 1768024921.872766,
+    "seen": 1796318528.831607,
+    "ast_hash": "f6afd81cde24462140eec5d9f11319f8",
+    "semantic_hash": "f6afd81cde24462140eec5d9f11319f8",
+    "ast_empty": true
+  },
+  "miminium-master/asset/css/plugins/icheck/skins/flat/flat.css": {
+    "mtime": 1768024921.8729293,
+    "seen": 1796318528.831607,
+    "ast_hash": "6498ca770739d11a3dae9026ee59a2ad",
+    "semantic_hash": "6498ca770739d11a3dae9026ee59a2ad",
+    "ast_empty": true
+  },
+  "miminium-master/asset/css/plugins/icheck/skins/flat/green.css": {
+    "mtime": 1768024921.8730853,
+    "seen": 1796318528.831608,
+    "ast_hash": "3e86bab7afdde0111b9b65b9e8f1a7e0",
+    "semantic_hash": "3e86bab7afdde0111b9b65b9e8f1a7e0",
+    "ast_empty": true
+  },
+  "miminium-master/asset/css/plugins/icheck/skins/flat/grey.css": {
+    "mtime": 1768024921.8732557,
+    "seen": 1796318528.831608,
+    "ast_hash": "01d552c3d5c4957e7e44f4c59d14d2bf",
+    "semantic_hash": "01d552c3d5c4957e7e44f4c59d14d2bf",
+    "ast_empty": true
+  },
+  "miminium-master/asset/css/plugins/icheck/skins/flat/orange.css": {
+    "mtime": 1768024921.8734212,
+    "seen": 1796318528.831609,
+    "ast_hash": "72cdd9652f7b5f3de7f0b2b37ab87590",
+    "semantic_hash": "72cdd9652f7b5f3de7f0b2b37ab87590",
+    "ast_empty": true
+  },
+  "miminium-master/asset/css/plugins/icheck/skins/flat/pink.css": {
+    "mtime": 1768024921.8735788,
+    "seen": 1796318528.831609,
+    "ast_hash": "875459a6c33862f78fc6c86bf8581b36",
+    "semantic_hash": "875459a6c33862f78fc6c86bf8581b36",
+    "ast_empty": true
+  },
+  "miminium-master/asset/css/plugins/icheck/skins/flat/purple.css": {
+    "mtime": 1768024921.8737316,
+    "seen": 1796318528.8316102,
+    "ast_hash": "76a5f66b91c2cfd84c20cddf56f7dcf5",
+    "semantic_hash": "76a5f66b91c2cfd84c20cddf56f7dcf5",
+    "ast_empty": true
+  },
+  "miminium-master/asset/css/plugins/icheck/skins/flat/red.css": {
+    "mtime": 1768024921.8738801,
+    "seen": 1796318528.831611,
+    "ast_hash": "4c70c194012dad5f9309c7bf76dcd852",
+    "semantic_hash": "4c70c194012dad5f9309c7bf76dcd852",
+    "ast_empty": true
+  },
+  "miminium-master/asset/css/plugins/icheck/skins/flat/yellow.css": {
+    "mtime": 1768024921.8740323,
+    "seen": 1796318528.831611,
+    "ast_hash": "dcdc25df70cc708cfcbbbd05121290e8",
+    "semantic_hash": "dcdc25df70cc708cfcbbbd05121290e8",
+    "ast_empty": true
+  },
+  "miminium-master/asset/css/plugins/icheck/skins/futurico/futurico.css": {
+    "mtime": 1768024921.874224,
+    "seen": 1796318528.8316119,
+    "ast_hash": "8a6a242573dcb7e10d9a09f467f2928a",
+    "semantic_hash": "8a6a242573dcb7e10d9a09f467f2928a",
+    "ast_empty": true
+  },
+  "miminium-master/asset/css/plugins/icheck/skins/line/_all.css": {
+    "mtime": 1768024921.8744237,
+    "seen": 1796318528.8316119,
+    "ast_hash": "eacdf16917d3fb927312ec9a005b8c5e",
+    "semantic_hash": "eacdf16917d3fb927312ec9a005b8c5e",
+    "ast_empty": true
+  },
+  "miminium-master/asset/css/plugins/icheck/skins/line/aero.css": {
+    "mtime": 1768024921.874481,
+    "seen": 1796318528.8316128,
+    "ast_hash": "5ffe9dadf141c2d629c04fd7393276ad",
+    "semantic_hash": "5ffe9dadf141c2d629c04fd7393276ad",
+    "ast_empty": true
+  },
+  "miminium-master/asset/css/plugins/icheck/skins/line/blue.css": {
+    "mtime": 1768024921.874534,
+    "seen": 1796318528.831614,
+    "ast_hash": "7a9434d5570c397e1c8cc5c05f5d3601",
+    "semantic_hash": "7a9434d5570c397e1c8cc5c05f5d3601",
+    "ast_empty": true
+  },
+  "miminium-master/asset/css/plugins/icheck/skins/line/green.css": {
+    "mtime": 1768024921.8745916,
+    "seen": 1796318528.831614,
+    "ast_hash": "bbc52f7f51859af3e3ae5351c734f2cf",
+    "semantic_hash": "bbc52f7f51859af3e3ae5351c734f2cf",
+    "ast_empty": true
+  },
+  "miminium-master/asset/css/plugins/icheck/skins/line/grey.css": {
+    "mtime": 1768024921.874645,
+    "seen": 1796318528.831615,
+    "ast_hash": "3a07d5fbfc9b660b271ea070e5cb7f23",
+    "semantic_hash": "3a07d5fbfc9b660b271ea070e5cb7f23",
+    "ast_empty": true
+  },
+  "miminium-master/asset/css/plugins/icheck/skins/line/line.css": {
+    "mtime": 1768024921.874703,
+    "seen": 1796318528.831615,
+    "ast_hash": "7683b4413e5b60ccb8b5896d62d53f3a",
+    "semantic_hash": "7683b4413e5b60ccb8b5896d62d53f3a",
+    "ast_empty": true
+  },
+  "miminium-master/asset/css/plugins/icheck/skins/line/orange.css": {
+    "mtime": 1768024921.8748457,
+    "seen": 1796318528.831616,
+    "ast_hash": "c62ba0b83ff3663c3b85e3ddb52e7b00",
+    "semantic_hash": "c62ba0b83ff3663c3b85e3ddb52e7b00",
+    "ast_empty": true
+  },
+  "miminium-master/asset/css/plugins/icheck/skins/line/pink.css": {
+    "mtime": 1768024921.8749032,
+    "seen": 1796318528.831616,
+    "ast_hash": "6f13d49cca79b2ce5eb22c96585284c6",
+    "semantic_hash": "6f13d49cca79b2ce5eb22c96585284c6",
+    "ast_empty": true
+  },
+  "miminium-master/asset/css/plugins/icheck/skins/line/purple.css": {
+    "mtime": 1768024921.87495,
+    "seen": 1796318528.831617,
+    "ast_hash": "87b3b084e5772b604be3bba5cd7e277d",
+    "semantic_hash": "87b3b084e5772b604be3bba5cd7e277d",
+    "ast_empty": true
+  },
+  "miminium-master/asset/css/plugins/icheck/skins/line/red.css": {
+    "mtime": 1768024921.8749998,
+    "seen": 1796318528.831617,
+    "ast_hash": "d5847e8078d4fee66cbdc57b8036895a",
+    "semantic_hash": "d5847e8078d4fee66cbdc57b8036895a",
+    "ast_empty": true
+  },
+  "miminium-master/asset/css/plugins/icheck/skins/line/yellow.css": {
+    "mtime": 1768024921.8750477,
+    "seen": 1796318528.831618,
+    "ast_hash": "a7bda65c66a8099a271d0e19fb465729",
+    "semantic_hash": "a7bda65c66a8099a271d0e19fb465729",
+    "ast_empty": true
+  },
+  "miminium-master/asset/css/plugins/icheck/skins/minimal/_all.css": {
+    "mtime": 1768024921.8751328,
+    "seen": 1796318528.831619,
+    "ast_hash": "8c6db16d90869a75c3349eeb6ad5cafc",
+    "semantic_hash": "8c6db16d90869a75c3349eeb6ad5cafc",
+    "ast_empty": true
+  },
+  "miminium-master/asset/css/plugins/icheck/skins/minimal/aero.css": {
+    "mtime": 1768024921.875177,
+    "seen": 1796318528.831619,
+    "ast_hash": "b29ff7b5db9ae1116dd7f1f4ad3594e3",
+    "semantic_hash": "b29ff7b5db9ae1116dd7f1f4ad3594e3",
+    "ast_empty": true
+  },
+  "miminium-master/asset/css/plugins/icheck/skins/minimal/blue.css": {
+    "mtime": 1768024921.8753135,
+    "seen": 1796318528.83162,
+    "ast_hash": "90ec644dddad4fe16d970911be849b3f",
+    "semantic_hash": "90ec644dddad4fe16d970911be849b3f",
+    "ast_empty": true
+  },
+  "miminium-master/asset/css/plugins/icheck/skins/minimal/green.css": {
+    "mtime": 1768024921.8754606,
+    "seen": 1796318528.83162,
+    "ast_hash": "9de9c97154ecc39e9512642c97449e69",
+    "semantic_hash": "9de9c97154ecc39e9512642c97449e69",
+    "ast_empty": true
+  },
+  "miminium-master/asset/css/plugins/icheck/skins/minimal/grey.css": {
+    "mtime": 1768024921.8755968,
+    "seen": 1796318528.8316212,
+    "ast_hash": "ed55fb9cdcdfa503a346ff195c598644",
+    "semantic_hash": "ed55fb9cdcdfa503a346ff195c598644",
+    "ast_empty": true
+  },
+  "miminium-master/asset/css/plugins/icheck/skins/minimal/minimal.css": {
+    "mtime": 1768024921.8757403,
+    "seen": 1796318528.831622,
+    "ast_hash": "fb2654cc92fea7e959ae455ef35c9b70",
+    "semantic_hash": "fb2654cc92fea7e959ae455ef35c9b70",
+    "ast_empty": true
+  },
+  "miminium-master/asset/css/plugins/icheck/skins/minimal/orange.css": {
+    "mtime": 1768024921.8758698,
+    "seen": 1796318528.831622,
+    "ast_hash": "eba2994ceac6de7f6d7b6dfa2ccdfb27",
+    "semantic_hash": "eba2994ceac6de7f6d7b6dfa2ccdfb27",
+    "ast_empty": true
+  },
+  "miminium-master/asset/css/plugins/icheck/skins/minimal/pink.css": {
+    "mtime": 1768024921.8760293,
+    "seen": 1796318528.8316228,
+    "ast_hash": "f4f31d908573542ed6e5586cd856681f",
+    "semantic_hash": "f4f31d908573542ed6e5586cd856681f",
+    "ast_empty": true
+  },
+  "miminium-master/asset/css/plugins/icheck/skins/minimal/purple.css": {
+    "mtime": 1768024921.8761606,
+    "seen": 1796318528.8316228,
+    "ast_hash": "76801cbb779391bed61f4e63721d54ad",
+    "semantic_hash": "76801cbb779391bed61f4e63721d54ad",
+    "ast_empty": true
+  },
+  "miminium-master/asset/css/plugins/icheck/skins/minimal/red.css": {
+    "mtime": 1768024921.8762996,
+    "seen": 1796318528.831624,
+    "ast_hash": "3152f95b41fe987e09f98956b21066ec",
+    "semantic_hash": "3152f95b41fe987e09f98956b21066ec",
+    "ast_empty": true
+  },
+  "miminium-master/asset/css/plugins/icheck/skins/minimal/yellow.css": {
+    "mtime": 1768024921.8764262,
+    "seen": 1796318528.831624,
+    "ast_hash": "6b5685a8b8ecde9a787c63d30d146244",
+    "semantic_hash": "6b5685a8b8ecde9a787c63d30d146244",
+    "ast_empty": true
+  },
+  "miminium-master/asset/css/plugins/icheck/skins/polaris/polaris.css": {
+    "mtime": 1768024921.8766038,
+    "seen": 1796318528.831625,
+    "ast_hash": "2d4876e81c8204938737b8700fd9b525",
+    "semantic_hash": "2d4876e81c8204938737b8700fd9b525",
+    "ast_empty": true
+  },
+  "miminium-master/asset/css/plugins/icheck/skins/square/_all.css": {
+    "mtime": 1768024921.8768344,
+    "seen": 1796318528.831625,
+    "ast_hash": "853da1dd86643a4783ec32fb1fea4898",
+    "semantic_hash": "853da1dd86643a4783ec32fb1fea4898",
+    "ast_empty": true
+  },
+  "miminium-master/asset/css/plugins/icheck/skins/square/aero.css": {
+    "mtime": 1768024921.8768828,
+    "seen": 1796318528.831626,
+    "ast_hash": "5babda3c40768bde3b5de4bb3366e653",
+    "semantic_hash": "5babda3c40768bde3b5de4bb3366e653",
+    "ast_empty": true
+  },
+  "miminium-master/asset/css/plugins/icheck/skins/square/blue.css": {
+    "mtime": 1768024921.8770223,
+    "seen": 1796318528.831626,
+    "ast_hash": "27c54714b1f46300b38f79901e92cf41",
+    "semantic_hash": "27c54714b1f46300b38f79901e92cf41",
+    "ast_empty": true
+  },
+  "miminium-master/asset/css/plugins/icheck/skins/square/green.css": {
+    "mtime": 1768024921.8771632,
+    "seen": 1796318528.831627,
+    "ast_hash": "6dae5963904824da748166002f8eaab4",
+    "semantic_hash": "6dae5963904824da748166002f8eaab4",
+    "ast_empty": true
+  },
+  "miminium-master/asset/css/plugins/icheck/skins/square/grey.css": {
+    "mtime": 1768024921.8773026,
+    "seen": 1796318528.831627,
+    "ast_hash": "fc61fccb3cd44814ce9537d477f3294a",
+    "semantic_hash": "fc61fccb3cd44814ce9537d477f3294a",
+    "ast_empty": true
+  },
+  "miminium-master/asset/css/plugins/icheck/skins/square/orange.css": {
+    "mtime": 1768024921.8774447,
+    "seen": 1796318528.831628,
+    "ast_hash": "2af230d6a941ab7db49f7c379a8f7093",
+    "semantic_hash": "2af230d6a941ab7db49f7c379a8f7093",
+    "ast_empty": true
+  },
+  "miminium-master/asset/css/plugins/icheck/skins/square/pink.css": {
+    "mtime": 1768024921.8775837,
+    "seen": 1796318528.831628,
+    "ast_hash": "0dcd92acebbbf36369ffca36c2e84533",
+    "semantic_hash": "0dcd92acebbbf36369ffca36c2e84533",
+    "ast_empty": true
+  },
+  "miminium-master/asset/css/plugins/icheck/skins/square/purple.css": {
+    "mtime": 1768024921.877732,
+    "seen": 1796318528.831629,
+    "ast_hash": "4cb4a9eb25013e3c8d398b45510dbff9",
+    "semantic_hash": "4cb4a9eb25013e3c8d398b45510dbff9",
+    "ast_empty": true
+  },
+  "miminium-master/asset/css/plugins/icheck/skins/square/red.css": {
+    "mtime": 1768024921.8778808,
+    "seen": 1796318528.83163,
+    "ast_hash": "f977cfa58f6855ad8345608afd7b2065",
+    "semantic_hash": "f977cfa58f6855ad8345608afd7b2065",
+    "ast_empty": true
+  },
+  "miminium-master/asset/css/plugins/icheck/skins/square/square.css": {
+    "mtime": 1768024921.878026,
+    "seen": 1796318528.83163,
+    "ast_hash": "c7de56ce73febdcb027777c4e1d8df2a",
+    "semantic_hash": "c7de56ce73febdcb027777c4e1d8df2a",
+    "ast_empty": true
+  },
+  "miminium-master/asset/css/plugins/icheck/skins/square/yellow.css": {
+    "mtime": 1768024921.8781598,
+    "seen": 1796318528.8316312,
+    "ast_hash": "f8449b6572e2edea3cd1390c957100b6",
+    "semantic_hash": "f8449b6572e2edea3cd1390c957100b6",
+    "ast_empty": true
+  },
+  "miminium-master/asset/css/plugins/ionrangeslider/ion.rangeSlider.css": {
+    "mtime": 1768024921.8783782,
+    "seen": 1796318528.8316312,
+    "ast_hash": "ebeaf8ee0e04d67d172ee639713fad1b",
+    "semantic_hash": "ebeaf8ee0e04d67d172ee639713fad1b",
+    "ast_empty": true
+  },
+  "miminium-master/asset/css/plugins/ionrangeslider/ion.rangeSlider.skinFlat.css": {
+    "mtime": 1768024921.8784359,
+    "seen": 1796318528.831632,
+    "ast_hash": "9e1f457165281763473fcc923268d99e",
+    "semantic_hash": "9e1f457165281763473fcc923268d99e",
+    "ast_empty": true
+  },
+  "miminium-master/asset/css/plugins/ionrangeslider/ion.rangeSlider.skinHTML5.css": {
+    "mtime": 1768024921.8784895,
+    "seen": 1796318528.8316412,
+    "ast_hash": "7527c2a31899e27ddbc0fcba8dfc3b8d",
+    "semantic_hash": "7527c2a31899e27ddbc0fcba8dfc3b8d",
+    "ast_empty": true
+  },
+  "miminium-master/asset/css/plugins/ionrangeslider/ion.rangeSlider.skinModern.css": {
+    "mtime": 1768024921.878537,
+    "seen": 1796318528.8316422,
+    "ast_hash": "be757e7dc06a0758f7ebe6f39708c2fd",
+    "semantic_hash": "be757e7dc06a0758f7ebe6f39708c2fd",
+    "ast_empty": true
+  },
+  "miminium-master/asset/css/plugins/ionrangeslider/ion.rangeSlider.skinNice.css": {
+    "mtime": 1768024921.8785868,
+    "seen": 1796318528.8316429,
+    "ast_hash": "880d59472d840ccf5c25cfd66ab68503",
+    "semantic_hash": "880d59472d840ccf5c25cfd66ab68503",
+    "ast_empty": true
+  },
+  "miminium-master/asset/css/plugins/ionrangeslider/ion.rangeSlider.skinSimple.css": {
+    "mtime": 1768024921.8786283,
+    "seen": 1796318528.8316429,
+    "ast_hash": "5544d75043df1b4adc300d172c6ff860",
+    "semantic_hash": "5544d75043df1b4adc300d172c6ff860",
+    "ast_empty": true
+  },
+  "miminium-master/asset/css/plugins/ionrangeslider/normalize.css": {
+    "mtime": 1768024921.878687,
+    "seen": 1796318528.8316438,
+    "ast_hash": "ae65a946b5385bd48861c6ce3895e3e8",
+    "semantic_hash": "ae65a946b5385bd48861c6ce3895e3e8",
+    "ast_empty": true
+  },
+  "miminium-master/asset/css/plugins/jquery.steps.css": {
+    "mtime": 1768024921.8787334,
+    "seen": 1796318528.8316438,
+    "ast_hash": "7323bfa8198d27911760118fb264f3df",
+    "semantic_hash": "7323bfa8198d27911760118fb264f3df",
+    "ast_empty": true
+  },
+  "miminium-master/asset/css/plugins/mediaelementplayer.css": {
+    "mtime": 1768024921.878792,
+    "seen": 1796318528.831645,
+    "ast_hash": "c906d0bfa71304f62b2bab908a2bc785",
+    "semantic_hash": "c906d0bfa71304f62b2bab908a2bc785",
+    "ast_empty": true
+  },
+  "miminium-master/asset/css/plugins/normalize.css": {
+    "mtime": 1768024921.8788378,
+    "seen": 1796318528.831645,
+    "ast_hash": "4555077d49642ee7558d9e12bc9660e5",
+    "semantic_hash": "4555077d49642ee7558d9e12bc9660e5",
+    "ast_empty": true
+  },
+  "miminium-master/asset/css/plugins/nouislider.min.css": {
+    "mtime": 1768024921.8788917,
+    "seen": 1796318528.831646,
+    "ast_hash": "48a0a6f6c14c1b3b36c851d2c7f050b7",
+    "semantic_hash": "48a0a6f6c14c1b3b36c851d2c7f050b7",
+    "ast_empty": true
+  },
+  "miminium-master/asset/css/plugins/select2.min.css": {
+    "mtime": 1768024921.8789494,
+    "seen": 1796318528.831647,
+    "ast_hash": "51d5b137e9f48c09be01751014b44292",
+    "semantic_hash": "51d5b137e9f48c09be01751014b44292",
+    "ast_empty": true
+  },
+  "miminium-master/asset/css/plugins/simple-line-icons.css": {
+    "mtime": 1768024921.879005,
+    "seen": 1796318528.831647,
+    "ast_hash": "7221971ef1857a5290413c662926b2dd",
+    "semantic_hash": "7221971ef1857a5290413c662926b2dd",
+    "ast_empty": true
+  },
+  "miminium-master/asset/css/plugins/spinkit.css": {
+    "mtime": 1768024921.879064,
+    "seen": 1796318528.831648,
+    "ast_hash": "ff16eadca04b76580f85bd3d240c7b8c",
+    "semantic_hash": "ff16eadca04b76580f85bd3d240c7b8c",
+    "ast_empty": true
+  },
+  "miminium-master/asset/css/plugins/summernote.css": {
+    "mtime": 1768024921.8791258,
+    "seen": 1796318528.831648,
+    "ast_hash": "ef99f350cc4d4102afbfd21f8f609eef",
+    "semantic_hash": "ef99f350cc4d4102afbfd21f8f609eef",
+    "ast_empty": true
+  },
+  "miminium-master/asset/css/plugins/typebase.css": {
+    "mtime": 1768024921.8791747,
+    "seen": 1796318528.831649,
+    "ast_hash": "bac87f53d51f4f0a7a8c5bb6203172a2",
+    "semantic_hash": "bac87f53d51f4f0a7a8c5bb6203172a2",
+    "ast_empty": true
+  },
+  "miminium-master/asset/css/style.css": {
+    "mtime": 1768024921.8793526,
+    "seen": 1796318528.831649,
+    "ast_hash": "60b1af9bc21b0f83c92a8a661be5eddf",
+    "semantic_hash": "60b1af9bc21b0f83c92a8a661be5eddf",
+    "ast_empty": true
+  },
+  "miminium-master/asset/js/plugins/flot/examples/ajax/data-eu-gdp-growth-1.json": {
+    "mtime": 1768024921.8877654,
+    "seen": 1796318528.832052,
+    "ast_hash": "02c7c2ebab6434bd8c5dc1437dfc4011",
+    "semantic_hash": "02c7c2ebab6434bd8c5dc1437dfc4011",
+    "ast_empty": true
+  },
+  "miminium-master/asset/js/plugins/flot/examples/ajax/data-eu-gdp-growth-2.json": {
+    "mtime": 1768024921.8878021,
+    "seen": 1796318528.832053,
+    "ast_hash": "041923827e2d9d4eb65671985feebd78",
+    "semantic_hash": "041923827e2d9d4eb65671985feebd78",
+    "ast_empty": true
+  },
+  "miminium-master/asset/js/plugins/flot/examples/ajax/data-eu-gdp-growth-3.json": {
+    "mtime": 1768024921.887837,
+    "seen": 1796318528.832054,
+    "ast_hash": "aeddff171c9248f40e24bfc9c67a5ee3",
+    "semantic_hash": "aeddff171c9248f40e24bfc9c67a5ee3",
+    "ast_empty": true
+  },
+  "miminium-master/asset/js/plugins/flot/examples/ajax/data-eu-gdp-growth-4.json": {
+    "mtime": 1768024921.887873,
+    "seen": 1796318528.832055,
+    "ast_hash": "b3104bbdb8d7baf0e8dcbcf171c6dee6",
+    "semantic_hash": "b3104bbdb8d7baf0e8dcbcf171c6dee6",
+    "ast_empty": true
+  },
+  "miminium-master/asset/js/plugins/flot/examples/ajax/data-eu-gdp-growth-5.json": {
+    "mtime": 1768024921.8879147,
+    "seen": 1796318528.832055,
+    "ast_hash": "3af68e8b488b88fbddf9c6f9932f7269",
+    "semantic_hash": "3af68e8b488b88fbddf9c6f9932f7269",
+    "ast_empty": true
+  },
+  "miminium-master/asset/js/plugins/flot/examples/ajax/data-eu-gdp-growth.json": {
+    "mtime": 1768024921.887955,
+    "seen": 1796318528.832056,
+    "ast_hash": "3af68e8b488b88fbddf9c6f9932f7269",
+    "semantic_hash": "3af68e8b488b88fbddf9c6f9932f7269",
+    "ast_empty": true
+  },
+  "miminium-master/asset/js/plugins/flot/examples/ajax/data-japan-gdp-growth.json": {
+    "mtime": 1768024921.887996,
+    "seen": 1796318528.832056,
+    "ast_hash": "10cceb5f2c714a7d5d863546f5556e87",
+    "semantic_hash": "10cceb5f2c714a7d5d863546f5556e87",
+    "ast_empty": true
+  },
+  "miminium-master/asset/js/plugins/flot/examples/ajax/data-usa-gdp-growth.json": {
+    "mtime": 1768024921.8880343,
+    "seen": 1796318528.832057,
+    "ast_hash": "27c9248205a714257258180f7b14e8bf",
+    "semantic_hash": "27c9248205a714257258180f7b14e8bf",
+    "ast_empty": true
+  },
+  "miminium-master/asset/js/plugins/flot/examples/examples.css": {
+    "mtime": 1768024921.8907452,
+    "seen": 1796318528.832166,
+    "ast_hash": "476f63526e087fda7fa0846ba1e5775e",
+    "semantic_hash": "476f63526e087fda7fa0846ba1e5775e",
+    "ast_empty": true
+  },
+  "miminium-master/asset/js/plugins/flot/examples/shared/jquery-ui/jquery-ui.min.css": {
+    "mtime": 1768024921.8920064,
+    "seen": 1796318528.832167,
+    "ast_hash": "c882799cf4c6d60e3ac3bc7493dc0361",
+    "semantic_hash": "c882799cf4c6d60e3ac3bc7493dc0361",
+    "ast_empty": true
+  },
+  "public/elitvid_assets/css/bootstrap.min.css": {
+    "mtime": 1768024921.9089415,
+    "seen": 1796318528.835901,
+    "ast_hash": "5d5357cb3704e1f43a1f5bfed2aebf42",
+    "semantic_hash": "5d5357cb3704e1f43a1f5bfed2aebf42",
+    "ast_empty": true
+  },
+  "public/elitvid_assets/css/jquery.ui.min.css": {
+    "mtime": 1768024921.9089873,
+    "seen": 1796318528.835902,
+    "ast_hash": "6d39b0da37016744ffb72bf7e02b0ebc",
+    "semantic_hash": "6d39b0da37016744ffb72bf7e02b0ebc",
+    "ast_empty": true
+  },
+  "public/elitvid_assets/css/plugins/animate.min.css": {
+    "mtime": 1768024921.9090753,
+    "seen": 1796318528.835902,
+    "ast_hash": "9b94c61c3f2d88793232935a0faeaf59",
+    "semantic_hash": "9b94c61c3f2d88793232935a0faeaf59",
+    "ast_empty": true
+  },
+  "public/elitvid_assets/css/plugins/bootstrap-material-datetimepicker.css": {
+    "mtime": 1768024921.9091227,
+    "seen": 1796318528.835903,
+    "ast_hash": "9b13336ae0925b1100fc9cbc9682e397",
+    "semantic_hash": "9b13336ae0925b1100fc9cbc9682e397",
+    "ast_empty": true
+  },
+  "public/elitvid_assets/css/plugins/codemirror.css": {
+    "mtime": 1768024921.9091675,
+    "seen": 1796318528.835904,
+    "ast_hash": "2336fb49f85e9fa887ada9af35223dce",
+    "semantic_hash": "2336fb49f85e9fa887ada9af35223dce",
+    "ast_empty": true
+  },
+  "public/elitvid_assets/css/plugins/datatables.bootstrap.min.css": {
+    "mtime": 1768024921.9092073,
+    "seen": 1796318528.835904,
+    "ast_hash": "4486edc8769ef3858b54dc91ddde6924",
+    "semantic_hash": "4486edc8769ef3858b54dc91ddde6924",
+    "ast_empty": true
+  },
+  "public/elitvid_assets/css/plugins/dropzone.css": {
+    "mtime": 1768024921.9092522,
+    "seen": 1796318528.835905,
+    "ast_hash": "9909fdfd5ef51ea2ce7bf3fc3db80406",
+    "semantic_hash": "9909fdfd5ef51ea2ce7bf3fc3db80406",
+    "ast_empty": true
+  },
+  "public/elitvid_assets/css/plugins/font-awesome.min.css": {
+    "mtime": 1768024921.9093132,
+    "seen": 1796318528.835906,
+    "ast_hash": "d829a2d587a2ff9422bbd564afe7c594",
+    "semantic_hash": "d829a2d587a2ff9422bbd564afe7c594",
+    "ast_empty": true
+  },
+  "public/elitvid_assets/css/plugins/fullcalendar.min.css": {
+    "mtime": 1768024921.909366,
+    "seen": 1796318528.835907,
+    "ast_hash": "d2ced5530e2497efc1caa4fefeb4bf5b",
+    "semantic_hash": "d2ced5530e2497efc1caa4fefeb4bf5b",
+    "ast_empty": true
+  },
+  "public/elitvid_assets/css/plugins/handsontable.full.min.css": {
+    "mtime": 1768024921.909424,
+    "seen": 1796318528.835907,
+    "ast_hash": "b66a1e7a2608b86c9afa94ea4b17cf30",
+    "semantic_hash": "b66a1e7a2608b86c9afa94ea4b17cf30",
+    "ast_empty": true
+  },
+  "public/elitvid_assets/css/plugins/hover.min.css": {
+    "mtime": 1768024921.9095266,
+    "seen": 1796318528.8359082,
+    "ast_hash": "a7e15908c3776c9001054c66f9790e0c",
+    "semantic_hash": "a7e15908c3776c9001054c66f9790e0c",
+    "ast_empty": true
+  },
+  "public/elitvid_assets/css/plugins/icheck/skins/all.css": {
+    "mtime": 1768024921.9096296,
+    "seen": 1796318528.8359082,
+    "ast_hash": "984e2d0a73d42ce940e24d16e7b7636f",
+    "semantic_hash": "984e2d0a73d42ce940e24d16e7b7636f",
+    "ast_empty": true
+  },
+  "public/elitvid_assets/css/plugins/icheck/skins/flat/_all.css": {
+    "mtime": 1768024921.9097054,
+    "seen": 1796318528.8359091,
+    "ast_hash": "892896b79b39649e4a3905602f25048c",
+    "semantic_hash": "892896b79b39649e4a3905602f25048c",
+    "ast_empty": true
+  },
+  "public/elitvid_assets/css/plugins/icheck/skins/flat/aero.css": {
+    "mtime": 1768024921.9097464,
+    "seen": 1796318528.8359098,
+    "ast_hash": "0fc4916423050ff2365aa067166a1692",
+    "semantic_hash": "0fc4916423050ff2365aa067166a1692",
+    "ast_empty": true
+  },
+  "public/elitvid_assets/css/plugins/icheck/skins/flat/blue.css": {
+    "mtime": 1768024921.909864,
+    "seen": 1796318528.8359098,
+    "ast_hash": "f6afd81cde24462140eec5d9f11319f8",
+    "semantic_hash": "f6afd81cde24462140eec5d9f11319f8",
+    "ast_empty": true
+  },
+  "public/elitvid_assets/css/plugins/icheck/skins/flat/flat.css": {
+    "mtime": 1768024921.9099815,
+    "seen": 1796318528.8359108,
+    "ast_hash": "6498ca770739d11a3dae9026ee59a2ad",
+    "semantic_hash": "6498ca770739d11a3dae9026ee59a2ad",
+    "ast_empty": true
+  },
+  "public/elitvid_assets/css/plugins/icheck/skins/flat/green.css": {
+    "mtime": 1768024921.9101055,
+    "seen": 1796318528.8359108,
+    "ast_hash": "3e86bab7afdde0111b9b65b9e8f1a7e0",
+    "semantic_hash": "3e86bab7afdde0111b9b65b9e8f1a7e0",
+    "ast_empty": true
+  },
+  "public/elitvid_assets/css/plugins/icheck/skins/flat/grey.css": {
+    "mtime": 1768024921.910232,
+    "seen": 1796318528.835912,
+    "ast_hash": "01d552c3d5c4957e7e44f4c59d14d2bf",
+    "semantic_hash": "01d552c3d5c4957e7e44f4c59d14d2bf",
+    "ast_empty": true
+  },
+  "public/elitvid_assets/css/plugins/icheck/skins/flat/orange.css": {
+    "mtime": 1768024921.91035,
+    "seen": 1796318528.835913,
+    "ast_hash": "72cdd9652f7b5f3de7f0b2b37ab87590",
+    "semantic_hash": "72cdd9652f7b5f3de7f0b2b37ab87590",
+    "ast_empty": true
+  },
+  "public/elitvid_assets/css/plugins/icheck/skins/flat/pink.css": {
+    "mtime": 1768024921.9104793,
+    "seen": 1796318528.835913,
+    "ast_hash": "875459a6c33862f78fc6c86bf8581b36",
+    "semantic_hash": "875459a6c33862f78fc6c86bf8581b36",
+    "ast_empty": true
+  },
+  "public/elitvid_assets/css/plugins/icheck/skins/flat/purple.css": {
+    "mtime": 1768024921.910606,
+    "seen": 1796318528.835914,
+    "ast_hash": "76a5f66b91c2cfd84c20cddf56f7dcf5",
+    "semantic_hash": "76a5f66b91c2cfd84c20cddf56f7dcf5",
+    "ast_empty": true
+  },
+  "public/elitvid_assets/css/plugins/icheck/skins/flat/red.css": {
+    "mtime": 1768024921.9107249,
+    "seen": 1796318528.835914,
+    "ast_hash": "4c70c194012dad5f9309c7bf76dcd852",
+    "semantic_hash": "4c70c194012dad5f9309c7bf76dcd852",
+    "ast_empty": true
+  },
+  "public/elitvid_assets/css/plugins/icheck/skins/flat/yellow.css": {
+    "mtime": 1768024921.9108536,
+    "seen": 1796318528.835915,
+    "ast_hash": "dcdc25df70cc708cfcbbbd05121290e8",
+    "semantic_hash": "dcdc25df70cc708cfcbbbd05121290e8",
+    "ast_empty": true
+  },
+  "public/elitvid_assets/css/plugins/icheck/skins/futurico/futurico.css": {
+    "mtime": 1768024921.9110093,
+    "seen": 1796318528.835915,
+    "ast_hash": "8a6a242573dcb7e10d9a09f467f2928a",
+    "semantic_hash": "8a6a242573dcb7e10d9a09f467f2928a",
+    "ast_empty": true
+  },
+  "public/elitvid_assets/css/plugins/icheck/skins/line/_all.css": {
+    "mtime": 1768024921.911169,
+    "seen": 1796318528.835916,
+    "ast_hash": "eacdf16917d3fb927312ec9a005b8c5e",
+    "semantic_hash": "eacdf16917d3fb927312ec9a005b8c5e",
+    "ast_empty": true
+  },
+  "public/elitvid_assets/css/plugins/icheck/skins/line/aero.css": {
+    "mtime": 1768024921.9112232,
+    "seen": 1796318528.835917,
+    "ast_hash": "5ffe9dadf141c2d629c04fd7393276ad",
+    "semantic_hash": "5ffe9dadf141c2d629c04fd7393276ad",
+    "ast_empty": true
+  },
+  "public/elitvid_assets/css/plugins/icheck/skins/line/blue.css": {
+    "mtime": 1768024921.911266,
+    "seen": 1796318528.835917,
+    "ast_hash": "7a9434d5570c397e1c8cc5c05f5d3601",
+    "semantic_hash": "7a9434d5570c397e1c8cc5c05f5d3601",
+    "ast_empty": true
+  },
+  "public/elitvid_assets/css/plugins/icheck/skins/line/green.css": {
+    "mtime": 1768024921.9113083,
+    "seen": 1796318528.8359182,
+    "ast_hash": "bbc52f7f51859af3e3ae5351c734f2cf",
+    "semantic_hash": "bbc52f7f51859af3e3ae5351c734f2cf",
+    "ast_empty": true
+  },
+  "public/elitvid_assets/css/plugins/icheck/skins/line/grey.css": {
+    "mtime": 1768024921.9113524,
+    "seen": 1796318528.8359182,
+    "ast_hash": "3a07d5fbfc9b660b271ea070e5cb7f23",
+    "semantic_hash": "3a07d5fbfc9b660b271ea070e5cb7f23",
+    "ast_empty": true
+  },
+  "public/elitvid_assets/css/plugins/icheck/skins/line/line.css": {
+    "mtime": 1768024921.9113944,
+    "seen": 1796318528.8359191,
+    "ast_hash": "7683b4413e5b60ccb8b5896d62d53f3a",
+    "semantic_hash": "7683b4413e5b60ccb8b5896d62d53f3a",
+    "ast_empty": true
+  },
+  "public/elitvid_assets/css/plugins/icheck/skins/line/orange.css": {
+    "mtime": 1768024921.9115114,
+    "seen": 1796318528.8359191,
+    "ast_hash": "c62ba0b83ff3663c3b85e3ddb52e7b00",
+    "semantic_hash": "c62ba0b83ff3663c3b85e3ddb52e7b00",
+    "ast_empty": true
+  },
+  "public/elitvid_assets/css/plugins/icheck/skins/line/pink.css": {
+    "mtime": 1768024921.911559,
+    "seen": 1796318528.8359199,
+    "ast_hash": "6f13d49cca79b2ce5eb22c96585284c6",
+    "semantic_hash": "6f13d49cca79b2ce5eb22c96585284c6",
+    "ast_empty": true
+  },
+  "public/elitvid_assets/css/plugins/icheck/skins/line/purple.css": {
+    "mtime": 1768024921.9116027,
+    "seen": 1796318528.8359208,
+    "ast_hash": "87b3b084e5772b604be3bba5cd7e277d",
+    "semantic_hash": "87b3b084e5772b604be3bba5cd7e277d",
+    "ast_empty": true
+  },
+  "public/elitvid_assets/css/plugins/icheck/skins/line/red.css": {
+    "mtime": 1768024921.9116445,
+    "seen": 1796318528.8359208,
+    "ast_hash": "d5847e8078d4fee66cbdc57b8036895a",
+    "semantic_hash": "d5847e8078d4fee66cbdc57b8036895a",
+    "ast_empty": true
+  },
+  "public/elitvid_assets/css/plugins/icheck/skins/line/yellow.css": {
+    "mtime": 1768024921.9116862,
+    "seen": 1796318528.835922,
+    "ast_hash": "a7bda65c66a8099a271d0e19fb465729",
+    "semantic_hash": "a7bda65c66a8099a271d0e19fb465729",
+    "ast_empty": true
+  },
+  "public/elitvid_assets/css/plugins/icheck/skins/minimal/_all.css": {
+    "mtime": 1768024921.9117618,
+    "seen": 1796318528.835923,
+    "ast_hash": "8c6db16d90869a75c3349eeb6ad5cafc",
+    "semantic_hash": "8c6db16d90869a75c3349eeb6ad5cafc",
+    "ast_empty": true
+  },
+  "public/elitvid_assets/css/plugins/icheck/skins/minimal/aero.css": {
+    "mtime": 1768024921.911805,
+    "seen": 1796318528.835923,
+    "ast_hash": "b29ff7b5db9ae1116dd7f1f4ad3594e3",
+    "semantic_hash": "b29ff7b5db9ae1116dd7f1f4ad3594e3",
+    "ast_empty": true
+  },
+  "public/elitvid_assets/css/plugins/icheck/skins/minimal/blue.css": {
+    "mtime": 1768024921.911924,
+    "seen": 1796318528.835924,
+    "ast_hash": "90ec644dddad4fe16d970911be849b3f",
+    "semantic_hash": "90ec644dddad4fe16d970911be849b3f",
+    "ast_empty": true
+  },
+  "public/elitvid_assets/css/plugins/icheck/skins/minimal/green.css": {
+    "mtime": 1768024921.912042,
+    "seen": 1796318528.835924,
+    "ast_hash": "9de9c97154ecc39e9512642c97449e69",
+    "semantic_hash": "9de9c97154ecc39e9512642c97449e69",
+    "ast_empty": true
+  },
+  "public/elitvid_assets/css/plugins/icheck/skins/minimal/grey.css": {
+    "mtime": 1768024921.9121547,
+    "seen": 1796318528.835925,
+    "ast_hash": "ed55fb9cdcdfa503a346ff195c598644",
+    "semantic_hash": "ed55fb9cdcdfa503a346ff195c598644",
+    "ast_empty": true
+  },
+  "public/elitvid_assets/css/plugins/icheck/skins/minimal/minimal.css": {
+    "mtime": 1768024921.9122593,
+    "seen": 1796318528.835925,
+    "ast_hash": "fb2654cc92fea7e959ae455ef35c9b70",
+    "semantic_hash": "fb2654cc92fea7e959ae455ef35c9b70",
+    "ast_empty": true
+  },
+  "public/elitvid_assets/css/plugins/icheck/skins/minimal/orange.css": {
+    "mtime": 1768024921.9123738,
+    "seen": 1796318528.835926,
+    "ast_hash": "eba2994ceac6de7f6d7b6dfa2ccdfb27",
+    "semantic_hash": "eba2994ceac6de7f6d7b6dfa2ccdfb27",
+    "ast_empty": true
+  },
+  "public/elitvid_assets/css/plugins/icheck/skins/minimal/pink.css": {
+    "mtime": 1768024921.912483,
+    "seen": 1796318528.835927,
+    "ast_hash": "f4f31d908573542ed6e5586cd856681f",
+    "semantic_hash": "f4f31d908573542ed6e5586cd856681f",
+    "ast_empty": true
+  },
+  "public/elitvid_assets/css/plugins/icheck/skins/minimal/purple.css": {
+    "mtime": 1768024921.9125905,
+    "seen": 1796318528.835927,
+    "ast_hash": "76801cbb779391bed61f4e63721d54ad",
+    "semantic_hash": "76801cbb779391bed61f4e63721d54ad",
+    "ast_empty": true
+  },
+  "public/elitvid_assets/css/plugins/icheck/skins/minimal/red.css": {
+    "mtime": 1768024921.9126964,
+    "seen": 1796318528.835928,
+    "ast_hash": "3152f95b41fe987e09f98956b21066ec",
+    "semantic_hash": "3152f95b41fe987e09f98956b21066ec",
+    "ast_empty": true
+  },
+  "public/elitvid_assets/css/plugins/icheck/skins/minimal/yellow.css": {
+    "mtime": 1768024921.9128006,
+    "seen": 1796318528.835928,
+    "ast_hash": "6b5685a8b8ecde9a787c63d30d146244",
+    "semantic_hash": "6b5685a8b8ecde9a787c63d30d146244",
+    "ast_empty": true
+  },
+  "public/elitvid_assets/css/plugins/icheck/skins/polaris/polaris.css": {
+    "mtime": 1768024921.9129403,
+    "seen": 1796318528.8359292,
+    "ast_hash": "2d4876e81c8204938737b8700fd9b525",
+    "semantic_hash": "2d4876e81c8204938737b8700fd9b525",
+    "ast_empty": true
+  },
+  "public/elitvid_assets/css/plugins/icheck/skins/square/_all.css": {
+    "mtime": 1768024921.9131227,
+    "seen": 1796318528.8359292,
+    "ast_hash": "853da1dd86643a4783ec32fb1fea4898",
+    "semantic_hash": "853da1dd86643a4783ec32fb1fea4898",
+    "ast_empty": true
+  },
+  "public/elitvid_assets/css/plugins/icheck/skins/square/aero.css": {
+    "mtime": 1768024921.913161,
+    "seen": 1796318528.83593,
+    "ast_hash": "5babda3c40768bde3b5de4bb3366e653",
+    "semantic_hash": "5babda3c40768bde3b5de4bb3366e653",
+    "ast_empty": true
+  },
+  "public/elitvid_assets/css/plugins/icheck/skins/square/blue.css": {
+    "mtime": 1768024921.9132745,
+    "seen": 1796318528.83593,
+    "ast_hash": "27c54714b1f46300b38f79901e92cf41",
+    "semantic_hash": "27c54714b1f46300b38f79901e92cf41",
+    "ast_empty": true
+  },
+  "public/elitvid_assets/css/plugins/icheck/skins/square/green.css": {
+    "mtime": 1768024921.9133904,
+    "seen": 1796318528.8359308,
+    "ast_hash": "6dae5963904824da748166002f8eaab4",
+    "semantic_hash": "6dae5963904824da748166002f8eaab4",
+    "ast_empty": true
+  },
+  "public/elitvid_assets/css/plugins/icheck/skins/square/grey.css": {
+    "mtime": 1768024921.9135115,
+    "seen": 1796318528.835932,
+    "ast_hash": "fc61fccb3cd44814ce9537d477f3294a",
+    "semantic_hash": "fc61fccb3cd44814ce9537d477f3294a",
+    "ast_empty": true
+  },
+  "public/elitvid_assets/css/plugins/icheck/skins/square/orange.css": {
+    "mtime": 1768024921.9136283,
+    "seen": 1796318528.835932,
+    "ast_hash": "2af230d6a941ab7db49f7c379a8f7093",
+    "semantic_hash": "2af230d6a941ab7db49f7c379a8f7093",
+    "ast_empty": true
+  },
+  "public/elitvid_assets/css/plugins/icheck/skins/square/pink.css": {
+    "mtime": 1768024921.9137485,
+    "seen": 1796318528.835932,
+    "ast_hash": "0dcd92acebbbf36369ffca36c2e84533",
+    "semantic_hash": "0dcd92acebbbf36369ffca36c2e84533",
+    "ast_empty": true
+  },
+  "public/elitvid_assets/css/plugins/icheck/skins/square/purple.css": {
+    "mtime": 1768024921.9138641,
+    "seen": 1796318528.835933,
+    "ast_hash": "4cb4a9eb25013e3c8d398b45510dbff9",
+    "semantic_hash": "4cb4a9eb25013e3c8d398b45510dbff9",
+    "ast_empty": true
+  },
+  "public/elitvid_assets/css/plugins/icheck/skins/square/red.css": {
+    "mtime": 1768024921.9139853,
+    "seen": 1796318528.835934,
+    "ast_hash": "f977cfa58f6855ad8345608afd7b2065",
+    "semantic_hash": "f977cfa58f6855ad8345608afd7b2065",
+    "ast_empty": true
+  },
+  "public/elitvid_assets/css/plugins/icheck/skins/square/square.css": {
+    "mtime": 1768024921.9141095,
+    "seen": 1796318528.835934,
+    "ast_hash": "c7de56ce73febdcb027777c4e1d8df2a",
+    "semantic_hash": "c7de56ce73febdcb027777c4e1d8df2a",
+    "ast_empty": true
+  },
+  "public/elitvid_assets/css/plugins/icheck/skins/square/yellow.css": {
+    "mtime": 1768024921.9142237,
+    "seen": 1796318528.8359349,
+    "ast_hash": "f8449b6572e2edea3cd1390c957100b6",
+    "semantic_hash": "f8449b6572e2edea3cd1390c957100b6",
+    "ast_empty": true
+  },
+  "public/elitvid_assets/css/plugins/ionrangeslider/ion.rangeSlider.css": {
+    "mtime": 1768024921.914372,
+    "seen": 1796318528.8359349,
+    "ast_hash": "ebeaf8ee0e04d67d172ee639713fad1b",
+    "semantic_hash": "ebeaf8ee0e04d67d172ee639713fad1b",
+    "ast_empty": true
+  },
+  "public/elitvid_assets/css/plugins/ionrangeslider/ion.rangeSlider.skinFlat.css": {
+    "mtime": 1768024921.9144077,
+    "seen": 1796318528.835936,
+    "ast_hash": "9e1f457165281763473fcc923268d99e",
+    "semantic_hash": "9e1f457165281763473fcc923268d99e",
+    "ast_empty": true
+  },
+  "public/elitvid_assets/css/plugins/ionrangeslider/ion.rangeSlider.skinHTML5.css": {
+    "mtime": 1768024921.9144478,
+    "seen": 1796318528.835936,
+    "ast_hash": "7527c2a31899e27ddbc0fcba8dfc3b8d",
+    "semantic_hash": "7527c2a31899e27ddbc0fcba8dfc3b8d",
+    "ast_empty": true
+  },
+  "public/elitvid_assets/css/plugins/ionrangeslider/ion.rangeSlider.skinModern.css": {
+    "mtime": 1768024921.9144866,
+    "seen": 1796318528.835937,
+    "ast_hash": "be757e7dc06a0758f7ebe6f39708c2fd",
+    "semantic_hash": "be757e7dc06a0758f7ebe6f39708c2fd",
+    "ast_empty": true
+  },
+  "public/elitvid_assets/css/plugins/ionrangeslider/ion.rangeSlider.skinNice.css": {
+    "mtime": 1768024921.9145248,
+    "seen": 1796318528.835937,
+    "ast_hash": "880d59472d840ccf5c25cfd66ab68503",
+    "semantic_hash": "880d59472d840ccf5c25cfd66ab68503",
+    "ast_empty": true
+  },
+  "public/elitvid_assets/css/plugins/ionrangeslider/ion.rangeSlider.skinSimple.css": {
+    "mtime": 1768024921.9145594,
+    "seen": 1796318528.835938,
+    "ast_hash": "5544d75043df1b4adc300d172c6ff860",
+    "semantic_hash": "5544d75043df1b4adc300d172c6ff860",
+    "ast_empty": true
+  },
+  "public/elitvid_assets/css/plugins/ionrangeslider/normalize.css": {
+    "mtime": 1768024921.9146008,
+    "seen": 1796318528.835938,
+    "ast_hash": "ae65a946b5385bd48861c6ce3895e3e8",
+    "semantic_hash": "ae65a946b5385bd48861c6ce3895e3e8",
+    "ast_empty": true
+  },
+  "public/elitvid_assets/css/plugins/jquery.steps.css": {
+    "mtime": 1768024921.914641,
+    "seen": 1796318528.8359392,
+    "ast_hash": "7323bfa8198d27911760118fb264f3df",
+    "semantic_hash": "7323bfa8198d27911760118fb264f3df",
+    "ast_empty": true
+  },
+  "public/elitvid_assets/css/plugins/mediaelementplayer.css": {
+    "mtime": 1768024921.9146929,
+    "seen": 1796318528.8359392,
+    "ast_hash": "c906d0bfa71304f62b2bab908a2bc785",
+    "semantic_hash": "c906d0bfa71304f62b2bab908a2bc785",
+    "ast_empty": true
+  },
+  "public/elitvid_assets/css/plugins/normalize.css": {
+    "mtime": 1768024921.914733,
+    "seen": 1796318528.8359401,
+    "ast_hash": "4555077d49642ee7558d9e12bc9660e5",
+    "semantic_hash": "4555077d49642ee7558d9e12bc9660e5",
+    "ast_empty": true
+  },
+  "public/elitvid_assets/css/plugins/nouislider.min.css": {
+    "mtime": 1768024921.9147747,
+    "seen": 1796318528.8359401,
+    "ast_hash": "48a0a6f6c14c1b3b36c851d2c7f050b7",
+    "semantic_hash": "48a0a6f6c14c1b3b36c851d2c7f050b7",
+    "ast_empty": true
+  },
+  "public/elitvid_assets/css/plugins/select2.min.css": {
+    "mtime": 1768024921.9148197,
+    "seen": 1796318528.835941,
+    "ast_hash": "51d5b137e9f48c09be01751014b44292",
+    "semantic_hash": "51d5b137e9f48c09be01751014b44292",
+    "ast_empty": true
+  },
+  "public/elitvid_assets/css/plugins/simple-line-icons.css": {
+    "mtime": 1768024921.9148664,
+    "seen": 1796318528.8359418,
+    "ast_hash": "7221971ef1857a5290413c662926b2dd",
+    "semantic_hash": "7221971ef1857a5290413c662926b2dd",
+    "ast_empty": true
+  },
+  "public/elitvid_assets/css/plugins/spinkit.css": {
+    "mtime": 1768024921.914915,
+    "seen": 1796318528.8359418,
+    "ast_hash": "ff16eadca04b76580f85bd3d240c7b8c",
+    "semantic_hash": "ff16eadca04b76580f85bd3d240c7b8c",
+    "ast_empty": true
+  },
+  "public/elitvid_assets/css/plugins/summernote.css": {
+    "mtime": 1768024921.9149659,
+    "seen": 1796318528.835943,
+    "ast_hash": "ef99f350cc4d4102afbfd21f8f609eef",
+    "semantic_hash": "ef99f350cc4d4102afbfd21f8f609eef",
+    "ast_empty": true
+  },
+  "public/elitvid_assets/css/plugins/typebase.css": {
+    "mtime": 1768024921.9150057,
+    "seen": 1796318528.835943,
+    "ast_hash": "bac87f53d51f4f0a7a8c5bb6203172a2",
+    "semantic_hash": "bac87f53d51f4f0a7a8c5bb6203172a2",
+    "ast_empty": true
+  },
+  "public/elitvid_assets/css/style.css": {
+    "mtime": 1768024921.9151444,
+    "seen": 1796318528.835944,
+    "ast_hash": "60b1af9bc21b0f83c92a8a661be5eddf",
+    "semantic_hash": "60b1af9bc21b0f83c92a8a661be5eddf",
+    "ast_empty": true
+  },
+  "public/elitvid_assets/js/plugins/flot/examples/ajax/data-eu-gdp-growth-1.json": {
+    "mtime": 1768024921.9545126,
+    "seen": 1796318528.836332,
+    "ast_hash": "02c7c2ebab6434bd8c5dc1437dfc4011",
+    "semantic_hash": "02c7c2ebab6434bd8c5dc1437dfc4011",
+    "ast_empty": true
+  },
+  "public/elitvid_assets/js/plugins/flot/examples/ajax/data-eu-gdp-growth-2.json": {
+    "mtime": 1768024921.9545577,
+    "seen": 1796318528.836333,
+    "ast_hash": "041923827e2d9d4eb65671985feebd78",
+    "semantic_hash": "041923827e2d9d4eb65671985feebd78",
+    "ast_empty": true
+  },
+  "public/elitvid_assets/js/plugins/flot/examples/ajax/data-eu-gdp-growth-3.json": {
+    "mtime": 1768024921.954599,
+    "seen": 1796318528.836334,
+    "ast_hash": "aeddff171c9248f40e24bfc9c67a5ee3",
+    "semantic_hash": "aeddff171c9248f40e24bfc9c67a5ee3",
+    "ast_empty": true
+  },
+  "public/elitvid_assets/js/plugins/flot/examples/ajax/data-eu-gdp-growth-4.json": {
+    "mtime": 1768024921.9546402,
+    "seen": 1796318528.836334,
+    "ast_hash": "b3104bbdb8d7baf0e8dcbcf171c6dee6",
+    "semantic_hash": "b3104bbdb8d7baf0e8dcbcf171c6dee6",
+    "ast_empty": true
+  },
+  "public/elitvid_assets/js/plugins/flot/examples/ajax/data-eu-gdp-growth-5.json": {
+    "mtime": 1768024921.954684,
+    "seen": 1796318528.8363352,
+    "ast_hash": "3af68e8b488b88fbddf9c6f9932f7269",
+    "semantic_hash": "3af68e8b488b88fbddf9c6f9932f7269",
+    "ast_empty": true
+  },
+  "public/elitvid_assets/js/plugins/flot/examples/ajax/data-eu-gdp-growth.json": {
+    "mtime": 1768024921.954723,
+    "seen": 1796318528.8363361,
+    "ast_hash": "3af68e8b488b88fbddf9c6f9932f7269",
+    "semantic_hash": "3af68e8b488b88fbddf9c6f9932f7269",
+    "ast_empty": true
+  },
+  "public/elitvid_assets/js/plugins/flot/examples/ajax/data-japan-gdp-growth.json": {
+    "mtime": 1768024921.9547606,
+    "seen": 1796318528.8363361,
+    "ast_hash": "10cceb5f2c714a7d5d863546f5556e87",
+    "semantic_hash": "10cceb5f2c714a7d5d863546f5556e87",
+    "ast_empty": true
+  },
+  "public/elitvid_assets/js/plugins/flot/examples/ajax/data-usa-gdp-growth.json": {
+    "mtime": 1768024921.9547992,
+    "seen": 1796318528.8363369,
+    "ast_hash": "27c9248205a714257258180f7b14e8bf",
+    "semantic_hash": "27c9248205a714257258180f7b14e8bf",
+    "ast_empty": true
+  },
+  "public/elitvid_assets/js/plugins/flot/examples/examples.css": {
+    "mtime": 1768024921.9572845,
+    "seen": 1796318528.836444,
+    "ast_hash": "476f63526e087fda7fa0846ba1e5775e",
+    "semantic_hash": "476f63526e087fda7fa0846ba1e5775e",
+    "ast_empty": true
+  },
+  "public/elitvid_assets/js/plugins/flot/examples/shared/jquery-ui/jquery-ui.min.css": {
+    "mtime": 1768024921.958399,
+    "seen": 1796318528.836444,
+    "ast_hash": "c882799cf4c6d60e3ac3bc7493dc0361",
+    "semantic_hash": "c882799cf4c6d60e3ac3bc7493dc0361",
+    "ast_empty": true
+  },
+  "public/elitvid_assets/newDesign/newDesign/reset.css": {
+    "mtime": 1768024922.2359335,
+    "seen": 1796318528.8408508,
+    "ast_hash": "b2fe345d909a37c1b59673d036f06b9f",
+    "semantic_hash": "b2fe345d909a37c1b59673d036f06b9f",
+    "ast_empty": true
+  },
+  "public/elitvid_assets/newDesign/newDesign/style.css": {
+    "mtime": 1774287336.878266,
+    "seen": 1796318528.840854,
+    "ast_hash": "22dcb3cf4b4713ea30ef336ae4c8af11",
+    "semantic_hash": "22dcb3cf4b4713ea30ef336ae4c8af11",
+    "ast_empty": true
+  },
+  "public/elitvid_assets/newDesign/newDesign/swiper-bundle.min.css": {
+    "mtime": 1768024922.236215,
+    "seen": 1796318528.8408551,
+    "ast_hash": "4678646c8c46e23822873240b9183406",
+    "semantic_hash": "4678646c8c46e23822873240b9183406",
+    "ast_empty": true
+  },
+  "public/elitvid_assets/newDesign/newDesign/swiper.min.css": {
+    "mtime": 1768024922.2364936,
+    "seen": 1796318528.840987,
+    "ast_hash": "b2569e05e16d4a7fc4cd34a16971eaba",
+    "semantic_hash": "b2569e05e16d4a7fc4cd34a16971eaba",
+    "ast_empty": true
+  },
+  "public/elitvid_assets/redesign/redesign.css": {
+    "mtime": 1795711894.8515303,
+    "seen": 1796318528.841185,
+    "ast_hash": "3d89052f79eca3184ca2e65806fb429e",
+    "semantic_hash": "3d89052f79eca3184ca2e65806fb429e",
+    "ast_empty": true
+  },
+  "public/elitvid_assets/reset.css": {
+    "mtime": 1768024922.2369149,
+    "seen": 1796318528.8413272,
+    "ast_hash": "b2fe345d909a37c1b59673d036f06b9f",
+    "semantic_hash": "b2fe345d909a37c1b59673d036f06b9f",
+    "ast_empty": true
+  },
+  "public/elitvid_assets/style.css": {
+    "mtime": 1768024922.2381942,
+    "seen": 1796318528.8419259,
+    "ast_hash": "361c8a7a492d975893fe7d3843c221b5",
+    "semantic_hash": "361c8a7a492d975893fe7d3843c221b5",
+    "ast_empty": true
+  },
+  "resources/css/app.css": {
+    "mtime": 1768024922.2660263,
+    "seen": 1796318528.841963,
+    "ast_hash": "c040ed42da55bbd3300ce3fb11cfc458",
+    "semantic_hash": "c040ed42da55bbd3300ce3fb11cfc458",
+    "ast_empty": true
+  },
+  "package-lock.json": {
+    "mtime": 1795274201.171032,
+    "seen": 1796318528.8486211,
+    "ast_hash": "11524b0fdc8e14007b58c14cd7ca9bde",
+    "semantic_hash": "11524b0fdc8e14007b58c14cd7ca9bde"
+  },
+  "scripts/check-docs.sh": {
+    "mtime": 1796318850.0406377,
+    "seen": 1796318888.1149938,
+    "ast_hash": "1742708509a0ba6c55641c097f9ae3dd",
+    "semantic_hash": "1742708509a0ba6c55641c097f9ae3dd"
+  },
+  "scripts/stop-checks.sh": {
+    "mtime": 1796318893.9082642,
+    "seen": 1796319285.3746262,
+    "ast_hash": "bb7a2807c54d9a6d3683a9e7db64f959",
+    "semantic_hash": "bb7a2807c54d9a6d3683a9e7db64f959"
+  },
+  ".claude/settings.json": {
+    "mtime": 1796319111.729,
+    "seen": 1796319285.3428538,
+    "ast_hash": "c6e947497835caed34266584e1cd07cf",
+    "semantic_hash": "c6e947497835caed34266584e1cd07cf",
+    "ast_empty": true
   }
 }
