@@ -391,12 +391,6 @@ parameters:
 			path: app/Http/Controllers/Admin/ProductController.php
 
 		-
-			message: '#^Relation ''images'' is not found in App\\Models\\Product model\.$#'
-			identifier: larastan.relationExistence
-			count: 1
-			path: app/Http/Controllers/Admin/ProductController.php
-
-		-
 			message: '#^Relation ''pot'' is not found in App\\Models\\Product model\.$#'
 			identifier: larastan.relationExistence
 			count: 1
@@ -559,12 +553,6 @@ parameters:
 			path: app/Http/Controllers/BenchController.php
 
 		-
-			message: '#^Relation ''images'' is not found in App\\Models\\Product model\.$#'
-			identifier: larastan.relationExistence
-			count: 6
-			path: app/Http/Controllers/BenchController.php
-
-		-
 			message: '#^Using nullsafe property access "\?\-\>meta_description" on left side of \?\? is unnecessary\. Use \-\> instead\.$#'
 			identifier: nullsafe.neverNull
 			count: 1
@@ -712,12 +700,6 @@ parameters:
 			message: '#^Relation ''gallery_images'' is not found in App\\Models\\Gallery model\.$#'
 			identifier: larastan.relationExistence
 			count: 1
-			path: app/Http/Controllers/PotController.php
-
-		-
-			message: '#^Relation ''images'' is not found in App\\Models\\Product model\.$#'
-			identifier: larastan.relationExistence
-			count: 4
 			path: app/Http/Controllers/PotController.php
 
 		-
@@ -1087,19 +1069,7 @@ parameters:
 			path: app/Models/PotProduct.php
 
 		-
-			message: '#^Access to an undefined property App\\Models\\Product\:\:\$images\.$#'
-			identifier: property.notFound
-			count: 2
-			path: app/Models/Product.php
-
-		-
 			message: '#^Method App\\Models\\Product\:\:bench\(\) has no return type specified\.$#'
-			identifier: missingType.return
-			count: 1
-			path: app/Models/Product.php
-
-		-
-			message: '#^Method App\\Models\\Product\:\:images\(\) has no return type specified\.$#'
 			identifier: missingType.return
 			count: 1
 			path: app/Models/Product.php
@@ -1369,12 +1339,6 @@ parameters:
 			path: app/Repositories/UrnRepository.php
 
 		-
-			message: '#^Relation ''images'' is not found in App\\Models\\Product model\.$#'
-			identifier: larastan.relationExistence
-			count: 3
-			path: app/Repositories/UrnRepository.php
-
-		-
 			message: '#^Relation ''urn'' is not found in App\\Models\\Product model\.$#'
 			identifier: larastan.relationExistence
 			count: 3
@@ -1498,12 +1462,6 @@ parameters:
 			message: '#^Access to an undefined property App\\Models\\Product\:\:\$bench\.$#'
 			identifier: property.notFound
 			count: 2
-			path: app/Services/Admin/ProductService.php
-
-		-
-			message: '#^Access to an undefined property App\\Models\\Product\:\:\$images\.$#'
-			identifier: property.notFound
-			count: 1
 			path: app/Services/Admin/ProductService.php
 
 		-

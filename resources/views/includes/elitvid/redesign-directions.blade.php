@@ -12,7 +12,7 @@
     </div>
     <x-elitvid.direction-card :href="route('pots')" :image="$photo('pots')" label="Кашпо" />
     <x-elitvid.direction-card :image="$photo('flowers')" label="Цветы" />
-    <x-elitvid.direction-card :image="$photo('plants')" label="Растения" />
+    <x-elitvid.direction-card :href="route('plants')" :image="$photo('plants')" label="Растения" />
     <x-elitvid.direction-card :href="route('benches')" :image="$photo('benches')" label="Скамьи" />
     <x-elitvid.direction-card :href="route('static_page', ['slug' => 'kamennye-rotondy-kolonny'])" :image="$photo('rotunda')" label="Ротонды и колоннады" />
     <x-elitvid.direction-card :href="route('static_page', ['slug' => 'kamennye-navesy-i-parklety'])" :image="$photo('parklets')" label="Парклеты, навесы" />

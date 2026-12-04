@@ -43,6 +43,12 @@
 | `DELETE` | `/admin/static_pages/{static_page}` | static_pages.destroy | `Admin\StaticPageController@destroy` | auth; роли: admin, manager, viewer; роли: admin |
 | `GET` | `/admin/static_pages/{static_page}/edit` | static_pages.edit | `Admin\StaticPageController@edit` | auth; роли: admin, manager, viewer |
 | `GET` | `/admin/urns` | admin_urns | `Admin\UrnController@index` | auth; роли: admin, manager, viewer |
+| `GET` | `/admin/plants` | admin_plants.index | `Admin\PlantController@index` | auth; роли: admin, manager, viewer |
+| `GET` | `/admin/plants/create` | admin_plants.create | `Admin\PlantController@create` | auth; роли: admin, manager, viewer |
+| `GET` | `/admin/plants/{plant}/edit` | admin_plants.edit | `Admin\PlantController@edit` | auth; роли: admin, manager, viewer |
+| `POST` | `/admin/plants` | admin_plants.store | `Admin\PlantController@store` | auth; роли: admin, manager, viewer; кроме: viewer |
+| `PUT` | `/admin/plants/{plant}` | admin_plants.update | `Admin\PlantController@update` | auth; роли: admin, manager, viewer; кроме: viewer |
+| `DELETE` | `/admin/plants/{plant}` | admin_plants.destroy | `Admin\PlantController@destroy` | auth; роли: admin, manager, viewer; роли: admin |
 | `GET` | `/admin/users` | users.index | `Admin\UserController@index` | auth; роли: admin, manager, viewer; роли: admin |
 | `POST` | `/admin/users` | users.store | `Admin\UserController@store` | auth; роли: admin, manager, viewer; роли: admin |
 | `GET` | `/admin/users/create` | users.create | `Admin\UserController@create` | auth; роли: admin, manager, viewer; роли: admin |

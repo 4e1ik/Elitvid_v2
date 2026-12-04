@@ -15,3 +15,4 @@
 ```
 
 - [0001](0001-proverki-v-konteinere-playwright.md) — проверки вёрстки в контейнере Playwright, адрес localhost:8080.
+- [0002](0002-rasteniya-tovar-bez-stranicy.md) — растения: товар `products` без страницы, свой раздел админки.

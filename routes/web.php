@@ -2,30 +2,32 @@
 
 use App\Http\Controllers\Admin\AdminController;
 use App\Http\Controllers\Admin\Auth\LoginController;
-use App\Http\Controllers\Admin\UserController;
 use App\Http\Controllers\Admin\BenchController as AdminBenchController;
 use App\Http\Controllers\Admin\BlogController;
+use App\Http\Controllers\Admin\ImageController;
+use App\Http\Controllers\Admin\MailController as AdminMailController;
+use App\Http\Controllers\Admin\OrderController as AdminOrderController;
 use App\Http\Controllers\Admin\PageContentController;
+use App\Http\Controllers\Admin\PlantController as AdminPlantController;
 use App\Http\Controllers\Admin\PotController as AdminPotController;
-use App\Http\Controllers\Admin\UrnController as AdminUrnController;
 use App\Http\Controllers\Admin\ProductController;
 use App\Http\Controllers\Admin\StaticImagesController;
 use App\Http\Controllers\Admin\StaticPageController;
+use App\Http\Controllers\Admin\UrnController as AdminUrnController;
+use App\Http\Controllers\Admin\UserController;
 use App\Http\Controllers\BenchController;
 use App\Http\Controllers\BollardsAndFencingController;
-use App\Http\Controllers\MailController;
-use App\Http\Controllers\MailAttachmentController;
-use App\Http\Controllers\Admin\MailController as AdminMailController;
-use App\Http\Controllers\Admin\OrderController as AdminOrderController;
 use App\Http\Controllers\CartController;
+use App\Http\Controllers\MailAttachmentController;
+use App\Http\Controllers\MailController;
 use App\Http\Controllers\MainController;
+use App\Http\Controllers\PlantController;
 use App\Http\Controllers\PotController;
 use App\Http\Controllers\SitemapController;
 use App\Http\Controllers\StaticPagesController;
 use App\Http\Controllers\UrnController;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
-
 
 /*
 |--------------------------------------------------------------------------
@@ -37,12 +39,11 @@ use Illuminate\Support\Facades\Route;
 |
 */
 
-
 Route::get('/', [MainController::class, 'index'])->name('home');
-//Route::get('/test', [MainController::class, 'test'])->name('test');
-Route::get('/thank_you', function (Request $request){
+// Route::get('/test', [MainController::class, 'test'])->name('test');
+Route::get('/thank_you', function (Request $request) {
     return view('includes.elitvid.thank_you', [
-        'referrer' => $request->query('referrer', '/')
+        'referrer' => $request->query('referrer', '/'),
     ]);
 })->name('thank-you');
 
@@ -104,6 +105,7 @@ Route::prefix('napravleniya')->group(function () {
     });
 
     Route::get('/sbornye-klumby', [MainController::class, 'flowerbeds'])->name('flowerbeds');
+    Route::get('/rasteniya', [PlantController::class, 'index'])->name('plants');
     Route::get('/{slug}', [StaticPagesController::class, 'index'])->name('static_page');
 });
 
@@ -142,6 +144,10 @@ Route::middleware(['auth', 'role.access:admin,manager,viewer'])->prefix('admin')
 
     Route::get('/urns', [AdminUrnController::class, 'index'])->name('admin_urns');
 
+    Route::get('/plants', [AdminPlantController::class, 'index'])->name('admin_plants.index');
+    Route::get('/plants/create', [AdminPlantController::class, 'create'])->name('admin_plants.create');
+    Route::get('/plants/{plant}/edit', [AdminPlantController::class, 'edit'])->name('admin_plants.edit');
+
     Route::prefix('static_images')->group(function () {
         Route::get('/{page}', [AdminController::class, 'static_images'])->name('admin_static_images');
     });
@@ -173,7 +179,7 @@ Route::middleware(['auth', 'role.access:admin,manager,viewer'])->prefix('admin')
     Route::get('products/{product}/edit', [ProductController::class, 'edit'])->name('products.edit');
 
     Route::middleware('deny.roles:viewer')->group(function () {
-        Route::put('/images/{image}/update', [\App\Http\Controllers\Admin\ImageController::class, 'update'])->name('images.update');
+        Route::put('/images/{image}/update', [ImageController::class, 'update'])->name('images.update');
         Route::put('/page-contents/{pageContent}', [PageContentController::class, 'update'])->name('admin_page_contents.update');
         Route::put('/static_images/{static_image}/update', [StaticImagesController::class, 'update'])->name('static_images.update');
 
@@ -181,12 +187,15 @@ Route::middleware(['auth', 'role.access:admin,manager,viewer'])->prefix('admin')
         Route::resource('static_pages', StaticPageController::class)->only(['store', 'update']);
         Route::post('products', [ProductController::class, 'store'])->name('products.store');
         Route::put('products/{product}', [ProductController::class, 'update'])->name('products.update');
+        Route::post('/plants', [AdminPlantController::class, 'store'])->name('admin_plants.store');
+        Route::put('/plants/{plant}', [AdminPlantController::class, 'update'])->name('admin_plants.update');
     });
 
     Route::middleware('role.access:admin')->group(function () {
-        Route::delete('/images/{image}/delete', [\App\Http\Controllers\Admin\ImageController::class, 'destroy'])->name('images.destroy');
+        Route::delete('/images/{image}/delete', [ImageController::class, 'destroy'])->name('images.destroy');
         Route::delete('blogs/{blog}', [BlogController::class, 'destroy'])->name('blogs.destroy');
         Route::delete('static_pages/{static_page}', [StaticPageController::class, 'destroy'])->name('static_pages.destroy');
         Route::delete('products/{product}', [ProductController::class, 'destroy'])->name('products.destroy');
+        Route::delete('/plants/{plant}', [AdminPlantController::class, 'destroy'])->name('admin_plants.destroy');
     });
 });

@@ -567,7 +567,8 @@
 .rd-page .rd-hero--lines,
 .rd-page .rd-hero--solo,
 .rd-page .rd-hero--flowerbeds,
-.rd-page .rd-hero--urns {
+.rd-page .rd-hero--urns,
+.rd-page .rd-hero--plants {
     background-position: center top;
     background-size: max(100%, 1440px) auto;
 }
@@ -579,6 +580,8 @@
 .rd-page .rd-hero--lines { background-image: url("images/lines-hero.webp"); }
 .rd-page .rd-hero--solo { background-image: url("images/solo-hero.webp"); }
 .rd-page .rd-hero--flowerbeds { background-image: url("images/flowerbeds-hero.webp"); }
+.rd-page .rd-hero--plants { background-image: url("images/plants-hero.webp"); }
+.rd-page .rd-hero--plants p:not(.rd-stages) { max-width: 367px; }
 /* фон выше блока (657 против 560 px) — низ уходит в фон градиентом, как в кадре 246-1882 */
 .rd-page .rd-hero--urns {
     background-image: linear-gradient(0deg, #1a1b20 0, rgba(26, 27, 32, 0) 220px), url("images/urns-hero.webp");
@@ -1590,6 +1593,7 @@
     .rd-hero--solo .rd-hero__photo { background-image: url("images/solo-hero.webp"); }
     .rd-hero--flowerbeds .rd-hero__photo { background-image: url("images/flowerbeds-hero.webp"); }
     .rd-hero--urns .rd-hero__photo { background-image: url("images/urns-hero.webp"); }
+    .rd-hero--plants .rd-hero__photo { background-image: url("images/plants-hero.webp"); }
 
     .rd-page .rd-text,
     .rd-page .rd-section.rd-text p,
@@ -1613,7 +1617,8 @@
     .rd-hero--lines .rd-hero__photo,
     .rd-hero--solo .rd-hero__photo,
     .rd-hero--flowerbeds .rd-hero__photo,
-    .rd-hero--urns .rd-hero__photo {
+    .rd-hero--urns .rd-hero__photo,
+    .rd-hero--plants .rd-hero__photo {
         background-position: right center;
     }
 
@@ -2313,4 +2318,204 @@ main .offered_products--urns .offered_product_slider .swiper-slide .direction__l
     width: 100%;
     aspect-ratio: 4 / 3;
     object-fit: contain;
+}
+
+/* «Растения» — кадр 318:4013: строки списка, размеры L/W/H, пагинация (спека 017) */
+.rd-page .rd-plants h2 {
+    margin-bottom: 8px;
+    font-size: 40px;
+    text-transform: uppercase;
+}
+
+.rd-plants__list {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.rd-plant {
+    display: flex;
+    align-items: center;
+    gap: 50px;
+    position: relative;
+    padding: 24px 0 35px;
+    border-bottom: 1px solid #979797;
+    color: #fff;
+}
+
+/* вертикальный штрих 35px в начале разделителя, как в корзине */
+.rd-plant::after {
+    content: "";
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 1px;
+    height: 35px;
+    background: #979797;
+}
+
+.rd-plant__photo {
+    flex: 0 0 177px;
+    height: 220px;
+    position: relative;
+    background: url("images/plant-circle.svg") center bottom / 177px 177px no-repeat;
+}
+
+.rd-plant__photo img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    object-position: center bottom;
+}
+
+.rd-plant__info {
+    display: flex;
+    flex: 1 1 auto;
+    flex-direction: column;
+    gap: 22px;
+    min-width: 0;
+}
+
+.rd-page .rd-section .rd-plant__name {
+    max-width: 425px;
+    margin: 0;
+    font-family: "Montserrat-SemiBold", sans-serif;
+    font-size: 18px;
+    font-weight: 600;
+    overflow-wrap: anywhere;
+}
+
+.rd-plant__article {
+    margin: 0;
+    font-size: 14px;
+}
+
+.rd-plant__cart {
+    flex: 0 0 auto;
+    align-self: flex-end;
+    margin: 0 25px 0 auto;
+}
+
+.rd-plant__cart .rd-btn--ghost {
+    width: 269px;
+    height: 50px;
+    font-size: 16px;
+}
+
+.rd-dims {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 50px;
+    margin: 0;
+}
+
+.rd-dims div {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.rd-dims dt {
+    font-family: "Montserrat-SemiBold", sans-serif;
+    font-size: 18px;
+    font-weight: 600;
+}
+
+.rd-dims dd {
+    margin: 0;
+    font-size: 14px;
+}
+
+.rd-pagination {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 16px;
+    margin-top: 40px;
+    color: #fff;
+}
+
+.rd-pagination__page,
+.rd-pagination__arrow,
+.rd-pagination__gap {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 36px;
+    height: 36px;
+    border-radius: 24px;
+    color: #fff;
+    font-family: "Montserrat-Regular", sans-serif;
+    font-size: 16px;
+    line-height: 24px;
+    text-decoration: none;
+}
+
+span.rd-pagination__arrow {
+    color: #858790;
+}
+
+.rd-pagination__page.is-current {
+    background: #b0ff8e;
+    color: #1a1b20;
+    font-family: "Montserrat-Medium", sans-serif;
+    font-weight: 500;
+}
+
+@media (hover: hover) {
+    a.rd-pagination__page:hover,
+    a.rd-pagination__arrow:hover {
+        background: rgba(255, 255, 255, 0.1);
+    }
+}
+
+@media (max-width: 900px) {
+    .rd-page .rd-plants h2 {
+        font-size: 24px;
+    }
+
+    .rd-plant {
+        flex-wrap: wrap;
+        gap: 24px;
+        padding-bottom: 24px;
+    }
+
+    .rd-plant::after {
+        height: 24px;
+    }
+
+    .rd-plant__photo {
+        flex-basis: 120px;
+        height: 150px;
+        background-size: 120px 120px;
+    }
+
+    .rd-plant__info {
+        flex-basis: calc(100% - 144px);
+    }
+
+    .rd-plant__cart {
+        margin: 0;
+    }
+}
+
+@media (max-width: 640px) {
+    .rd-page .rd-section .rd-plant__name {
+        font-size: 16px;
+    }
+
+    .rd-plant__cart,
+    .rd-plant__cart .rd-btn--ghost {
+        width: 100%;
+    }
+
+    .rd-dims {
+        gap: 0 16px;
+    }
+
+    .rd-dims div {
+        gap: 8px;
+    }
 }

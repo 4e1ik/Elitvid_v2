@@ -23,6 +23,7 @@ export const pages: KeyPage[] = [
   { name: 'pots-square', path: '/napravleniya/kashpo/kvadratnye-i-pryamougolnye' },
   { name: 'flowerbeds', path: '/napravleniya/sbornye-klumby', lighthouse: true },
   { name: 'urns', path: '/napravleniya/urny', lighthouse: true },
+  { name: 'plants', path: '/napravleniya/rasteniya', lighthouse: true },
   { name: 'bollards', path: '/napravleniya/bollardy-ograzhdeniya' },
   { name: 'decorations', path: '/dekorativnye-elementy-polistouna' },
   { name: 'blog', path: '/blog', lighthouse: true },

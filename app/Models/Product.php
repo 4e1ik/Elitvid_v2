@@ -3,6 +3,8 @@
 namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\HasOne;
+use Illuminate\Database\Eloquent\Relations\MorphMany;
 
 class Product extends Model
 {
@@ -37,7 +39,18 @@ class Product extends Model
         return $this->hasOne(Urn::class, 'product_id', 'id');
     }
 
-    public function images()
+    /**
+     * @return HasOne<Plant, $this>
+     */
+    public function plant(): HasOne
+    {
+        return $this->hasOne(Plant::class, 'product_id', 'id');
+    }
+
+    /**
+     * @return MorphMany<Image, $this>
+     */
+    public function images(): MorphMany
     {
         return $this->morphMany(Image::class, 'imageable');
     }

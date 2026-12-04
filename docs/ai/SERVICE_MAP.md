@@ -37,6 +37,16 @@
 | Создание и правка | общий `Admin/ProductController`, тип товара `urn` |
 | Товар | `app/Models/Product.php` (`product_type = urn`), `app/Models/Urn.php` |
 
+## Растения (спека 017)
+
+| Часть | Где |
+|---|---|
+| Сайт | `app/Http/Controllers/PlantController.php` (`/napravleniya/rasteniya`, `plants`) → `Services/PlantService::page()` (10 на странице, `in_cart`) → `Repositories/PlantRepository` |
+| Админка | `app/Http/Controllers/Admin/PlantController.php` (`/admin/plants*`) → `Create/UpdatePlantRequest` → `DTO/PlantData` → `Services/Admin/PlantService` (фото через `ImageService`) → `Repositories/Admin/PlantRepository` |
+| Товар | `Product` (`product_type = plant`, страницы товара нет) + `app/Models/Plant.php` (`length`, `width`, `height`, `sizes()`) |
+| Корзина | `AddToCartRequest`, `CartService::lines()` — тип `plant`, ключ позиции `dimensions` |
+| Вид | `site/plants.blade.php`, `components/elitvid/{dimensions,pagination}.blade.php`; текст и галерея — `page_contents.page = plants` |
+
 ## Главная картинка товара
 
 | Часть | Где |
