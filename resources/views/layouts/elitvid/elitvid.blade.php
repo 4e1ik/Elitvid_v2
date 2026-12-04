@@ -6,13 +6,13 @@
     <meta http-equiv="X-UA-Compatible" content="ie=edge">
     <meta name="yandex-verification" content="3d561315259a84fe"/>
     <!-- Preload критических ресурсов -->
-    <link rel="preload" href="{{asset('/elitvid_assets/newDesign/newDesign/style.css')}}?v=1.8" as="style">
+    <link rel="preload" href="{{asset('/elitvid_assets/newDesign/newDesign/style.css')}}?v=1.9" as="style">
     <link rel="preload" href="{{asset('/elitvid_assets/newDesign/newDesign/imgs/logo/logo.svg')}}" as="image">
     @stack('preload')
     <link rel="stylesheet" href="{{asset('/elitvid_assets/newDesign/newDesign/reset.css')}}">
     {{--    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css"/>--}}
     <link rel="stylesheet" href="{{asset('/elitvid_assets/newDesign/newDesign/swiper-bundle.min.css')}}"/>
-    <link rel="stylesheet" href="{{asset('/elitvid_assets/newDesign/newDesign/style.css')}}?v=1.8">
+    <link rel="stylesheet" href="{{asset('/elitvid_assets/newDesign/newDesign/style.css')}}?v=1.9">
     <link rel="stylesheet" href="{{asset('/elitvid_assets/redesign/redesign.css')}}?v=3.20">
 
     {{--<script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>--}}

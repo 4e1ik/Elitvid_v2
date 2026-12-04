@@ -5,7 +5,7 @@
         @include('includes.elitvid.popup_call')
         @include('includes.elitvid.popup_application')
         @include('includes.elitvid.breadcrumbs')
-        <section class="main">
+        <section class="main decor-bleed">
             <div class="description">
                 <div class="description-text">
                     <h1>{!! $staticPage->title ?? 'Болларды <br> и ограждения <br> из камня' !!}</h1>

@@ -770,7 +770,8 @@ header {
 }
 
 main {
-    padding: 0 8.125em;
+    --edge: 8.125em;
+    padding: 0 var(--edge);
     position: relative;
     overflow: hidden;
 
@@ -1932,7 +1933,8 @@ footer {
     }
 
     main {
-        padding: 0 5em;
+        --edge: 5em;
+        padding: 0 var(--edge);
     }
 
     header {
@@ -1975,7 +1977,8 @@ footer {
     }
 
     main {
-        padding: 0 6.875em;
+        --edge: 6.875em;
+        padding: 0 var(--edge);
     }
 
     header {
@@ -2104,7 +2107,8 @@ footer {
     }
 
     main {
-        padding: 0 5.625em;
+        --edge: 5.625em;
+        padding: 0 var(--edge);
     }
 
     header {
@@ -2157,7 +2161,8 @@ footer {
     }
 
     main {
-        padding: 0 3.125em;
+        --edge: 3.125em;
+        padding: 0 var(--edge);
     }
 
     header {
@@ -2266,7 +2271,8 @@ footer {
     }
 
     main {
-        padding: 0 3.125em;
+        --edge: 3.125em;
+        padding: 0 var(--edge);
     }
 
     header {
@@ -3741,4 +3747,32 @@ footer {
             }
         }
     }
+}
+
+/* Декор, заходящий на поля main (спека 025): секция растягивается на поле main и сама обрезает декор по краю,
+   поэтому смещения декора от её рамки больше на ширину поля (--edge). Вид не меняется. */
+main section.decor-bleed {
+  margin-left: calc(-1 * var(--edge));
+  margin-right: calc(-1 * var(--edge));
+  padding-left: var(--edge);
+  padding-right: var(--edge);
+  overflow-x: clip;
+}
+/* max-width: 100% из reset.css теперь считается от растянутой секции — вернуть прежнюю ширину */
+@media (min-width: 641px) {
+  main .decor-bleed .main-page-up {
+    right: calc(var(--edge) - 8em);
+    max-width: calc(100% - 2 * var(--edge));
+  }
+}
+main .decor-bleed .stages .image .image-gradient-overlay {
+  right: calc(34.421875em + var(--edge));
+}
+main .decor-bleed.technique-blitz .background-img {
+  right: calc(var(--edge) - 8em);
+  max-width: calc(100% - 2 * var(--edge));
+}
+main .decor-bleed.wild-stone .background-img {
+  left: calc(var(--edge) - 8em);
+  max-width: calc(100% - 2 * var(--edge));
 }

@@ -5,7 +5,7 @@
         @include('includes.elitvid.popup_call')
         @include('includes.elitvid.popup_application')
         @include('includes.elitvid.breadcrumbs')
-        <section class="main">
+        <section class="main decor-bleed">
             <div class="description">
                 <div class="description-text">
                     <h1>декоративные <br>элементы</h1>
@@ -29,7 +29,7 @@
                 </div>
             </div>
         </section>
-        <section class="not_main_page technique-blitz">
+        <section class="not_main_page technique-blitz decor-bleed">
             <h2>Техника блиц</h2>
             <p>Подходит для кашпо всех форм. Роскошная фактура для классического интерьера.</p>
             <div class="technique-blitz__content">
@@ -72,7 +72,7 @@
             </div>
             <img class="background-img" src="{{asset('/elitvid_assets/newDesign/newDesign/imgs/decorations/blitz_plant.webp')}}" alt="{{$static_images_arr['/elitvid_assets/newDesign/newDesign/imgs/decorations/blitz_plant.webp'] ?? ''}}" loading="lazy">
         </section>
-        <section class="wild-stone">
+        <section class="wild-stone decor-bleed">
             <h2>Дикий камень</h2>
             <p>Подходит для кашпо всех форм. Роскошная фактура для классического интерьера.</p>
             <div class="wild-stone__content">

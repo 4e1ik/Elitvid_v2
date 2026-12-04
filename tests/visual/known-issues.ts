@@ -15,14 +15,8 @@ export const knownOverlaps: KnownIssue[] = [
   },
 ];
 
-// Элементы за краем экрана, которые обрезает overflow-x: hidden у main (сейчас — только декор старого дизайна).
+// Элементы за краем экрана, которые обрезает overflow-x: hidden у main.
 export const knownOutOfViewport: KnownIssue[] = [
-  {
-    page: '*',
-    match: /^(img\.background-img|img\.main-page-up|div\.(vertical|horizontal)-line--decor)$/,
-    reason: 'декоративный фон и линии страниц старого дизайна выходят за край, main их обрезает — пользователь края не видит',
-    question: 'open-questions.md → «Декор старого дизайна за краем экрана»',
-  },
 ];
 
 // Ошибки внешних сервисов (капча, Метрика, шрифты, YouTube-плеер) от вёрстки не зависят.

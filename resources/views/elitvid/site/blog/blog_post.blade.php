@@ -67,7 +67,7 @@
                             margin-left: 22.5em;
 
                             .vertical-line--decor {
-                                left: 60em;
+                                left: calc(60em + var(--edge)); /* секция decor-bleed шире на поле main (спека 025) */
                             }
                         }
 
@@ -137,7 +137,7 @@
                     </div>
                 </div>
             </section>
-            <section class="decorative_elements">
+            <section class="decorative_elements decor-bleed">
                 <div class="lines-decor">
                     <div class="vertical-line--decor"></div>
                     <div class="horizontal-line--decor"></div>
