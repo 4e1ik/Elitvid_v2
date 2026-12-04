@@ -847,12 +847,6 @@ parameters:
 			path: app/Http/Requests/PlaceOrderRequest.php
 
 		-
-			message: '#^Method App\\Http\\Requests\\ProfileUpdateRequest\:\:rules\(\) return type has no value type specified in iterable type array\.$#'
-			identifier: missingType.iterableValue
-			count: 1
-			path: app/Http/Requests/ProfileUpdateRequest.php
-
-		-
 			message: '#^Method App\\Http\\Requests\\UpdateCartRequest\:\:rules\(\) return type has no value type specified in iterable type array\.$#'
 			identifier: missingType.iterableValue
 			count: 1
