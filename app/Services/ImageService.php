@@ -9,9 +9,15 @@ use Illuminate\Database\Eloquent\Model;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Storage;
 use Intervention\Image\ImageManager;
+use Intervention\Image\Interfaces\ImageInterface;
 
 class ImageService
 {
+    // Правило хранения фото (спека 023): длинная сторона не больше MAX_SIDE, webp этого качества.
+    public const MAX_SIDE = 1920;
+
+    public const WEBP_QUALITY = 80;
+
     public function __construct(
         public ImageRepository $imageRepository,
     ) {}
@@ -19,7 +25,7 @@ class ImageService
     /**
      * Читает изображение, при необходимости используя Imagick (для HEIC и др., когда GD не поддерживает).
      */
-    private function readImage(string $pathname): \Intervention\Image\Interfaces\ImageInterface
+    private function readImage(string $pathname): ImageInterface
     {
         try {
             return ImageManager::gd()->read($pathname);
@@ -38,7 +44,7 @@ class ImageService
     public function save(array $images, Model $model, array $imageData = []): void
     {
         DB::transaction(function () use ($images, $model, $imageData) {
-            if (!is_array($images)) {
+            if (! is_array($images)) {
                 $images = [$images];
                 $imageData = [$imageData];
             }
@@ -54,43 +60,43 @@ class ImageService
                 try {
                     // Пытаемся прочитать и перекодировать через Intervention (WebP)
                     $originalName = (new GenerateUniqueNameHelper)->generateUniqueName(
-                        originalName: $name . '.webp',
+                        originalName: $name.'.webp',
                         disk: $disk,
                         folder: 'images'
                     );
 
-                    $item = $this->readImage($pathname);
+                    $item = $this->readImage($pathname)->scaleDown(self::MAX_SIDE, self::MAX_SIDE);
 
                     try {
-                        $converted_image = $item->toWebp(100);
+                        $converted_image = $item->toWebp(self::WEBP_QUALITY);
                     } catch (\Exception $e) {
                         $extension = $file->getClientOriginalExtension();
                         $originalName = (new GenerateUniqueNameHelper)->generateUniqueName(
-                            originalName: $name . '.' . $extension,
+                            originalName: $name.'.'.$extension,
                             disk: $disk,
                             folder: 'images'
                         );
                         $converted_image = $item->encode();
                     }
 
-                    $path = 'images/' . $originalName;
+                    $path = 'images/'.$originalName;
                     $disk->put($path, $converted_image);
                 } catch (\Throwable $e) {
                     // Fallback: если ни GD, ни Imagick не смогли прочитать (например, HEIC без поддержки) —
                     // просто сохраняем оригинальный файл как есть.
                     $extension = $file->getClientOriginalExtension() ?: 'bin';
                     $originalName = (new GenerateUniqueNameHelper)->generateUniqueName(
-                        originalName: $name . '.' . $extension,
+                        originalName: $name.'.'.$extension,
                         disk: $disk,
                         folder: 'images'
                     );
 
-                    $path = 'images/' . $originalName;
+                    $path = 'images/'.$originalName;
                     // putFileAs сам прочитает содержимое UploadedFile
                     $disk->putFileAs('images', $file, $originalName);
                 }
 
-                $storagePath = 'public/' . $path;
+                $storagePath = 'public/'.$path;
 
                 $created = $model->images()->create([
                     'image' => $storagePath,
@@ -108,7 +114,7 @@ class ImageService
 
     public function update(Image $image, $data): bool
     {
-        return DB::transaction(function () use ($image,$data) {
+        return DB::transaction(function () use ($image, $data) {
             $updated = $image->update($data);
             $this->imageRepository->clearOtherProductMainImages($image);
 

@@ -109,4 +109,12 @@ class PlantsPageTest extends TestCase
 
         $this->post(route('cart.add'), ['product_id' => $plant->id])->assertSessionHasErrors('product_id');
     }
+
+    public function test_hero_is_preloaded_and_zoom_is_allowed(): void
+    {
+        $this->get(route('plants'))
+            ->assertOk()
+            ->assertSee('rel="preload" href="'.asset('elitvid_assets/redesign/images/plants-hero.webp').'" as="image"', false)
+            ->assertSee('<meta name="viewport" content="width=device-width, initial-scale=1">', false);
+    }
 }

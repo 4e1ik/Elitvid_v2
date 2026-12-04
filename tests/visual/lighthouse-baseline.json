@@ -110,5 +110,33 @@
       "accessibility": 90,
       "best-practices": 73
     }
+  },
+  "/napravleniya/rasteniya": {
+    "mobile": {
+      "performance": 73,
+      "seo": 100,
+      "accessibility": 100,
+      "best-practices": 77
+    },
+    "desktop": {
+      "performance": 100,
+      "seo": 100,
+      "accessibility": 100,
+      "best-practices": 77
+    }
+  },
+  "/napravleniya/cvety": {
+    "mobile": {
+      "performance": 82,
+      "seo": 100,
+      "accessibility": 100,
+      "best-practices": 77
+    },
+    "desktop": {
+      "performance": 100,
+      "seo": 100,
+      "accessibility": 100,
+      "best-practices": 77
+    }
   }
 }

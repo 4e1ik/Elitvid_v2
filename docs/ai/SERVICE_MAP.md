@@ -64,6 +64,14 @@
 | Переключатели | `public/elitvid_assets/newDesign/newDesign/js/imageUpdater.js` |
 | Данные | миграция `2026_11_26_000000_set_product_main_images`: пористая `ivory` — главная |
 
+## Хранение фото (спека 023)
+
+| Часть | Где |
+|---|---|
+| Загрузка | `ImageService::save`: `scaleDown(MAX_SIDE)` + `toWebp(WEBP_QUALITY)` — 1920 px, q80 |
+| Пережать старые | `php artisan images:compress` → `Console/Commands/CompressImages.php`, пути — `ImageRepository::paths()` |
+| Решение | `decisions/0003-szhatie-foto.md` |
+
 ## Сборные клумбы
 
 | Часть | Где |

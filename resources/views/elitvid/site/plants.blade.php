@@ -2,6 +2,11 @@
 
 @section('body-class', 'rd-page')
 
+{{-- картинка первого экрана задана в CSS — браузер иначе находит её поздно (LCP, спека 023) --}}
+@push('preload')
+    <link rel="preload" href="{{ asset('elitvid_assets/redesign/images/plants-hero.webp') }}" as="image">
+@endpush
+
 @section('content')
     <main>
         @include('includes.elitvid.popup_application')
