@@ -149,12 +149,6 @@
     "ast_hash": "96c735e1a9ee5a52153436b6a381261a",
     "semantic_hash": "96c735e1a9ee5a52153436b6a381261a"
   },
-  "app/Http/Controllers/Admin/Auth/ProfileController.php": {
-    "mtime": 1773839751.0947063,
-    "seen": 1795712490.876406,
-    "ast_hash": "a2e2771e2488e21b34f05679a189fe83",
-    "semantic_hash": "a2e2771e2488e21b34f05679a189fe83"
-  },
   "app/Http/Controllers/Admin/Auth/RegisterController.php": {
     "mtime": 1773839751.094951,
     "seen": 1795712490.8764071,
@@ -388,12 +382,6 @@
     "seen": 1795712490.876422,
     "ast_hash": "f7d660c7399655f452a17b9b271d182c",
     "semantic_hash": "f7d660c7399655f452a17b9b271d182c"
-  },
-  "app/Http/Requests/ProfileUpdateRequest.php": {
-    "mtime": 1768024921.8640294,
-    "seen": 1795712490.876423,
-    "ast_hash": "dd39b7e780912531d8ad1a287e9698d6",
-    "semantic_hash": "dd39b7e780912531d8ad1a287e9698d6"
   },
   "app/Http/Requests/UpdateImageRequest.php": {
     "mtime": 1795710571.408377,
