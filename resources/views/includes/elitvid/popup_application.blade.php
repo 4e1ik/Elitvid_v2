@@ -12,8 +12,8 @@
             <div class="popup__content">
                 <div class="popup_content__inputs">
                     <div class="popup__input">
-                        <p>Ваше имя</p>
-                        <input class="item-form name" type="text" name="name" placeholder="Имя*" required>
+                        <p id="application-name-label">Ваше имя</p>
+                        <input class="item-form name" type="text" name="name" aria-labelledby="application-name-label" placeholder="Имя*" required>
                         <div class="form_error">
                             @error('name')
                             <div class="text-danger">
@@ -23,8 +23,8 @@
                         </div>
                     </div>
                     <div class="popup__input">
-                        <p>Ваш E-mail</p>
-                        <input class="item-form" type="text" name="email" placeholder="E-mail*" required>
+                        <p id="application-email-label">Ваш E-mail</p>
+                        <input class="item-form" type="text" name="email" aria-labelledby="application-email-label" placeholder="E-mail*" required>
                         <div  class="form_error">
                             @error('email')
                             <div class="text-danger">
@@ -34,9 +34,9 @@
                         </div>
                     </div>
                     <div class="popup__input country">
-                        <p>Номер телефона</p>
+                        <p id="application-phone-label">Номер телефона</p>
                         <div class="poop">
-                            <select name="country">
+                            <select name="country" aria-label="Код страны">
                                 <option disabled>Выберите страну</option>
                                 <option class="by">🇧🇾 +375</option>
                                 <option class="ru">🇷🇺 +7</option>
@@ -44,7 +44,7 @@
                             </select>
                             <button class="rd-phone-code" type="button" aria-haspopup="listbox" aria-expanded="false" aria-label="Код страны"></button>
                             <ul class="rd-phone-list" role="listbox" aria-label="Код страны" hidden></ul>
-                            <input class="item-form" type="text" name="phone" required>
+                            <input class="item-form" type="text" name="phone" aria-labelledby="application-phone-label" required>
                             <div  class="form_error">
                                 @error('phone')
                                 <div class="text-danger">
@@ -55,8 +55,8 @@
                         </div>
                     </div>
                     <div class="popup__input name-corp">
-                        <p>Название организации</p>
-                        <input id="name-corp" class="item-form" type="text" name="name_corp" placeholder="Название">
+                        <p id="application-corp-label">Название организации</p>
+                        <input id="name-corp" class="item-form" type="text" name="name_corp" aria-labelledby="application-corp-label" placeholder="Название">
                         <div id="name-corp" class="form_error">
                             @error('name_corp')
                             <div class="text-danger">
@@ -67,8 +67,8 @@
                     </div>
                 </div>
                 <div class="popup_content_inputs__comment popup__input">
-                    <p>Интересует что-то конкретное?</p>
-                    <textarea id="textarea-input" class="item-form textarea" name="textarea" type="text" rows="5"
+                    <p id="application-comment-label">Интересует что-то конкретное?</p>
+                    <textarea id="textarea-input" aria-labelledby="application-comment-label" class="item-form textarea" name="textarea" type="text" rows="5"
                               placeholder="Ваш комментарий..."></textarea>
                     <div  class="form_error">
                         @error('textarea')
