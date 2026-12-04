@@ -726,10 +726,10 @@
     "semantic_hash": "891b212eb98dd4a73a9cdbe32e336923"
   },
   "composer.json": {
-    "mtime": 1796354273.5532827,
-    "seen": 1796355297.866702,
-    "ast_hash": "ae3e9948a90177b6763abae97b68ea33",
-    "semantic_hash": "ae3e9948a90177b6763abae97b68ea33"
+    "mtime": 1796364043.8848407,
+    "seen": 1796364166.933206,
+    "ast_hash": "8c62c1cdbdbef11a993d61aa1a447bc4",
+    "semantic_hash": "8c62c1cdbdbef11a993d61aa1a447bc4"
   },
   "config/app.php": {
     "mtime": 1795274201.170239,
