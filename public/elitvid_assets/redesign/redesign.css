@@ -2535,3 +2535,30 @@ span.rd-pagination__arrow {
         gap: 8px;
     }
 }
+
+/* спека 026: мобильный макет показывает другую кнопку, чем широкий */
+.rd-page .rd-btn.rd-narrow {
+    display: none;
+}
+
+@media (max-width: 900px) {
+    .rd-page .rd-btn.rd-wide {
+        display: none;
+    }
+
+    .rd-page .rd-btn.rd-narrow {
+        display: flex;
+    }
+
+    .rd-page .rd-split .rd-btn.rd-narrow {
+        text-transform: none;
+    }
+
+    /* в кадре кнопка стоит по центру нижнего края картинки, первая статья — на 58px ниже кнопки */
+    .rd-page .rd-hero--blog .rd-btn {
+        width: 234px;
+        height: 43px;
+        margin-top: -21.5px;
+        margin-bottom: -14px;
+    }
+}

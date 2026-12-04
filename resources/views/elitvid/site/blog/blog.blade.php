@@ -9,6 +9,7 @@
             <div class="rd-wrap">
                 <h1>Наши<br> новости</h1>
                 <div class="rd-hero__photo" role="img" aria-label="Сад с дорожкой и ручьём"></div>
+                <button class="rd-btn rd-btn--accent open_popup_application rd-narrow" type="button">Оставить заявку</button>
             </div>
         </section>
         <div class="rd-wrap">

@@ -70,7 +70,8 @@
                     <p><strong>Изготовление и производство по индивидуальному проекту заказчика.</strong></p>
                     <p>Есть возможность нанести орнамент или логотип на ваше изделие. А так же разместить металлическую вставку.</p>
                     <p>Полистоун — искусственный камень, современный инновационный материал, представляющий собой альтернативу натуральному камню.</p>
-                    <a class="rd-btn rd-btn--accent" href="{{ route('decorations') }}">Подробнее</a>
+                    <a class="rd-btn rd-btn--accent rd-wide" href="{{ route('decorations') }}">Подробнее</a>
+                    <button class="rd-btn rd-btn--accent open_popup_application rd-narrow" type="button">Оставить заявку</button>
                 </div>
                 <img class="rd-ornament" src="{{ asset('/elitvid_assets/redesign/images/ornament.webp') }}" alt="" width="570" height="375" loading="lazy">
             </section>

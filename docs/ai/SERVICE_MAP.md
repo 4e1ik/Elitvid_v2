@@ -108,6 +108,7 @@
 | Часть | Где |
 |---|---|
 | Сайт | `MainController` (`blog_posts`, `show_blog_post`) |
+| Кнопки по ширине | `.rd-wide` / `.rd-narrow` в `redesign.css` (≤900 px — мобильный макет): «Оставить заявку» в первом экране блога и в блоке логотипов главной, спека 026 |
 | Админка | `app/Http/Controllers/Admin/BlogController.php` |
 | Модель | `app/Models/Blog.php` |
 
