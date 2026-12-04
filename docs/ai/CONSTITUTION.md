@@ -8,7 +8,7 @@
 
 ## Стек
 
-- PHP 8.5, Laravel 13, Blade; Inertia v2 заявлен в `composer.json`
+- PHP 8.5, Laravel 13 (13.45.0 с 2026-12-03, спека 015), Blade; Inertia v2 заявлен в `composer.json`
 - Загрузка приложения и middleware — `bootstrap/app.php`
 - MariaDB в Docker, с хоста порт 3306, хост внутри сети `mysql`
 - Redis, Nginx, очереди Horizon заявлены в `composer.json`
