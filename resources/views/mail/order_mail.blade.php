@@ -18,7 +18,7 @@
             <h4>Комментарий пользователя: <span>{{ $order->comment ?: '—' }}</span>.</h4>
             <h4>Товары:</h4>
             @foreach($order->items as $item)
-                <h4><span>{{ $item->product_name }}</span></h4>
+                <h4><span>{{ $item->product_name }}@if($item->article) (арт. {{ $item->article }})@endif</span></h4>
             @endforeach
         </div>
     </div>

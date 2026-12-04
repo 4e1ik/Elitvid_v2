@@ -152,6 +152,23 @@
                 <div class="col-md-12">
                     <div class="panel">
                         <div class="panel-body">
+                            <h3>Артикул</h3>
+                            <input class="form-control {{$errors->has('article') ? 'danger' : ''}}" type="text" name="article" id="article" maxlength="50"
+                                   value="{{ old('article', $product->article) }}">
+                            @error('article')
+                            <div class="text-danger" style="margin-top: 5px;">
+                                {{$message}}
+                            </div>
+                            @enderror
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-md-12 padding-0">
+                <div class="col-md-12">
+                    <div class="panel">
+                        <div class="panel-body">
                             <h3>
                                 Slug (уникальный идентификатор)
                                 <span class="fa fa-question-circle" style="cursor: pointer; color: #337ab7;" data-toggle="tooltip" data-placement="right" title="Slug используется в URL. Только латинские буквы, цифры, дефис и подчёркивание."></span>

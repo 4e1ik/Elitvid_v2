@@ -102,8 +102,9 @@
             </div>
         </section>
 
-        <section class="product cart-page">
-            <h1>Корзина</h1>
+        <section @class(['product', 'cart-page', 'cart-page--empty' => $lines === []])>
+            <h1>{{ $lines === [] ? 'Ваша корзина пуста' : 'Ваша корзина' }}</h1>
+            <p class="cart-page__lead">Добавляйте товар и оставляйте заявку!</p>
 
             @if(session('success'))
                 <p class="cart-page__note">{{ session('success') }}</p>
@@ -114,34 +115,60 @@
             @enderror
 
             @if($lines === [])
-                <p class="cart-page__note">Корзина пуста.</p>
+                <a class="rd-btn rd-btn--accent cart-page__cta" href="{{ route('directions') }}">Перейти в каталог</a>
             @else
-                <div class="cart-page__lines">
+                <ul class="cart-page__lines">
                     @foreach($lines as $line)
-                        <div class="cart-page__line">
-                            <div>
+                        <li class="cart-page__line">
+                            @if(!empty($line['image']))
+                                <img class="cart-page__photo" src="{{ $line['image'] }}" alt="{{ $line['name'] }}" width="160" height="160" loading="lazy">
+                            @endif
+                            <div class="cart-page__info">
                                 <p class="cart-page__name">{{ $line['name'] }}</p>
                                 @if(!$line['available'])
                                     <p class="cart-page__note cart-page__note--bad">Уберите этот товар, чтобы отправить заявку.</p>
                                 @endif
+                                @if(!empty($line['variants']))
+                                    <table class="cart-page__variants">
+                                        <thead>
+                                            <tr>
+                                                @foreach($line['columns'] as $column)
+                                                    <th scope="col">{{ ['size' => 'Размер', 'weight' => 'Вес', 'price' => 'Стоимость'][$column] }}</th>
+                                                @endforeach
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                            @foreach($line['variants'] as $variant)
+                                                <tr>
+                                                    @foreach($line['columns'] as $column)
+                                                        <td>{{ $variant[$column] ?? '' }}</td>
+                                                    @endforeach
+                                                </tr>
+                                            @endforeach
+                                        </tbody>
+                                    </table>
+                                @endif
+                                @if(!empty($line['article']))
+                                    <p class="cart-page__article">{{ $line['article'] }}</p>
+                                @endif
                             </div>
-                            <form method="post" action="{{ route('cart.update', $line['product_id']) }}">
+                            <form class="cart-page__remove" method="post" action="{{ route('cart.update', $line['product_id']) }}">
                                 @csrf
                                 <input type="hidden" name="quantity" value="0">
-                                <button class="cart-page__button cart-page__button--ghost" type="submit">Удалить</button>
+                                <button class="rd-btn rd-btn--ghost" type="submit">Удалить</button>
                             </form>
-                        </div>
+                        </li>
                     @endforeach
-                </div>
+                </ul>
 
                 <div class="cart-page__actions">
+                    @if($canOrder)
+                        <button class="rd-btn rd-btn--accent open-order" type="button">Оставить заявку</button>
+                    @endif
                     <form method="post" action="{{ route('cart.clear') }}">
                         @csrf
-                        <button class="cart-page__button cart-page__button--ghost" type="submit">Очистить корзину</button>
+                        <button class="cart-page__clear" type="submit">Очистить корзину</button>
                     </form>
-                    @if($canOrder)
-                        <button class="cart-page__button open-order" type="button">Сформировать заявку</button>
-                    @endif
                 </div>
             @endif
         </section>

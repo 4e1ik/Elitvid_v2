@@ -2,8 +2,8 @@
 
 namespace App\Http\Requests;
 
-use App\Models\Product;
 use App\Rules\UploadedImageRule;
+use Illuminate\Contracts\Validation\ValidationRule;
 use Illuminate\Foundation\Http\FormRequest;
 use Illuminate\Validation\Rule;
 
@@ -20,12 +20,13 @@ class UpdateProductRequest extends FormRequest
     /**
      * Get the validation rules that apply to the request.
      *
-     * @return array<string, \Illuminate\Contracts\Validation\ValidationRule|array|string>
+     * @return array<string, ValidationRule|array|string>
      */
     public function rules(): array
     {
         return [
             'name' => 'required|filled|min:3|max:100',
+            'article' => 'nullable|string|max:50',
             'product_type' => 'nullable|string|in:pot,bench,urn',
             'material' => 'required|filled|min:3|max:100',
             'data' => 'nullable|array',
@@ -50,7 +51,7 @@ class UpdateProductRequest extends FormRequest
                     $product = $this->route('product');
                     $productType = $this->input('product_type') ?? ($product ? $product->product_type : null);
 
-                    if (!$productType) {
+                    if (! $productType) {
                         return;
                     }
 
@@ -63,7 +64,7 @@ class UpdateProductRequest extends FormRequest
             ],
             'image.*' => [
                 'nullable',
-                new UploadedImageRule(),
+                new UploadedImageRule,
             ],
         ];
     }
@@ -77,7 +78,7 @@ class UpdateProductRequest extends FormRequest
             $product = $this->route('product');
             $productType = $this->input('product_type') ?? ($product ? $product->product_type : null);
 
-            if (!$productType || !$product) {
+            if (! $productType || ! $product) {
                 return;
             }
 
@@ -105,8 +106,6 @@ class UpdateProductRequest extends FormRequest
 
     /**
      * Get custom messages for validator errors.
-     *
-     * @return array
      */
     public function messages(): array
     {
@@ -115,6 +114,7 @@ class UpdateProductRequest extends FormRequest
             'name.filled' => 'Поле "Название товара" не может быть пустым.',
             'name.min' => 'Название товара должно содержать минимум :min символов.',
             'name.max' => 'Название товара не должно превышать :max символов.',
+            'article.max' => 'Артикул не должен превышать :max символов.',
             'material.required' => 'Поле "Материал" обязательно для заполнения.',
             'material.filled' => 'Поле "Материал" не может быть пустым.',
             'material.min' => 'Материал должен содержать минимум :min символов.',

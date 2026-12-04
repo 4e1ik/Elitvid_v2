@@ -1956,91 +1956,200 @@
     }
 }
 
+/* корзина — кадры «пустая корзина» / «заполненная» (Figma 318:3935, 318:3962) */
 main section.cart-page {
     align-items: stretch;
-    gap: 1.5em;
+    gap: 0;
     width: 100%;
-    max-width: 720px;
+    max-width: none;
+    color: #fff;
+    font-family: "Montserrat-Regular", sans-serif;
+    font-size: 14px;
 }
 
 main section.cart-page h1 {
     margin: 0;
-    font-size: 2.25em;
+    font-family: "Montserrat-Light", sans-serif;
+    font-size: 40px;
     font-weight: 300;
+    line-height: 1.22;
+    text-transform: uppercase;
+}
+
+.cart-page--empty {
+    text-align: center;
+}
+
+.cart-page__lead {
+    margin: 10px 0 0;
+    font-size: 14px;
 }
 
 .cart-page__note {
-    margin: 0;
+    margin: 14px 0 0;
     color: #a2a2a2;
-    font-size: 0.875em;
+    font-size: 14px;
 }
 
 .cart-page__note--bad {
     color: #ff8d8d;
 }
 
-.cart-page__lines {
-    display: flex;
-    flex-direction: column;
-    gap: 0.375em;
-    width: 100%;
+.cart-page__cta {
+    align-self: center;
+    margin-top: 48px;
 }
 
-.cart-page__line {
+ul.cart-page__lines {
+    display: flex;
+    flex-direction: column;
+    gap: 57px;
+    width: 100%;
+    margin: 76px 0 0;
+    padding: 0;
+    list-style: none;
+}
+
+main section.cart-page .cart-page__line {
     display: flex;
     align-items: center;
-    justify-content: space-between;
-    gap: 1.25em;
-    padding: 0.75em 1.5em;
-    border: 0.5px solid #565656;
-    border-radius: 5px;
+    gap: 50px;
+    padding: 0 0 35px;
+    position: relative;
+    border-bottom: 1px solid #979797;
+}
+
+/* вертикальный штрих 35px в начале разделителя, как в макете */
+main section.cart-page .cart-page__line::after {
+    content: "";
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 1px;
+    height: 35px;
+    background: #979797;
+}
+
+.cart-page__photo {
+    flex: 0 0 auto;
+    width: 216px;
+    height: 180px;
+    object-fit: contain;
+}
+
+.cart-page__info {
+    display: flex;
+    flex: 1 1 auto;
+    flex-direction: column;
+    gap: 22px;
+    min-width: 0;
 }
 
 .cart-page__name {
     margin: 0;
-    font-family: "Montserrat-Medium", sans-serif;
-    font-size: 1em;
-    text-transform: uppercase;
+    max-width: 467px;
+    font-family: "Montserrat-SemiBold", sans-serif;
+    font-size: 18px;
+    font-weight: 600;
 }
 
+.cart-page__article {
+    margin: 0;
+    font-size: 14px;
+}
+
+.cart-page__variants {
+    align-self: flex-start;
+    border: 0.5px solid #565656;
+    border-radius: 5px;
+    border-collapse: separate;
+    border-spacing: 0;
+}
+
+.cart-page__variants th,
+.cart-page__variants td {
+    padding: 2px 0 2px 20px;
+    text-align: left;
+    white-space: nowrap;
+}
+
+.cart-page__variants th:last-child,
+.cart-page__variants td:last-child {
+    padding-right: 30px;
+}
+
+.cart-page__variants th:first-child,
+.cart-page__variants td:first-child {
+    min-width: 92px;
+    padding-right: 30px;
+    padding-left: 30px;
+    border-right: 0.5px solid #979797;
+}
+
+.cart-page__variants th {
+    padding-top: 8px;
+    padding-bottom: 4px;
+    font-family: "Montserrat-Regular", sans-serif;
+    font-size: 14px;
+    font-weight: 400;
+}
+
+.cart-page__variants td {
+    font-family: "Montserrat-SemiBold", sans-serif;
+    font-size: 18px;
+    font-weight: 600;
+}
+
+.cart-page__variants td:first-child {
+    font-family: "Montserrat-Regular", sans-serif;
+    font-size: 14px;
+    font-weight: 400;
+}
+
+.cart-page__variants tr:last-child td {
+    padding-bottom: 8px;
+}
+
+.cart-page__remove {
+    flex: 0 0 auto;
+    margin: 0 0 0 auto;
+}
+
+.cart-page__remove .rd-btn--ghost {
+    width: 170px;
+    height: 50px;
+    font-size: 16px;
+}
 
 .cart-page__actions {
     display: flex;
-    flex-wrap: wrap;
-    gap: 1em;
+    flex-direction: column;
     align-items: center;
+    gap: 16px;
+    margin-top: 92px;
+}
+
+.cart-page__actions .rd-btn--accent {
+    margin-top: 0;
 }
 
 .cart-page__actions form {
     margin: 0;
 }
 
-.cart-page__button {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    padding: 1.25em 2.5em;
+.cart-page__clear {
+    padding: 8px;
     border: 0;
-    border-radius: 8px;
-    background: #fff;
-    color: #1a1b20;
-    font-family: "Montserrat-Medium", sans-serif;
+    background: none;
+    color: #a2a2a2;
+    font: inherit;
+    font-size: 14px;
+    text-decoration: underline;
     cursor: pointer;
 }
 
-.cart-page__button:hover {
-    background: #ffeec3;
-}
-
-.cart-page__button--ghost {
-    background: transparent;
+.cart-page__clear:hover {
     color: #fff;
-    border: 1px solid #979797;
-}
-
-.cart-page__button--ghost:hover {
-    background: #fff;
-    color: #1a1b20;
 }
 
 .popup.popup_order.is-open {
@@ -2056,19 +2165,82 @@ main section.cart-page h1 {
     padding: 1.125em 2em 1.25em;
 }
 
+/* как заголовки страниц нового вида */
+@media (max-width: 900px) {
+    main section.cart-page h1 {
+        font-size: 24px;
+    }
+
+    ul.cart-page__lines {
+        gap: 40px;
+        margin-top: 48px;
+    }
+
+    main section.cart-page .cart-page__line {
+        flex-wrap: wrap;
+        gap: 24px;
+        padding-bottom: 24px;
+    }
+
+    main section.cart-page .cart-page__line::after {
+        height: 24px;
+    }
+
+    .cart-page__photo {
+        width: 160px;
+        height: 140px;
+    }
+
+    .cart-page__info {
+        flex-basis: calc(100% - 184px);
+    }
+
+    .cart-page__remove {
+        margin: 0;
+    }
+
+    .cart-page__actions {
+        margin-top: 48px;
+    }
+}
+
 @media (max-width: 640px) {
-    main section.cart-page {
-        max-width: none;
+    .cart-page__photo {
+        width: 120px;
+        height: 100px;
     }
 
-    .cart-page__line {
-        align-items: flex-start;
-        flex-direction: column;
+    .cart-page__info {
+        flex-basis: 100%;
     }
 
-    .cart-page__actions,
-    .cart-page__actions form,
-    .cart-page__button {
+    .cart-page__name {
+        font-size: 16px;
+    }
+
+    .cart-page__variants th,
+    .cart-page__variants td,
+    .cart-page__variants th:first-child,
+    .cart-page__variants td:first-child,
+    .cart-page__variants th:last-child,
+    .cart-page__variants td:last-child {
+        min-width: 0;
+        padding-right: 8px;
+        padding-left: 8px;
+        white-space: normal;
+    }
+
+    .cart-page__variants th,
+    main section.cart-page .cart-page__variants td:first-child {
+        font-size: 12px;
+    }
+
+    .cart-page__variants td {
+        font-size: 14px;
+    }
+
+    .cart-page__remove,
+    .cart-page__remove .rd-btn--ghost {
         width: 100%;
     }
 }

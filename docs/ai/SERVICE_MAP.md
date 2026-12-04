@@ -103,9 +103,10 @@
 |---|---|
 | Маршруты | `GET /cart`, `POST /cart/items`, `POST /cart/items/{product}`, `POST /cart/clear`, `POST /cart/order` |
 | Контроллер | `app/Http/Controllers/CartController.php` |
-| Логика | `app/Services/CartService.php`, хранение в сессии — `app/Repositories/CartRepository.php` |
+| Логика | `app/Services/CartService.php` (`lines()`: фото, артикул, варианты `data`, видимые колонки), хранение в сессии — `app/Repositories/CartRepository.php`, товары — `app/Repositories/ProductRepository.php` (`forCart()`) |
+| Страница | `resources/views/elitvid/site/cart.blade.php`, стили `.cart-page*` в `redesign.css` (спека 016) |
 | Проверка | `AddToCartRequest`, `UpdateCartRequest`, `PlaceOrderRequest` |
-| Запись | `app/Repositories/OrderRepository.php`, `app/Models/Order.php`, `app/Models/OrderItem.php` |
+| Запись | `app/Repositories/OrderRepository.php`, `app/Models/Order.php`, `app/Models/OrderItem.php` (`article` — артикул на момент заявки) |
 | Кнопки на карточке | `resources/views/components/elitvid/cart-buttons.blade.php` |
 | Админка | `app/Http/Controllers/Admin/OrderController.php`, `app/Services/Admin/OrderService.php` (`/admin/orders`, `/admin/orders/export`) |
 

@@ -3,6 +3,7 @@
 namespace App\Http\Requests;
 
 use App\Rules\UploadedImageRule;
+use Illuminate\Contracts\Validation\ValidationRule;
 use Illuminate\Foundation\Http\FormRequest;
 
 class CreateProductRequest extends FormRequest
@@ -18,12 +19,13 @@ class CreateProductRequest extends FormRequest
     /**
      * Get the validation rules that apply to the request.
      *
-     * @return array<string, \Illuminate\Contracts\Validation\ValidationRule|array|string>
+     * @return array<string, ValidationRule|array|string>
      */
     public function rules(): array
     {
         return [
             'name' => 'required|filled|min:3|max:100',
+            'article' => 'nullable|string|max:50',
             'product_type' => 'required|string|in:pot,bench,urn',
             'material' => 'required|filled|min:3|max:100',
             'data' => [
@@ -34,12 +36,12 @@ class CreateProductRequest extends FormRequest
                     // Проверяем, что хотя бы один вариант заполнен (size, weight или price)
                     $hasFilledVariant = false;
                     foreach ($value as $index => $variant) {
-                        if (!empty($variant['size']) || !empty($variant['weight']) || !empty($variant['price'])) {
+                        if (! empty($variant['size']) || ! empty($variant['weight']) || ! empty($variant['price'])) {
                             $hasFilledVariant = true;
                             break;
                         }
                     }
-                    if (!$hasFilledVariant) {
+                    if (! $hasFilledVariant) {
                         $fail('Необходимо заполнить хотя бы одно поле (размер, вес или цена) хотя бы для одного варианта товара.');
                     }
                 },
@@ -58,7 +60,7 @@ class CreateProductRequest extends FormRequest
                 function ($attribute, $value, $fail) {
                     $productType = $this->input('product_type');
                     $imageCount = is_array($value) ? count(array_filter($value)) : 0;
-                    
+
                     if ($productType === 'bench') {
                         // Для скамеек - ровно одна картинка
                         if ($imageCount !== 1) {
@@ -74,15 +76,13 @@ class CreateProductRequest extends FormRequest
             ],
             'image.*' => [
                 'required',
-                new UploadedImageRule(),
+                new UploadedImageRule,
             ],
         ];
     }
 
     /**
      * Get custom messages for validator errors.
-     *
-     * @return array
      */
     public function messages(): array
     {
@@ -91,6 +91,7 @@ class CreateProductRequest extends FormRequest
             'name.filled' => 'Поле "Название товара" не может быть пустым.',
             'name.min' => 'Название товара должно содержать минимум :min символов.',
             'name.max' => 'Название товара не должно превышать :max символов.',
+            'article.max' => 'Артикул не должен превышать :max символов.',
             'material.required' => 'Поле "Материал" обязательно для заполнения.',
             'material.filled' => 'Поле "Материал" не может быть пустым.',
             'material.min' => 'Материал должен содержать минимум :min символов.',

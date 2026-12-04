@@ -5,9 +5,9 @@ namespace App\Services;
 use App\DTO\PlaceOrderData;
 use App\Mail\OrderMail;
 use App\Models\Order;
-use App\Models\Product;
 use App\Repositories\CartRepository;
 use App\Repositories\OrderRepository;
+use App\Repositories\ProductRepository;
 use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\Mail;
 use Illuminate\Validation\ValidationException;
@@ -17,6 +17,7 @@ class CartService
     public function __construct(
         public CartRepository $carts,
         public OrderRepository $orders,
+        public ProductRepository $products,
     ) {}
 
     public function lines(): array
@@ -26,10 +27,7 @@ class CartService
             return [];
         }
 
-        $products = Product::query()
-            ->whereIn('id', array_keys($items))
-            ->get()
-            ->keyBy('id');
+        $products = $this->products->forCart(array_keys($items));
 
         $lines = [];
         foreach (array_keys($items) as $id) {
@@ -39,10 +37,30 @@ class CartService
                 && $product->deleted_at === null
                 && in_array($product->product_type, ['bench', 'pot', 'urn'], true);
 
+            if (! $available) {
+                $lines[] = ['product_id' => (int) $id, 'name' => 'Товар недоступен', 'available' => false];
+
+                continue;
+            }
+
+            $variants = array_values(array_filter(
+                $product->{$product->product_type}->data ?? [],
+                fn ($variant) => filled($variant['size'] ?? null) || filled($variant['weight'] ?? null) || filled($variant['price'] ?? null)
+            ));
+            $image = $product->mainImage();
+
             $lines[] = [
                 'product_id' => (int) $id,
-                'name' => $available ? $product->name : 'Товар недоступен',
-                'available' => $available,
+                'name' => $product->name,
+                'available' => true,
+                'article' => $product->article,
+                'image' => $image ? asset('storage/'.str_replace('public/', '', $image->image)) : null,
+                'variants' => $variants,
+                // колонка, пустая во всех вариантах, не показывается
+                'columns' => array_values(array_filter(
+                    ['size', 'weight', 'price'],
+                    fn ($key) => collect($variants)->contains(fn ($variant) => filled($variant[$key] ?? null))
+                )),
             ];
         }
 
@@ -65,7 +83,7 @@ class CartService
     public function changeQuantity(int $productId, int $quantity): void
     {
         $items = $this->carts->all();
-        if (!array_key_exists($productId, $items)) {
+        if (! array_key_exists($productId, $items)) {
             return;
         }
 
@@ -93,7 +111,7 @@ class CartService
         }
 
         foreach ($lines as $line) {
-            if (!$line['available']) {
+            if (! $line['available']) {
                 throw ValidationException::withMessages([
                     'cart' => 'В корзине есть недоступный товар. Уберите его и отправьте заявку снова.',
                 ]);
@@ -105,6 +123,7 @@ class CartService
             $stored[] = [
                 'product_id' => $line['product_id'],
                 'product_name' => $line['name'],
+                'article' => $line['article'],
                 'quantity' => 1,
             ];
         }
