@@ -3084,10 +3084,10 @@
     "semantic_hash": "5e00d2988b7aa52a22a871d2492af902"
   },
   "resources/views/includes/elitvid/popup_application.blade.php": {
-    "mtime": 1795354570.7594879,
-    "seen": 1795712490.8766038,
-    "ast_hash": "2207edf2735c6a430755b062c6799eea",
-    "semantic_hash": "2207edf2735c6a430755b062c6799eea"
+    "mtime": 1796372737.825157,
+    "seen": 1796373288.621944,
+    "ast_hash": "a762e7c7e8bdb6af839f41103141219e",
+    "semantic_hash": "a762e7c7e8bdb6af839f41103141219e"
   },
   "resources/views/includes/elitvid/popup_call.blade.php": {
     "mtime": 1768024922.2722547,
@@ -5294,5 +5294,11 @@
     "seen": 1796363073.1791208,
     "ast_hash": "a768f257cb0b4a6e6cd80f7be5fb690a",
     "semantic_hash": "a768f257cb0b4a6e6cd80f7be5fb690a"
+  },
+  "tests/visual/form-labels.spec.ts": {
+    "mtime": 1796372721.1307623,
+    "seen": 1796373288.6227388,
+    "ast_hash": "b9e29e7550c64b8de80a77b061fdab1a",
+    "semantic_hash": "b9e29e7550c64b8de80a77b061fdab1a"
   }
 }
