@@ -2382,10 +2382,10 @@
     "semantic_hash": "06dac7f820f8ffc04fa9adf48626b8ff"
   },
   "public/elitvid_assets/newDesign/newDesign/js/popupSubmitApplication.js": {
-    "mtime": 1795354731.6435046,
-    "seen": 1795712490.876554,
-    "ast_hash": "0364853a8a317064e26621d208f12a97",
-    "semantic_hash": "0364853a8a317064e26621d208f12a97"
+    "mtime": 1796365928.2054834,
+    "seen": 1796366089.464639,
+    "ast_hash": "0607eb665b8f4a6b07f3762d3ff48690",
+    "semantic_hash": "0607eb665b8f4a6b07f3762d3ff48690"
   },
   "public/elitvid_assets/newDesign/newDesign/js/rowTableProduct.js": {
     "mtime": 1773839751.2379959,
@@ -3138,10 +3138,10 @@
     "semantic_hash": "a6c62cc5eebbce9f7666bee8d26a665e"
   },
   "resources/views/layouts/elitvid/elitvid.blade.php": {
-    "mtime": 1796362982.2569716,
-    "seen": 1796363073.176507,
-    "ast_hash": "2e1951f5a62e2d12bb7a56b7faad0d4a",
-    "semantic_hash": "2e1951f5a62e2d12bb7a56b7faad0d4a"
+    "mtime": 1796365928.2008753,
+    "seen": 1796366089.468244,
+    "ast_hash": "49766eb151cf2f190dbb08003df43930",
+    "semantic_hash": "49766eb151cf2f190dbb08003df43930"
   },
   "resources/views/mail/feedback_call.blade.php": {
     "mtime": 1768024922.2726789,
@@ -5049,10 +5049,10 @@
     "semantic_hash": "d7e9c843beb82123f044295069c5a208"
   },
   "tests/visual/known-issues.ts": {
-    "mtime": 1796354273.5568292,
-    "seen": 1796355297.894159,
-    "ast_hash": "e105556e55cd6e3d5e4144191915f000",
-    "semantic_hash": "e105556e55cd6e3d5e4144191915f000"
+    "mtime": 1796365160.353681,
+    "seen": 1796366089.46895,
+    "ast_hash": "22835ddb3e0556030fe37d083ab41a2b",
+    "semantic_hash": "22835ddb3e0556030fe37d083ab41a2b"
   },
   "tests/visual/layout.spec.ts": {
     "mtime": 1796354273.5569174,
