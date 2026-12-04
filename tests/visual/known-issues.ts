@@ -1,21 +1,9 @@
 // Известные проблемы сайта, которые эта проверка не считает новыми (спека 014, FR-012).
-// Каждая запись — с причиной и ссылкой на вопрос в open-questions.md. Починили — запись удалить.
+// Каждая запись — с причиной и ссылкой на вопрос в open-questions.md (или отметкой «подтверждено владельцем»). Починили — запись удалить.
 // page — путь страницы или '*'; match — подстрока текста ошибки или RegExp по строке пересечения «блок ↔ блок».
 export type KnownIssue = { page: string; match: string | RegExp; reason: string; question: string };
 
 export const knownConsoleErrors: KnownIssue[] = [
-  {
-    page: '*',
-    match: "Cannot read properties of null (reading 'addEventListener')",
-    reason: 'burgerMenu.js ищет элемент, которого нет на странице (все страницы)',
-    question: 'open-questions.md → «В консоли главной ошибка burgerMenu.js:2»',
-  },
-  {
-    page: '/thank_you',
-    match: "Cannot set properties of null (setting 'onclick')",
-    reason: 'скрипт попапа (popupRequestCall.js / popupSubmitApplication.js) вешает onclick на кнопку, которой нет на странице благодарности',
-    question: 'open-questions.md → «/thank_you: ошибка onclick в консоли»',
-  },
 ];
 
 export const knownOverlaps: KnownIssue[] = [
@@ -23,7 +11,7 @@ export const knownOverlaps: KnownIssue[] = [
     page: '*',
     match: /^section\.rd-hero\b.* ↔ div\.rd-wrap$/,
     reason: 'картинка hero нарочно уходит под контент (margin-bottom: -92px / -180px в redesign.css); видно на 1440',
-    question: 'open-questions.md → «Наложение hero на контент — подтвердить как задуманное»',
+    question: 'подтверждено владельцем 2026-12-04',
   },
 ];
 
