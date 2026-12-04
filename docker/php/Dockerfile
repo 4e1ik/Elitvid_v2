@@ -35,3 +35,5 @@ RUN pecl install xdebug-3.5.3 \
     && docker-php-ext-enable xdebug
 
 COPY docker/php/xdebug.ini /usr/local/etc/php/conf.d/docker-php-ext-xdebug111.ini
+# Лимиты загрузки (спека 024): файл 10M — как UploadedImageRule, запрос 100M — как nginx.
+COPY docker/php/uploads.ini /usr/local/etc/php/conf.d/uploads.ini

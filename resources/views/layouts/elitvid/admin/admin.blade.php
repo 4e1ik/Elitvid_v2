@@ -979,6 +979,17 @@
         toolbar: 'undo redo | blocks fontfamily fontsize | bold italic underline strikethrough | link image media table | align lineheight | numlist bullist indent outdent | emoticons charmap | removeformat',
     });
 </script>
+<script>
+    // Спека 024: файл больше 10 МБ или запрос больше 100 МБ сервер не примет — говорим до отправки.
+    document.addEventListener('submit', function (e) {
+        var files = [].concat.apply([], [].map.call(e.target.querySelectorAll('input[type="file"]'), function (i) { return [].slice.call(i.files || []); }));
+        var mb = 1024 * 1024, big = files.filter(function (f) { return f.size > 10 * mb; });
+        var total = files.reduce(function (s, f) { return s + f.size; }, 0);
+        var msg = big.length ? 'Файл «' + big[0].name + '» превышает 10 МБ. Уменьшите его и выберите снова.'
+            : total > 100 * mb ? 'Файлы формы вместе весят ' + Math.round(total / mb) + ' МБ, можно до 100 МБ. Загрузите их в несколько приёмов.' : '';
+        if (msg) { e.preventDefault(); alert(msg); }
+    }, true);
+</script>
 <!-- end: Javascript -->
 </body>
 </html>

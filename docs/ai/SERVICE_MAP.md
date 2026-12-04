@@ -70,6 +70,7 @@
 |---|---|
 | Загрузка | `ImageService::save`: `scaleDown(MAX_SIDE)` + `toWebp(WEBP_QUALITY)` — 1920 px, q80 |
 | Пережать старые | `php artisan images:compress` → `Console/Commands/CompressImages.php`, пути — `ImageRepository::paths()` |
+| Лимиты (спека 024) | файл 10 МБ: `docker/php/uploads.ini` (`upload_max_filesize`) = `UploadedImageRule`; запрос 100 МБ: `post_max_size` = nginx `client_max_body_size`; отсечённый PHP файл — сообщение `uploaded` в `lang/ru/validation.php` или `UploadedImageRule`; до отправки — скрипт в `layouts/elitvid/admin/admin.blade.php` |
 | Решение | `decisions/0003-szhatie-foto.md` |
 
 ## Сборные клумбы
