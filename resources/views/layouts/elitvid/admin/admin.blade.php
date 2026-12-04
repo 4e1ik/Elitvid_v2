@@ -129,6 +129,7 @@
                 </li>
                 <li><a href="{{route('admin_urns')}}"><span class="fa fa-cube"></span> Урны</a></li>
                 <li><a href="{{route('admin_plants.index')}}"><span class="fa fa-leaf"></span> Растения</a></li>
+                <li><a href="{{route('admin_flowers.index')}}"><span class="fa fa-pagelines"></span> Цветы</a></li>
                 <li class="ripple">
                     <a class="tree-toggle nav-header">
                         <span class="icon-vector icons"></span> Скамейки
@@ -696,6 +697,7 @@
                 </li>
                 <li><a href="{{route('admin_urns')}}"><span class="fa fa-cube"></span> Урны</a></li>
                 <li><a href="{{route('admin_plants.index')}}"><span class="fa fa-leaf"></span> Растения</a></li>
+                <li><a href="{{route('admin_flowers.index')}}"><span class="fa fa-pagelines"></span> Цветы</a></li>
                 <li class="ripple">
                     <a class="tree-toggle nav-header">
                         <span class="icon-vector icons"></span> Скамейки

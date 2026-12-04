@@ -49,6 +49,12 @@
 | `POST` | `/admin/plants` | admin_plants.store | `Admin\PlantController@store` | auth; роли: admin, manager, viewer; кроме: viewer |
 | `PUT` | `/admin/plants/{plant}` | admin_plants.update | `Admin\PlantController@update` | auth; роли: admin, manager, viewer; кроме: viewer |
 | `DELETE` | `/admin/plants/{plant}` | admin_plants.destroy | `Admin\PlantController@destroy` | auth; роли: admin, manager, viewer; роли: admin |
+| `GET` | `/admin/flowers` | admin_flowers.index | `Admin\FlowerController@index` | auth; роли: admin, manager, viewer |
+| `GET` | `/admin/flowers/create` | admin_flowers.create | `Admin\FlowerController@create` | auth; роли: admin, manager, viewer |
+| `GET` | `/admin/flowers/{flower}/edit` | admin_flowers.edit | `Admin\FlowerController@edit` | auth; роли: admin, manager, viewer |
+| `POST` | `/admin/flowers` | admin_flowers.store | `Admin\FlowerController@store` | auth; роли: admin, manager, viewer; кроме: viewer |
+| `PUT` | `/admin/flowers/{flower}` | admin_flowers.update | `Admin\FlowerController@update` | auth; роли: admin, manager, viewer; кроме: viewer |
+| `DELETE` | `/admin/flowers/{flower}` | admin_flowers.destroy | `Admin\FlowerController@destroy` | auth; роли: admin, manager, viewer; роли: admin |
 | `GET` | `/admin/users` | users.index | `Admin\UserController@index` | auth; роли: admin, manager, viewer; роли: admin |
 | `POST` | `/admin/users` | users.store | `Admin\UserController@store` | auth; роли: admin, manager, viewer; роли: admin |
 | `GET` | `/admin/users/create` | users.create | `Admin\UserController@create` | auth; роли: admin, manager, viewer; роли: admin |

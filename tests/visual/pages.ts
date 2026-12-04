@@ -24,6 +24,7 @@ export const pages: KeyPage[] = [
   { name: 'flowerbeds', path: '/napravleniya/sbornye-klumby', lighthouse: true },
   { name: 'urns', path: '/napravleniya/urny', lighthouse: true },
   { name: 'plants', path: '/napravleniya/rasteniya', lighthouse: true },
+  { name: 'flowers', path: '/napravleniya/cvety', lighthouse: true },
   { name: 'bollards', path: '/napravleniya/bollardy-ograzhdeniya' },
   { name: 'decorations', path: '/dekorativnye-elementy-polistouna' },
   { name: 'blog', path: '/blog', lighthouse: true },

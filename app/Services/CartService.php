@@ -35,7 +35,7 @@ class CartService
             $available = $product
                 && $product->active
                 && $product->deleted_at === null
-                && in_array($product->product_type, ['bench', 'pot', 'urn', 'plant'], true);
+                && in_array($product->product_type, ['bench', 'pot', 'urn', 'plant', 'flower'], true);
 
             if (! $available) {
                 $lines[] = ['product_id' => (int) $id, 'name' => 'Товар недоступен', 'available' => false];
@@ -58,6 +58,8 @@ class CartService
                 'variants' => $variants,
                 // у растения размеры L/W/H вместо таблицы вариантов
                 'dimensions' => $product->product_type === 'plant' ? ($product->plant?->sizes() ?? []) : [],
+                // у цветка — размер одной строкой, если заполнен
+                'size' => $product->product_type === 'flower' ? $product->flower?->size : null,
                 // колонка, пустая во всех вариантах, не показывается
                 'columns' => array_values(array_filter(
                     ['size', 'weight', 'price'],

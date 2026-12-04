@@ -47,6 +47,11 @@
 | Корзина | `AddToCartRequest`, `CartService::lines()` — тип `plant`, ключ позиции `dimensions` |
 | Вид | `site/plants.blade.php`, `components/elitvid/{dimensions,pagination}.blade.php`; текст и галерея — `page_contents.page = plants` |
 
+## Цветы (спека 018)
+
+То же устройство, что у растений (файлы `Flower*` вместо `Plant*`); `/napravleniya/cvety` (`flowers`), админка `/admin/flowers*`.
+`Flower` — `size` (строка ≤ 100, необязательно). Корзина — тип `flower`, ключ позиции `size`. Вид `site/flowers.blade.php` на классах `rd-plants`/`rd-plant`; `page_contents.page = flowers`.
+
 ## Главная картинка товара
 
 | Часть | Где |

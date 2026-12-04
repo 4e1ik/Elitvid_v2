@@ -20,7 +20,7 @@ class AddToCartRequest extends FormRequest
                 'integer',
                 Rule::exists('products', 'id')->where(function ($query) {
                     $query->where('active', 1)
-                        ->whereIn('product_type', ['bench', 'pot', 'urn', 'plant'])
+                        ->whereIn('product_type', ['bench', 'pot', 'urn', 'plant', 'flower'])
                         ->whereNull('deleted_at');
                 }),
             ],

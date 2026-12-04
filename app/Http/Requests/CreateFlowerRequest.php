@@ -1,0 +1,56 @@
+<?php
+
+namespace App\Http\Requests;
+
+use App\DTO\FlowerData;
+use App\Rules\UploadedImageRule;
+use Illuminate\Foundation\Http\FormRequest;
+
+class CreateFlowerRequest extends FormRequest
+{
+    public function authorize(): bool
+    {
+        return true;
+    }
+
+    /**
+     * @return array<string, mixed>
+     */
+    public function rules(): array
+    {
+        return [
+            'name' => ['required', 'string', 'max:255'],
+            'size' => ['nullable', 'string', 'max:100'],
+            'article' => ['nullable', 'string', 'max:50'],
+            'active' => ['nullable', 'boolean'],
+            'image' => ['required', new UploadedImageRule],
+        ];
+    }
+
+    /**
+     * @return array<string, string>
+     */
+    public function messages(): array
+    {
+        return [
+            'name.required' => 'Укажите название цветка.',
+            'name.max' => 'Название не должно превышать :max символов.',
+            'size.max' => 'Размер не должен превышать :max символов.',
+            'article.max' => 'Артикул не должен превышать :max символов.',
+            'image.required' => 'Загрузите фото цветка.',
+        ];
+    }
+
+    public function toData(): FlowerData
+    {
+        $data = $this->validated();
+
+        return new FlowerData(
+            name: $data['name'],
+            article: $data['article'] ?? null,
+            size: $data['size'] ?? null,
+            active: (bool) ($data['active'] ?? false),
+            image: $this->file('image'),
+        );
+    }
+}

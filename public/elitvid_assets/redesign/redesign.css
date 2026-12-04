@@ -568,7 +568,8 @@
 .rd-page .rd-hero--solo,
 .rd-page .rd-hero--flowerbeds,
 .rd-page .rd-hero--urns,
-.rd-page .rd-hero--plants {
+.rd-page .rd-hero--plants,
+.rd-page .rd-hero--flowers {
     background-position: center top;
     background-size: max(100%, 1440px) auto;
 }
@@ -582,6 +583,8 @@
 .rd-page .rd-hero--flowerbeds { background-image: url("images/flowerbeds-hero.webp"); }
 .rd-page .rd-hero--plants { background-image: url("images/plants-hero.webp"); }
 .rd-page .rd-hero--plants p:not(.rd-stages) { max-width: 367px; }
+.rd-page .rd-hero--flowers { background-image: url("images/flowers-hero.webp"); }
+.rd-page .rd-hero--flowers p:not(.rd-stages) { max-width: 367px; }
 /* фон выше блока (657 против 560 px) — низ уходит в фон градиентом, как в кадре 246-1882 */
 .rd-page .rd-hero--urns {
     background-image: linear-gradient(0deg, #1a1b20 0, rgba(26, 27, 32, 0) 220px), url("images/urns-hero.webp");
@@ -1594,6 +1597,7 @@
     .rd-hero--flowerbeds .rd-hero__photo { background-image: url("images/flowerbeds-hero.webp"); }
     .rd-hero--urns .rd-hero__photo { background-image: url("images/urns-hero.webp"); }
     .rd-hero--plants .rd-hero__photo { background-image: url("images/plants-hero.webp"); }
+    .rd-hero--flowers .rd-hero__photo { background-image: url("images/flowers-hero.webp"); }
 
     .rd-page .rd-text,
     .rd-page .rd-section.rd-text p,
@@ -1618,7 +1622,8 @@
     .rd-hero--solo .rd-hero__photo,
     .rd-hero--flowerbeds .rd-hero__photo,
     .rd-hero--urns .rd-hero__photo,
-    .rd-hero--plants .rd-hero__photo {
+    .rd-hero--plants .rd-hero__photo,
+    .rd-hero--flowers .rd-hero__photo {
         background-position: right center;
     }
 
@@ -2392,6 +2397,16 @@ main .offered_products--urns .offered_product_slider .swiper-slide .direction__l
     font-size: 14px;
 }
 
+/* «Цветы» — кадр 318:4272: размер одной строкой под названием (спека 018); в корзине — та же строка */
+.rd-page .rd-section .rd-plant__size,
+.cart-page .rd-plant__size {
+    margin: 0;
+    font-family: "Montserrat-Medium", sans-serif;
+    font-size: 18px;
+    font-weight: 500;
+    overflow-wrap: anywhere;
+}
+
 .rd-plant__cart {
     flex: 0 0 auto;
     align-self: flex-end;
@@ -2502,7 +2517,8 @@ span.rd-pagination__arrow {
 }
 
 @media (max-width: 640px) {
-    .rd-page .rd-section .rd-plant__name {
+    .rd-page .rd-section .rd-plant__name,
+    .rd-page .rd-section .rd-plant__size {
         font-size: 16px;
     }
 

@@ -48,6 +48,14 @@ class Product extends Model
     }
 
     /**
+     * @return HasOne<Flower, $this>
+     */
+    public function flower(): HasOne
+    {
+        return $this->hasOne(Flower::class, 'product_id', 'id');
+    }
+
+    /**
      * @return MorphMany<Image, $this>
      */
     public function images(): MorphMany

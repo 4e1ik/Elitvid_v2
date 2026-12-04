@@ -75,3 +75,6 @@ Breadcrumbs::for('flowerbeds', fn (Trail $trail) => $trail->parent('directions')
 
 Breadcrumbs::for('plants', fn (Trail $trail) => $trail->parent('directions')->push('Растения', route('plants'))
 );
+
+Breadcrumbs::for('flowers', fn (Trail $trail) => $trail->parent('directions')->push('Цветы', route('flowers'))
+);

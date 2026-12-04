@@ -61,6 +61,13 @@ class SitemapController extends Controller
             ];
 
             $urls[] = [
+                'loc' => URL::to(route('flowers')),
+                'lastmod' => Carbon::now()->toAtomString(),
+                'changefreq' => 'daily',
+                'priority' => '0.8',
+            ];
+
+            $urls[] = [
                 'loc' => URL::to(route('benches')),
                 'lastmod' => Carbon::now()->toAtomString(),
                 'changefreq' => 'daily',

@@ -4,6 +4,7 @@ use App\Http\Controllers\Admin\AdminController;
 use App\Http\Controllers\Admin\Auth\LoginController;
 use App\Http\Controllers\Admin\BenchController as AdminBenchController;
 use App\Http\Controllers\Admin\BlogController;
+use App\Http\Controllers\Admin\FlowerController as AdminFlowerController;
 use App\Http\Controllers\Admin\ImageController;
 use App\Http\Controllers\Admin\MailController as AdminMailController;
 use App\Http\Controllers\Admin\OrderController as AdminOrderController;
@@ -18,6 +19,7 @@ use App\Http\Controllers\Admin\UserController;
 use App\Http\Controllers\BenchController;
 use App\Http\Controllers\BollardsAndFencingController;
 use App\Http\Controllers\CartController;
+use App\Http\Controllers\FlowerController;
 use App\Http\Controllers\MailAttachmentController;
 use App\Http\Controllers\MailController;
 use App\Http\Controllers\MainController;
@@ -106,6 +108,7 @@ Route::prefix('napravleniya')->group(function () {
 
     Route::get('/sbornye-klumby', [MainController::class, 'flowerbeds'])->name('flowerbeds');
     Route::get('/rasteniya', [PlantController::class, 'index'])->name('plants');
+    Route::get('/cvety', [FlowerController::class, 'index'])->name('flowers');
     Route::get('/{slug}', [StaticPagesController::class, 'index'])->name('static_page');
 });
 
@@ -148,6 +151,10 @@ Route::middleware(['auth', 'role.access:admin,manager,viewer'])->prefix('admin')
     Route::get('/plants/create', [AdminPlantController::class, 'create'])->name('admin_plants.create');
     Route::get('/plants/{plant}/edit', [AdminPlantController::class, 'edit'])->name('admin_plants.edit');
 
+    Route::get('/flowers', [AdminFlowerController::class, 'index'])->name('admin_flowers.index');
+    Route::get('/flowers/create', [AdminFlowerController::class, 'create'])->name('admin_flowers.create');
+    Route::get('/flowers/{flower}/edit', [AdminFlowerController::class, 'edit'])->name('admin_flowers.edit');
+
     Route::prefix('static_images')->group(function () {
         Route::get('/{page}', [AdminController::class, 'static_images'])->name('admin_static_images');
     });
@@ -189,6 +196,8 @@ Route::middleware(['auth', 'role.access:admin,manager,viewer'])->prefix('admin')
         Route::put('products/{product}', [ProductController::class, 'update'])->name('products.update');
         Route::post('/plants', [AdminPlantController::class, 'store'])->name('admin_plants.store');
         Route::put('/plants/{plant}', [AdminPlantController::class, 'update'])->name('admin_plants.update');
+        Route::post('/flowers', [AdminFlowerController::class, 'store'])->name('admin_flowers.store');
+        Route::put('/flowers/{flower}', [AdminFlowerController::class, 'update'])->name('admin_flowers.update');
     });
 
     Route::middleware('role.access:admin')->group(function () {
@@ -197,5 +206,6 @@ Route::middleware(['auth', 'role.access:admin,manager,viewer'])->prefix('admin')
         Route::delete('static_pages/{static_page}', [StaticPageController::class, 'destroy'])->name('static_pages.destroy');
         Route::delete('products/{product}', [ProductController::class, 'destroy'])->name('products.destroy');
         Route::delete('/plants/{plant}', [AdminPlantController::class, 'destroy'])->name('admin_plants.destroy');
+        Route::delete('/flowers/{flower}', [AdminFlowerController::class, 'destroy'])->name('admin_flowers.destroy');
     });
 });

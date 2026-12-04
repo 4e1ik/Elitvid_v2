@@ -128,6 +128,9 @@
                                 @if(!$line['available'])
                                     <p class="cart-page__note cart-page__note--bad">Уберите этот товар, чтобы отправить заявку.</p>
                                 @endif
+                                @if(!empty($line['size']))
+                                    <p class="rd-plant__size">{{ $line['size'] }}</p>
+                                @endif
                                 @if(!empty($line['dimensions']))
                                     <x-elitvid.dimensions :sizes="$line['dimensions']" />
                                 @endif

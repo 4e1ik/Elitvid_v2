@@ -26,6 +26,7 @@
 | `GET` | `/napravleniya/kashpo/{collection}/{slug}` | show_pot_product | `PotController@show_pot_product` | все |
 | `GET` | `/napravleniya/sbornye-klumby` | flowerbeds | `MainController@flowerbeds` | все |
 | `GET` | `/napravleniya/rasteniya` | plants | `PlantController@index` | все |
+| `GET` | `/napravleniya/cvety` | flowers | `FlowerController@index` | все |
 | `GET` | `/napravleniya/skami` | benches | `BenchController@benches` | все |
 | `GET` | `/napravleniya/skami/lines` | lines_benches | `BenchController@lines_benches` | все |
 | `GET` | `/napravleniya/skami/solo` | solo_benches | `BenchController@solo_benches` | все |

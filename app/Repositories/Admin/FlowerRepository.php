@@ -1,0 +1,54 @@
+<?php
+
+namespace App\Repositories\Admin;
+
+use App\DTO\FlowerData;
+use App\Models\Flower;
+use App\Models\Product;
+use Illuminate\Database\Eloquent\Collection;
+use Illuminate\Support\Facades\DB;
+
+class FlowerRepository
+{
+    /**
+     * @return Collection<int, Flower>
+     */
+    public function all(): Collection
+    {
+        return Flower::query()->with('product.images')->orderBy('id')->get();
+    }
+
+    public function create(FlowerData $data, string $slug): Product
+    {
+        return DB::transaction(function () use ($data, $slug) {
+            $product = Product::query()->create($this->productFields($data) + ['product_type' => 'flower', 'slug' => $slug]);
+            $product->flower()->create(['size' => $data->size]);
+
+            return $product;
+        });
+    }
+
+    public function update(Flower $flower, FlowerData $data): Product
+    {
+        return DB::transaction(function () use ($flower, $data) {
+            $flower->update(['size' => $data->size]);
+            $flower->product->update($this->productFields($data));
+
+            return $flower->product;
+        });
+    }
+
+    public function delete(Flower $flower): void
+    {
+        // строка flowers удаляется каскадом
+        $flower->product->delete();
+    }
+
+    /**
+     * @return array<string, mixed>
+     */
+    private function productFields(FlowerData $data): array
+    {
+        return ['name' => $data->name, 'article' => $data->article, 'active' => $data->active];
+    }
+}
