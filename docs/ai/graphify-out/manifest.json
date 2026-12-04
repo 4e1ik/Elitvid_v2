@@ -2922,10 +2922,10 @@
     "semantic_hash": "365d47cd1186c0c389e43ec5e5f6e604"
   },
   "resources/views/elitvid/site/blog/blog.blade.php": {
-    "mtime": 1795281421.1195354,
-    "seen": 1795712490.8765912,
-    "ast_hash": "0a1fa719651641b900aa41635f104aed",
-    "semantic_hash": "0a1fa719651641b900aa41635f104aed"
+    "mtime": 1796380791.9953456,
+    "seen": 1796381908.681532,
+    "ast_hash": "e6730e7567f83c3012a62e1a559d46f0",
+    "semantic_hash": "e6730e7567f83c3012a62e1a559d46f0"
   },
   "resources/views/elitvid/site/blog/blog_post.blade.php": {
     "mtime": 1796379225.934769,
@@ -2958,10 +2958,10 @@
     "semantic_hash": "f323089c772da564d50775a68ae8271e"
   },
   "resources/views/elitvid/site/index.blade.php": {
-    "mtime": 1796324879.057187,
-    "seen": 1796324892.6956139,
-    "ast_hash": "acc11fb44a5ad250a75a4214e9bbc45b",
-    "semantic_hash": "acc11fb44a5ad250a75a4214e9bbc45b"
+    "mtime": 1796380791.9957125,
+    "seen": 1796381908.681925,
+    "ast_hash": "616f18135ad7159fbb311671cbb9883b",
+    "semantic_hash": "616f18135ad7159fbb311671cbb9883b"
   },
   "resources/views/elitvid/site/pots.blade.php": {
     "mtime": 1795711894.8339334,
@@ -3126,10 +3126,10 @@
     "semantic_hash": "a6c62cc5eebbce9f7666bee8d26a665e"
   },
   "resources/views/layouts/elitvid/elitvid.blade.php": {
-    "mtime": 1796379225.9365823,
-    "seen": 1796380307.8380291,
-    "ast_hash": "c77260680218b5df8a3d6b74da09e06a",
-    "semantic_hash": "c77260680218b5df8a3d6b74da09e06a"
+    "mtime": 1796380916.7435431,
+    "seen": 1796381908.683359,
+    "ast_hash": "8016ba34c0b07df39c2c894db5679050",
+    "semantic_hash": "8016ba34c0b07df39c2c894db5679050"
   },
   "resources/views/mail/feedback_call.blade.php": {
     "mtime": 1768024922.2726789,
@@ -4953,10 +4953,10 @@
     "ast_empty": true
   },
   "public/elitvid_assets/redesign/redesign.css": {
-    "mtime": 1796362982.2526398,
-    "seen": 1796363073.1523042,
-    "ast_hash": "a89f12e500baee1e46b654a3645ec5a9",
-    "semantic_hash": "a89f12e500baee1e46b654a3645ec5a9",
+    "mtime": 1796380916.7389882,
+    "seen": 1796381908.677206,
+    "ast_hash": "31b1a7d8dbee15bccd532a0fe8b6d058",
+    "semantic_hash": "31b1a7d8dbee15bccd532a0fe8b6d058",
     "ast_empty": true
   },
   "public/elitvid_assets/reset.css": {
@@ -5318,5 +5318,11 @@
     "seen": 1796377713.452009,
     "ast_hash": "39ad8ce50ab1c8b9659464f40b3e2de9",
     "semantic_hash": "39ad8ce50ab1c8b9659464f40b3e2de9"
+  },
+  "tests/visual/request-buttons.spec.ts": {
+    "mtime": 1796380698.877136,
+    "seen": 1796381908.684851,
+    "ast_hash": "cb23b4aff1031c7ad62136faeee3390a",
+    "semantic_hash": "cb23b4aff1031c7ad62136faeee3390a"
   }
 }
