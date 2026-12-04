@@ -70,15 +70,6 @@
         "allow-plugins": {
             "pestphp/pest-plugin": true,
             "php-http/discovery": true
-        },
-        "audit": {
-            "ignore": {
-                "PKSA-k1tg-4k6j-w4xf": "symfony/http-kernel CVE-2026-133743. Известная уязвимость установленной версии: обновление пакетов — отдельной задачей с согласия владельца (open-questions.md, спека 014).",
-                "PKSA-vqxj-j8fm-1q3k": "symfony/mailer CVE-2026-133751. Известная уязвимость установленной версии: обновление пакетов — отдельной задачей с согласия владельца (open-questions.md, спека 014).",
-                "PKSA-9r8k-3vgs-8f3v": "symfony/mailer CVE-2026-133755. Известная уязвимость установленной версии: обновление пакетов — отдельной задачей с согласия владельца (open-questions.md, спека 014).",
-                "PKSA-pbtx-4qgh-mmkh": "symfony/routing CVE-2026-133746. Известная уязвимость установленной версии: обновление пакетов — отдельной задачей с согласия владельца (open-questions.md, спека 014).",
-                "PKSA-2vy6-qchn-f13r": "symfony/routing CVE-2026-133754. Известная уязвимость установленной версии: обновление пакетов — отдельной задачей с согласия владельца (open-questions.md, спека 014)."
-            }
         }
     },
     "minimum-stability": "stable",
