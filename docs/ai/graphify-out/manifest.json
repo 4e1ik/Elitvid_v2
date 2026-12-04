@@ -2928,22 +2928,22 @@
     "semantic_hash": "0a1fa719651641b900aa41635f104aed"
   },
   "resources/views/elitvid/site/blog/blog_post.blade.php": {
-    "mtime": 1789313491.9704921,
-    "seen": 1795712490.8765922,
-    "ast_hash": "f5c3e1dfa1dae730350e52f18f94441c",
-    "semantic_hash": "f5c3e1dfa1dae730350e52f18f94441c"
+    "mtime": 1796379225.934769,
+    "seen": 1796380307.836233,
+    "ast_hash": "87f9317a0bf1ae91706b2b71937fe3f3",
+    "semantic_hash": "87f9317a0bf1ae91706b2b71937fe3f3"
   },
   "resources/views/elitvid/site/bollards_and_fencing.blade.php": {
-    "mtime": 1789313492.0159962,
-    "seen": 1795712490.8765922,
-    "ast_hash": "7e090429bbdb4f51144a6afa0a04119c",
-    "semantic_hash": "7e090429bbdb4f51144a6afa0a04119c"
+    "mtime": 1796379225.9318852,
+    "seen": 1796380307.836258,
+    "ast_hash": "43639f036f41c57037c17af931324e02",
+    "semantic_hash": "43639f036f41c57037c17af931324e02"
   },
   "resources/views/elitvid/site/decorations.blade.php": {
-    "mtime": 1773839751.2484334,
-    "seen": 1795712490.8765929,
-    "ast_hash": "7670d9207b7c68eb492472cc0d750193",
-    "semantic_hash": "7670d9207b7c68eb492472cc0d750193"
+    "mtime": 1796379225.9298532,
+    "seen": 1796380307.836322,
+    "ast_hash": "06c2460868aae19c0d6c826bc235567d",
+    "semantic_hash": "06c2460868aae19c0d6c826bc235567d"
   },
   "resources/views/elitvid/site/directions.blade.php": {
     "mtime": 1795281421.1193428,
@@ -3126,10 +3126,10 @@
     "semantic_hash": "a6c62cc5eebbce9f7666bee8d26a665e"
   },
   "resources/views/layouts/elitvid/elitvid.blade.php": {
-    "mtime": 1796375918.999903,
-    "seen": 1796376699.509965,
-    "ast_hash": "7f591f986aaba52e85e1d6f25877b8da",
-    "semantic_hash": "7f591f986aaba52e85e1d6f25877b8da"
+    "mtime": 1796379225.9365823,
+    "seen": 1796380307.8380291,
+    "ast_hash": "c77260680218b5df8a3d6b74da09e06a",
+    "semantic_hash": "c77260680218b5df8a3d6b74da09e06a"
   },
   "resources/views/mail/feedback_call.blade.php": {
     "mtime": 1768024922.2726789,
@@ -4932,10 +4932,10 @@
     "ast_empty": true
   },
   "public/elitvid_assets/newDesign/newDesign/style.css": {
-    "mtime": 1774287336.878266,
-    "seen": 1796318528.840854,
-    "ast_hash": "22dcb3cf4b4713ea30ef336ae4c8af11",
-    "semantic_hash": "22dcb3cf4b4713ea30ef336ae4c8af11",
+    "mtime": 1796379315.3435495,
+    "seen": 1796380307.831543,
+    "ast_hash": "8bd69ca0521c3ecd1ccba14105277117",
+    "semantic_hash": "8bd69ca0521c3ecd1ccba14105277117",
     "ast_empty": true
   },
   "public/elitvid_assets/newDesign/newDesign/swiper-bundle.min.css": {
@@ -5037,10 +5037,10 @@
     "semantic_hash": "d7e9c843beb82123f044295069c5a208"
   },
   "tests/visual/known-issues.ts": {
-    "mtime": 1796365160.353681,
-    "seen": 1796366089.46895,
-    "ast_hash": "22835ddb3e0556030fe37d083ab41a2b",
-    "semantic_hash": "22835ddb3e0556030fe37d083ab41a2b"
+    "mtime": 1796379100.7886026,
+    "seen": 1796380307.839404,
+    "ast_hash": "2136238b8b2ec96e57a25bb51bd9ebdf",
+    "semantic_hash": "2136238b8b2ec96e57a25bb51bd9ebdf"
   },
   "tests/visual/layout.spec.ts": {
     "mtime": 1796354273.5569174,
