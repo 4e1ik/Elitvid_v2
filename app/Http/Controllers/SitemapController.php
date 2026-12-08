@@ -89,13 +89,6 @@ class SitemapController extends Controller
             ];
 
             $urls[] = [
-                'loc' => URL::to('https://elitvid.com/elitvid_assets/newDesign/newDesign/files/pots.pdf'),
-                'lastmod' => Carbon::now()->toAtomString(),
-                'changefreq' => 'daily',
-                'priority' => '0.2',
-            ];
-
-            $urls[] = [
                 'loc' => URL::to(route('square_rectangular_pots')),
                 'lastmod' => Carbon::now()->toAtomString(),
                 'changefreq' => 'daily',
@@ -107,13 +100,6 @@ class SitemapController extends Controller
                 'lastmod' => Carbon::now()->toAtomString(),
                 'changefreq' => 'daily',
                 'priority' => '0.6',
-            ];
-
-            $urls[] = [
-                'loc' => URL::to('https://elitvid.com/elitvid_assets/newDesign/newDesign/files/benches.pdf'),
-                'lastmod' => Carbon::now()->toAtomString(),
-                'changefreq' => 'daily',
-                'priority' => '0.2',
             ];
 
             $urls[] = [
