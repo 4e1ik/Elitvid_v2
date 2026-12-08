@@ -2,6 +2,8 @@
 @section('ogImage', asset('/elitvid_assets/redesign/images/plants-hero.webp'))
 
 @section('body-class', 'rd-page')
+@section('seoTitle', 'Растения — Elitvid')
+@section('seoDescription', 'Растения в каталоге Elitvid: фото, описание и заявка на сайте.')
 
 {{-- картинка первого экрана задана в CSS — браузер иначе находит её поздно (LCP, спека 023) --}}
 @push('preload')

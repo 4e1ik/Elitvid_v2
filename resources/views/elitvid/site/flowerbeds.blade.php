@@ -2,6 +2,8 @@
 @section('ogImage', asset('/elitvid_assets/redesign/images/flowerbeds-hero.webp'))
 
 @section('body-class', 'rd-page')
+@section('seoTitle', 'Сборные клумбы — Elitvid')
+@section('seoDescription', 'Сборные клумбы в каталоге Elitvid: фото, описание и заявка на сайте.')
 
 @section('content')
     <main>

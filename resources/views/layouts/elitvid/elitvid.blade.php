@@ -36,8 +36,11 @@
 
     @php
         $hasPageContent = isset($pageContent) && $pageContent;
-        $seoTitle = ($hasPageContent ? $pageContent->meta_title : ($metaTitle ?? null)) ?? 'Изделия из полистоуна от производителя на заказ - Elitvid.com';
-        $seoDescription = ($hasPageContent ? $pageContent->meta_description : ($metaDescription ?? null)) ?? 'Качественные изделия из полистоуна от производителя Elitvid.com. В нашем каталоге широкий выбор декоративных элементов для интерьера и экстерьера. Надежность, эстетика и доступные цены – только у нас!';
+        // мета из админки → из контроллера → запасной текст страницы (секции seoTitle/seoDescription) → общий (спека 036)
+        $seoTitle = collect([$hasPageContent ? $pageContent->meta_title : null, $metaTitle ?? null, html_entity_decode(View::yieldContent('seoTitle'))])->first(fn ($v) => filled($v))
+            ?? 'Изделия из полистоуна от производителя на заказ - Elitvid.com';
+        $seoDescription = collect([$hasPageContent ? $pageContent->meta_description : null, $metaDescription ?? null, html_entity_decode(View::yieldContent('seoDescription'))])->first(fn ($v) => filled($v))
+            ?? 'Качественные изделия из полистоуна от производителя Elitvid.com. В нашем каталоге широкий выбор декоративных элементов для интерьера и экстерьера. Надежность, эстетика и доступные цены – только у нас!';
         // canonical: свой у карточки товара (секция cannonicalUrl); у остальных — адрес без параметров, кроме номера страницы списка; у 404 — нет
         $canonical = match (true) {
             View::hasSection('cannonicalUrl') => html_entity_decode(View::yieldContent('cannonicalUrl')),

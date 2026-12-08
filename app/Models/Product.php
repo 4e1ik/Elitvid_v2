@@ -24,6 +24,19 @@ class Product extends Model
         'active' => 'boolean',
     ];
 
+    // мета из админки, а если пусто — текст по названию: «Урна MONRO из полистоуна — Elitvid» (спека 036)
+    public function seoTitle(string $kind): string
+    {
+        return filled($this->meta_title) ? $this->meta_title : "$kind {$this->name} из полистоуна — Elitvid";
+    }
+
+    public function seoDescription(string $kind): string
+    {
+        return filled($this->meta_description)
+            ? $this->meta_description
+            : "$kind {$this->name} из полистоуна от производителя Elitvid. Размеры, фактуры и цвета — на странице товара.";
+    }
+
     public function bench()
     {
         return $this->hasOne(Bench::class, 'product_id', 'id');

@@ -1,5 +1,8 @@
 @extends('layouts.elitvid.elitvid')
 
+@section('seoTitle', 'Корзина — Elitvid')
+@section('seoDescription', 'Товары, выбранные для заказа в Elitvid. Оформите заявку — менеджер свяжется с вами.')
+
 @section('content')
     @php
         $orderFailed = $errors->hasAny(['name', 'email', 'phone', 'name_corp', 'textarea', 'g-recaptcha-response']);

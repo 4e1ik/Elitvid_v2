@@ -19,9 +19,10 @@ class BenchController
         public StaticImagesRepository $staticImagesRepository,
         public BenchService $benchService,
         public CartService $cartService,
-    ){}
+    ) {}
 
-    function benches() {
+    public function benches()
+    {
         try {
             $static_pages = $this->staticPageRepository->getAllStaticPages();
             $pageContent = $this->pageContentRepository->getPageContent(page: 'benches');
@@ -44,7 +45,8 @@ class BenchController
         return redirect($this->benchService->streetFurnitureTarget($slug), 301);
     }
 
-    function verona_benches() {
+    public function verona_benches()
+    {
         try {
             $static_pages = $this->staticPageRepository->getAllStaticPages();
             $pageContent = $this->pageContentRepository->getPageContent(page: 'verona_benches');
@@ -64,7 +66,8 @@ class BenchController
         }
     }
 
-    function stones_benches() {
+    public function stones_benches()
+    {
         try {
             $static_pages = $this->staticPageRepository->getAllStaticPages();
             $pageContent = $this->pageContentRepository->getPageContent(page: 'stones_benches');
@@ -84,7 +87,8 @@ class BenchController
         }
     }
 
-    function solo_benches() {
+    public function solo_benches()
+    {
         try {
             $static_pages = $this->staticPageRepository->getAllStaticPages();
             $pageContent = $this->pageContentRepository->getPageContent(page: 'solo_benches');
@@ -104,7 +108,8 @@ class BenchController
         }
     }
 
-    function lines_benches() {
+    public function lines_benches()
+    {
         try {
             $static_pages = $this->staticPageRepository->getAllStaticPages();
             $pageContent = $this->pageContentRepository->getPageContent(page: 'lines_benches');
@@ -124,12 +129,12 @@ class BenchController
         }
     }
 
-    function show_bench_product(string $collection, string $slug)
+    public function show_bench_product(string $collection, string $slug)
     {
         try {
             $static_pages = $this->staticPageRepository->getAllStaticPages();
             $product = Product::where('slug', $slug)->where('active', 1)->with(['images', 'bench'])->first();
-            if (!$product) {
+            if (! $product) {
                 abort(404);
             }
             $rand_products = Product::whereIn('active', [1])
@@ -139,11 +144,12 @@ class BenchController
                 ->with(['images'])
                 ->inRandomOrder()
                 ->get();
-            $metaTitle = $product?->meta_title ?? 'Товар';
-            $metaDescription = $product?->meta_description ?? 'Описание товара';
+            $metaTitle = $product->seoTitle('Скамья');
+            $metaDescription = $product->seoDescription('Скамья');
             $static_images_arr = $this->staticImagesRepository->getStaticImagesForPage(page: 'bench_product_page');
             $canonicalUrl = route('show_bench_product', ['collection' => $collection, 'slug' => $product->slug]);
             $inCart = $this->cartService->has($product->id);
+
             return WebResponse::success(view('elitvid.site.benches.bench_product_page',
                 compact('product',
                     'rand_products',
