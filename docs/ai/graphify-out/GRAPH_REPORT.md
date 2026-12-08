@@ -9,7 +9,7 @@
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `5a78fda3`
+- Built from commit: `f0f0af11`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
@@ -1382,7 +1382,7 @@ Nodes (3): Identity(), resolve(), Thrower()
 _Questions this graph is uniquely positioned to answer:_
 
 - **Why does `V()` connect `Community 22` to `Community 102`, `Community 105`, `Community 9`, `Community 11`, `Community 12`, `Community 185`?**
-  _High betweenness centrality (0.075) - this node is a cross-community bridge._
+  _High betweenness centrality (0.076) - this node is a cross-community bridge._
 - **What connects `includes.elitvid.catalog_price_benches`, `includes.elitvid.mobile_catalog_price_benches`, `includes.elitvid.breadcrumbs` to the rest of the system?**
   _118 weakly-connected nodes found - possible missing edges._
 - **Should `Community 0` be split into smaller, more focused modules?**
