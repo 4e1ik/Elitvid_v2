@@ -1,4 +1,7 @@
 @extends('layouts.elitvid.elitvid')
+@if ($blog->main_image)
+    @section('ogImage', asset('storage/' . str_replace('public/', '', $blog->main_image)))
+@endif
 
 @section('content')
     <main>

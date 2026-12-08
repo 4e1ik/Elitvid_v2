@@ -1,4 +1,5 @@
 @extends('layouts.elitvid.elitvid')
+@section('ogImage', asset('/elitvid_assets/newDesign/newDesign/imgs/benches/collections/verona/verona.webp'))
 
 @section('body-class', 'rd-page')
 

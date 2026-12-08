@@ -1,4 +1,7 @@
 @extends('layouts.elitvid.elitvid')
+@if ($ogPhoto = $pageContent->images()->where('main_image', true)->first())
+    @section('ogImage', asset('storage/' . str_replace('public/', '', $ogPhoto->image)))
+@endif
 
 @section('content')
     <main>

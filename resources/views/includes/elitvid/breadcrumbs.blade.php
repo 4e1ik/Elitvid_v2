@@ -16,3 +16,4 @@
         @endif
     </div>
 </section>
+@include('includes.elitvid.breadcrumbs-jsonld')
