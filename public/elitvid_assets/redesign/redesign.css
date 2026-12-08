@@ -973,6 +973,30 @@
     text-transform: uppercase;
 }
 
+/* Наведение на плитку направления — как в старом дизайне (спека 028); плитка без ссылки и урны не откликаются */
+.rd-mosaic a.rd-card .rd-card__label {
+    transition: background-color 0.2s, color 0.2s;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    .rd-mosaic a.rd-card .rd-card__photo img {
+        transition: transform 0.4s ease;
+    }
+}
+
+@media (hover: hover) {
+    .rd-mosaic a.rd-card:hover .rd-card__label {
+        background: #fff;
+        color: #1a1b20;
+    }
+}
+
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+    .rd-mosaic a.rd-card:hover .rd-card__photo img {
+        transform: scale(1.1);
+    }
+}
+
 /* «Декор и слоган» из кадра: эскиз 482×414 поднят на 25px над карточкой, текст — внизу справа */
 .rd-slogan {
     grid-column: span 2;
