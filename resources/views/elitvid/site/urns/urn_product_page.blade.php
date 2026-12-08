@@ -72,12 +72,12 @@
                         @endphp
                         <img id="first_image" data-color="{{ $firstImage->color }}" data-texture="{{ $firstImage->texture }}"
                             src="{{ asset('storage/' . str_replace('public/', '', $firstImage->image)) }}"
-                            alt="{{ $firstImage->description_image ?? '' }}">
+                            alt="{{ $firstImage->description_image ?: $product->name }}">
                         @foreach ($product->images as $image)
                             <img id="image" data-texture="{{ $image->texture }}" data-color="{{ $image->color }}"
                                 class="main-image__image"
                                 src="{{ asset('storage/' . str_replace('public/', '', $image->image)) }}"
-                                alt="{{ $image->description_image ?? '' }}">
+                                alt="{{ $image->description_image ?: $product->name }}">
                         @endforeach
                     </div>
                     <div class="content_images__colors">
@@ -172,7 +172,7 @@
                                     <a href="{{ route('show_urn_product', ['slug' => $rand_product->slug]) }}"
                                         class="direction__link d-column">
                                         <img src="{{ asset('storage/' . str_replace('public/', '', $rand_product->mainImage()->image)) }}"
-                                            alt="{{ $rand_product->mainImage()?->description_image ?? '' }}"
+                                            alt="{{ $rand_product->mainImage()?->description_image ?: $rand_product->name }}"
                                             loading="lazy">
                                         <button type="button">{{ $rand_product->name }}</button>
                                     </a>

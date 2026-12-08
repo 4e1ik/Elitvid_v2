@@ -89,9 +89,13 @@
 
 | Часть | Где |
 |---|---|
-| Сайт по slug | `app/Http/Controllers/StaticPagesController.php` |
+| Сайт по slug | `app/Http/Controllers/StaticPagesController.php` (нет или выключена → 404) |
 | Админка | `app/Http/Controllers/Admin/StaticPageController.php` |
 | Модель | `app/Models/StaticPage.php` |
+
+## SEO в макете
+
+canonical — `layouts/elitvid/elitvid.blade.php`: секция `cannonicalUrl` карточки товара, иначе адрес без параметров, кроме `page`; у 404 нет. alt фото товара — `description_image ?: name` во вьюхах товаров и `components/elitvid/collection-page.blade.php`.
 
 ## Контент фиксированных страниц
 
