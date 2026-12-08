@@ -2892,8 +2892,8 @@
     "semantic_hash": "95bceef6b5f4afce14462267f1bca188"
   },
   "resources/views/elitvid/site/benches/bench_product_page.blade.php": {
-    "mtime": 1796727256.3587651,
-    "seen": 1796727399.438485,
+    "mtime": 1796729839.04874,
+    "seen": 1796729844.3439739,
     "ast_hash": "c82c99e4cde6919202ce0c15d4b9546a",
     "semantic_hash": "c82c99e4cde6919202ce0c15d4b9546a"
   },
@@ -2934,14 +2934,14 @@
     "semantic_hash": "ecca681a1a2ac07174f9ad50e55306fb"
   },
   "resources/views/elitvid/site/bollards_and_fencing.blade.php": {
-    "mtime": 1796727256.3581839,
-    "seen": 1796727399.4386199,
+    "mtime": 1796729839.0509553,
+    "seen": 1796729844.344267,
     "ast_hash": "3cd2998924a6aaf159f8009a9548a887",
     "semantic_hash": "3cd2998924a6aaf159f8009a9548a887"
   },
   "resources/views/elitvid/site/decorations.blade.php": {
-    "mtime": 1796727256.358434,
-    "seen": 1796727399.438642,
+    "mtime": 1796729839.052281,
+    "seen": 1796729844.344331,
     "ast_hash": "dbc0ba06d17d8c2d97761c66c6fc67b7",
     "semantic_hash": "dbc0ba06d17d8c2d97761c66c6fc67b7"
   },
@@ -2958,8 +2958,8 @@
     "semantic_hash": "f323089c772da564d50775a68ae8271e"
   },
   "resources/views/elitvid/site/index.blade.php": {
-    "mtime": 1796727256.3576634,
-    "seen": 1796727399.4387589,
+    "mtime": 1796729839.0524457,
+    "seen": 1796729844.344566,
     "ast_hash": "8c8ee55a3f58bb35984f1bfb7922f9af",
     "semantic_hash": "8c8ee55a3f58bb35984f1bfb7922f9af"
   },
@@ -2970,8 +2970,8 @@
     "semantic_hash": "3c206788a9fb1587d727def58ff7acda"
   },
   "resources/views/elitvid/site/pots/pot_product_page.blade.php": {
-    "mtime": 1796727256.3586562,
-    "seen": 1796727399.4388008,
+    "mtime": 1796729839.0525806,
+    "seen": 1796729844.34467,
     "ast_hash": "009bad53b6b152e09c841aa29b442513",
     "semantic_hash": "009bad53b6b152e09c841aa29b442513"
   },
@@ -2982,8 +2982,8 @@
     "semantic_hash": "06a63d11a840f4b2e51a93d5161b1a74"
   },
   "resources/views/elitvid/site/static_page.blade.php": {
-    "mtime": 1796727256.3578763,
-    "seen": 1796727399.438848,
+    "mtime": 1796729839.0533352,
+    "seen": 1796729844.344785,
     "ast_hash": "cf856a41ba2314deae7989abb901c106",
     "semantic_hash": "cf856a41ba2314deae7989abb901c106"
   },
@@ -3126,8 +3126,8 @@
     "semantic_hash": "a6c62cc5eebbce9f7666bee8d26a665e"
   },
   "resources/views/layouts/elitvid/elitvid.blade.php": {
-    "mtime": 1796727256.3571908,
-    "seen": 1796727399.4394722,
+    "mtime": 1796729839.0539122,
+    "seen": 1796729844.3460941,
     "ast_hash": "bc015d35aaaaf01f69efe60c5d7bcb06",
     "semantic_hash": "bc015d35aaaaf01f69efe60c5d7bcb06"
   },
@@ -3462,8 +3462,8 @@
     "semantic_hash": "8122d197a52cdeedb447ebc70675b346"
   },
   "resources/views/components/elitvid/works.blade.php": {
-    "mtime": 1796727256.359032,
-    "seen": 1796727399.437676,
+    "mtime": 1796729839.0485914,
+    "seen": 1796729844.3423529,
     "ast_hash": "41166e2ef3c7cbd3596fd1f3c7524a32",
     "semantic_hash": "41166e2ef3c7cbd3596fd1f3c7524a32"
   },
@@ -3546,8 +3546,8 @@
     "semantic_hash": "bee1b26c0de548e161a2091974ac2c9a"
   },
   "resources/views/elitvid/site/urns/urn_product_page.blade.php": {
-    "mtime": 1796727256.3588572,
-    "seen": 1796727399.43889,
+    "mtime": 1796729839.0534704,
+    "seen": 1796729844.34489,
     "ast_hash": "5afce2d0234b777b535abcbcd2aace1a",
     "semantic_hash": "5afce2d0234b777b535abcbcd2aace1a"
   },
@@ -5049,10 +5049,10 @@
     "semantic_hash": "989af6b37565aa727d0cd11a22707a05"
   },
   "tests/visual/lighthouse-baseline.json": {
-    "mtime": 1796712917.1638892,
-    "seen": 1796714026.539298,
-    "ast_hash": "4213ea8266ce8350c15deb64f5d947a1",
-    "semantic_hash": "4213ea8266ce8350c15deb64f5d947a1",
+    "mtime": 1796729839.0548692,
+    "seen": 1796729844.34775,
+    "ast_hash": "25f7c984d3e3a7d3bfb18db329178200",
+    "semantic_hash": "25f7c984d3e3a7d3bfb18db329178200",
     "ast_empty": true
   },
   "tests/visual/lighthouse.mjs": {
@@ -5380,14 +5380,14 @@
     "semantic_hash": "a210056d07f6abd5dab921e8d36a47ab"
   },
   "resources/views/includes/elitvid/swiper.blade.php": {
-    "mtime": 1796727256.3231752,
-    "seen": 1796727399.439382,
+    "mtime": 1796729839.053572,
+    "seen": 1796729844.3458948,
     "ast_hash": "5f260e381e554b61c3423096803d9716",
     "semantic_hash": "5f260e381e554b61c3423096803d9716"
   },
   "tests/Feature/SwiperAssetsTest.php": {
-    "mtime": 1796727242.8249507,
-    "seen": 1796727399.440149,
+    "mtime": 1796729839.0547137,
+    "seen": 1796729844.347417,
     "ast_hash": "5930b98e9a15d46a258b7fabff5eec2e",
     "semantic_hash": "5930b98e9a15d46a258b7fabff5eec2e"
   }
