@@ -114,10 +114,10 @@
     "semantic_hash": "8981344f56014aca682c1aab00de7c21"
   },
   "app/Helpers/ProductRouteCreatingHelper.php": {
-    "mtime": 1795632567.0604577,
-    "seen": 1795712490.876404,
-    "ast_hash": "3591c1166a4ce9d5b0e15f72a006693c",
-    "semantic_hash": "3591c1166a4ce9d5b0e15f72a006693c"
+    "mtime": 1796735228.7519383,
+    "seen": 1796735255.413739,
+    "ast_hash": "f90499fb3f6ad883f4fff330cf5013ae",
+    "semantic_hash": "f90499fb3f6ad883f4fff330cf5013ae"
   },
   "app/Helpers/SlugGenerateHelper.php": {
     "mtime": 1773839751.0936556,
@@ -5402,5 +5402,11 @@
     "seen": 1796731505.559329,
     "ast_hash": "bdf838881193c5319144f41bb9cd415a",
     "semantic_hash": "bdf838881193c5319144f41bb9cd415a"
+  },
+  "tests/Feature/ProductAdminRedirectTest.php": {
+    "mtime": 1796735207.4792209,
+    "seen": 1796735255.431947,
+    "ast_hash": "57706e4b27add8455a07385bd5772e47",
+    "semantic_hash": "57706e4b27add8455a07385bd5772e47"
   }
 }
