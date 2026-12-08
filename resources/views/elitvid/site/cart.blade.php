@@ -186,7 +186,7 @@
                 event.preventDefault();
                 try {
                     const token = await new Promise((resolve, reject) => {
-                        grecaptcha.ready(async () => {
+                        recaptchaReady(async () => {
                             try {
                                 resolve(await grecaptcha.execute('{{ config('services.recaptcha.site_key') }}', {
                                     action: 'send_mail'

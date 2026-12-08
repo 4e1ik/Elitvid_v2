@@ -37,7 +37,8 @@
 
 .rd-header,
 .rd-footer,
-.rd-page {
+.rd-page,
+.cookie-consent {
     --rd-bg: #1a1b20;
     --rd-panel: rgba(34, 36, 42, 0.8);
     --rd-line: rgba(151, 151, 151, 0.7);
@@ -2560,5 +2561,69 @@ span.rd-pagination__arrow {
         height: 43px;
         margin-top: -21.5px;
         margin-bottom: -14px;
+    }
+}
+
+/* Плашка согласия на cookies (спека 027) — на всех публичных страницах, и в старом дизайне */
+.cookie-consent {
+    position: fixed;
+    left: 50%;
+    bottom: 16px;
+    z-index: 50;
+    transform: translateX(-50%);
+    display: flex;
+    align-items: center;
+    gap: 16px 24px;
+    width: min(900px, calc(100% - 32px));
+    box-sizing: border-box;
+    padding: 16px 24px;
+    color: var(--rd-text);
+    background: var(--rd-bg);
+    border: 1px solid var(--rd-line);
+    border-radius: 20px;
+    font-size: 14px;
+    line-height: 1.4;
+}
+
+.cookie-consent[hidden] {
+    display: none;
+}
+
+.cookie-consent .cookie-consent__text {
+    margin: 0;
+    color: var(--rd-text);
+    font-size: 14px;
+    line-height: 1.4;
+}
+
+.cookie-consent__buttons {
+    display: flex;
+    flex-shrink: 0;
+    gap: 12px;
+}
+
+.cookie-consent .rd-btn {
+    min-width: 0;
+    height: 43px;
+    margin: 0;
+    padding: 10px 24px;
+    font-size: 14px;
+}
+
+.cookie-consent .cookie-consent__decline {
+    color: var(--rd-text);
+    background: transparent;
+    border-color: var(--rd-line);
+}
+
+@media (max-width: 900px) {
+    .cookie-consent {
+        flex-direction: column;
+        align-items: stretch;
+        padding: 16px;
+    }
+
+    .cookie-consent .rd-btn {
+        flex: 1;
     }
 }

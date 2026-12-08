@@ -13,7 +13,7 @@
     {{--    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css"/>--}}
     <link rel="stylesheet" href="{{asset('/elitvid_assets/newDesign/newDesign/swiper-bundle.min.css')}}"/>
     <link rel="stylesheet" href="{{asset('/elitvid_assets/newDesign/newDesign/style.css')}}?v=1.9">
-    <link rel="stylesheet" href="{{asset('/elitvid_assets/redesign/redesign.css')}}?v=3.22">
+    <link rel="stylesheet" href="{{asset('/elitvid_assets/redesign/redesign.css')}}?v=3.27">
 
     {{--<script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>--}}
     {{--<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>--}}
@@ -43,18 +43,27 @@
     @yield('cannonicalUrl')
 </head>
 <body class="@yield('body-class')">
-<!-- Google Tag Manager (noscript) -->
-<noscript>
-    <iframe src="https://www.googletagmanager.com/ns.html?id=GTM-N2MNKNDW"
-            height="0" width="0" style="display:none;visibility:hidden"></iframe>
-</noscript>
-<!-- End Google Tag Manager (noscript) -->
+<div class="cookie-consent" role="region" aria-label="Согласие на cookies">
+    <p class="cookie-consent__text">Мы используем cookies для аналитики посещений (Яндекс Метрика, Google Analytics).
+        Они помогают нам делать сайт удобнее.</p>
+    <div class="cookie-consent__buttons">
+        <button class="rd-btn rd-btn--accent" type="button" data-consent="accepted">Принять</button>
+        <button class="rd-btn cookie-consent__decline" type="button" data-consent="declined">Отказаться</button>
+    </div>
+</div>
+<script>
+    // плашка в начале body и видна в разметке — рисуется в первом кадре (иначе Lighthouse считает её поздним LCP);
+    // выбор уже сделан — прячем до отрисовки
+    try {
+        if (localStorage.getItem('cookie-consent')) document.querySelector('.cookie-consent').hidden = true;
+    } catch (e) {
+    }
+</script>
 <x-elitvid.header />
 
 @yield('content')
 <x-elitvid.footer />
 
-<script async src="https://www.google.com/recaptcha/api.js?render={{config('services.recaptcha.site_key')}}"></script>
 <script>
     {{--function onClick(e) {--}}
     {{--    e.preventDefault();--}}
@@ -70,7 +79,7 @@
         try {
             // Получаем токен reCAPTCHA
             const token = await new Promise((resolve, reject) => {
-                grecaptcha.ready(async () => {
+                recaptchaReady(async () => {
                     try {
                         const token = await grecaptcha.execute('{{ config('services.recaptcha.site_key') }}', {
                             action: 'send_mail'
@@ -166,77 +175,101 @@
         document.querySelectorAll('.form_error').forEach(el => el.innerHTML = '');
     }
 </script>
-<!-- Yandex Metrika -->
-<script type="text/javascript">
-    (function (m, e, t, r, i, k, a) {
-        m[i] = m[i] || function () {
-            (m[i].a = m[i].a || []).push(arguments)
-        };
-        m[i].l = 1 * new Date();
-        for (var j = 0; j < document.scripts.length; j++) {
-            if (document.scripts[j].src === r) {
-                return;
-            }
-        }
-        k = e.createElement(t), a = e.getElementsByTagName(t)[0], k.async = 1, k.src = r, a.parentNode.insertBefore(k, a)
-    })
-    (window, document, "script", "https://mc.yandex.ru/metrika/tag.js", "ym");
-
+<script>
+    // Сторонние скрипты — после загрузки страницы, аналитика — только после «Принять» (спека 027).
+    // Заглушки копят вызовы до загрузки; скрипты Метрики, GTM, gtag и чата сами разбирают эти очереди.
+    window.ym = window.ym || function () {
+        (ym.a = ym.a || []).push(arguments);
+    };
+    ym.l = 1 * new Date();
     ym(90164998, "init", {
         clickmap: true,
         trackLinks: true,
         accurateTrackBounce: true,
         webvisor: true
     });
-</script>
-<noscript>
-    <div><img src="https://mc.yandex.ru/watch/90164998" style="position:absolute; left:-9999px;" alt=""/></div>
-</noscript>
 
-<!-- Google Tag Manager -->
-<script>(function (w, d, s, l, i) {
-        w[l] = w[l] || [];
-        w[l].push({
-            'gtm.start':
-                new Date().getTime(), event: 'gtm.js'
-        });
-        var f = d.getElementsByTagName(s)[0],
-            j = d.createElement(s), dl = l != 'dataLayer' ? '&l=' + l : '';
-        j.async = true;
-        j.src =
-            'https://www.googletagmanager.com/gtm.js?id=' + i + dl;
-        f.parentNode.insertBefore(j, f);
-    })(window, document, 'script', 'dataLayer', 'GTM-N2MNKNDW');</script>
-<!-- End Google Tag Manager -->
-
-<!-- Google tag (gtag.js) -->
-<script async src="https://www.googletagmanager.com/gtag/js?id=G-27WP3P8931"></script>
-<script>
     window.dataLayer = window.dataLayer || [];
+    dataLayer.push({'gtm.start': new Date().getTime(), event: 'gtm.js'});
 
     function gtag() {
         dataLayer.push(arguments);
     }
 
     gtag('js', new Date());
-
     gtag('config', 'G-27WP3P8931');
-</script>
-<script>
-    var __widgetVer = "?v=" + Math.round(new Date().getMinutes() / 5);   (function (w, d, s, o, f, js, fjs) {
-        w["Chat-Widget"] = o; w[o] = w[o] || function () { (w[o].q = w[o].q || []).push(arguments) };
-        js = d.createElement(s), fjs = d.getElementsByTagName(s)[0];
-        js.id = o; js.src = f; js.async = 1; fjs.parentNode.insertBefore(js, fjs);
-    }(window, document, "script", "mw", "https://s2.writer-cloud.com/chat/widgetloader/widget-loader.js" + __widgetVer));
 
-    var config = {
+    window['Chat-Widget'] = 'mw';
+    window.mw = window.mw || function () {
+        (mw.q = mw.q || []).push(arguments);
+    };
+    mw({
         urlToWidget: 'https://s2.writer-cloud.com/chat/widget/?token=elitvid-com-widget',
         urlToButtonCss: 'https://s2.writer-cloud.com/chat/widgetloader/flowerpot/css/button.css',
         customerId: 'flowerpot1775032341',
         popupMode: 'byUser'
-    };
+    });
 
-    mw(config);
+    (function () {
+        var RECAPTCHA = 'https://www.google.com/recaptcha/api.js?render={{ config('services.recaptcha.site_key') }}';
+        var ANALYTICS = [
+            'https://mc.yandex.ru/metrika/tag.js',
+            'https://www.googletagmanager.com/gtm.js?id=GTM-N2MNKNDW',
+            'https://www.googletagmanager.com/gtag/js?id=G-27WP3P8931'
+        ];
+        var loaded = {};
+
+        function load(src, id) {
+            if (loaded[src]) return;
+            loaded[src] = true;
+            var script = document.createElement('script');
+            script.async = true;
+            script.src = src;
+            if (id) script.id = id;
+            document.body.appendChild(script);
+        }
+
+        function loadAnalytics() {
+            ANALYTICS.forEach(function (src) {
+                load(src);
+            });
+        }
+
+        // Форма отправлена раньше, чем reCAPTCHA загрузилась: грузим сейчас, а cb кладём в очередь
+        // ___grecaptcha_cfg.fns — api.js выполняет её при загрузке (приём из документации reCAPTCHA).
+        window.recaptchaReady = function (cb) {
+            load(RECAPTCHA);
+            if (window.grecaptcha && grecaptcha.ready) return grecaptcha.ready(cb);
+            var cfg = window.___grecaptcha_cfg = window.___grecaptcha_cfg || {};
+            (cfg.fns = cfg.fns || []).push(cb);
+        };
+
+        var choice = null;
+        try {
+            choice = localStorage.getItem('cookie-consent');
+        } catch (e) {
+        }
+        var banner = document.querySelector('.cookie-consent');
+        banner.addEventListener('click', function (event) {
+            var button = event.target.closest('[data-consent]');
+            if (!button) return;
+            try {
+                localStorage.setItem('cookie-consent', button.dataset.consent);
+            } catch (e) {
+            }
+            banner.hidden = true;
+            if (button.dataset.consent === 'accepted') loadAnalytics();
+        });
+
+        function afterLoad() {
+            load('https://s2.writer-cloud.com/chat/widgetloader/widget-loader.js?v=' + Math.round(new Date().getMinutes() / 5), 'mw');
+            load(RECAPTCHA);
+            if (choice === 'accepted') loadAnalytics();
+        }
+
+        if (document.readyState === 'complete') afterLoad();
+        else window.addEventListener('load', afterLoad);
+    })();
 </script>
 </body>
 </html>
