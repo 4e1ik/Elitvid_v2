@@ -2578,9 +2578,10 @@ span.rd-pagination__arrow {
     box-sizing: border-box;
     padding: 16px 24px;
     color: var(--rd-text);
-    background: var(--rd-bg);
+    background: var(--rd-panel);
     border: 1px solid var(--rd-line);
     border-radius: 20px;
+    backdrop-filter: blur(6px);
     font-size: 14px;
     line-height: 1.4;
 }

@@ -44,7 +44,7 @@
 </head>
 <body class="@yield('body-class')">
 <div class="cookie-consent" role="region" aria-label="Согласие на cookies">
-    <p class="cookie-consent__text">Мы используем cookies для аналитики посещений (Яндекс Метрика, Google Analytics).
+    <p class="cookie-consent__text">Мы используем cookies для аналитики посещений.
         Они помогают нам делать сайт удобнее.</p>
     <div class="cookie-consent__buttons">
         <button class="rd-btn rd-btn--accent" type="button" data-consent="accepted">Принять</button>
