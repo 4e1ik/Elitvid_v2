@@ -31,9 +31,7 @@
                         @php($image = $product->mainImage())
                         <li class="rd-plant">
                             <div class="rd-plant__photo">
-                                @if ($image)
-                                    <img src="{{ asset('storage/' . str_replace('public/', '', $image->image)) }}" alt="{{ $image->description_image ?: $product->name }}" width="180" height="180" loading="lazy">
-                                @endif
+                                <img src="{{ $product->mainImageUrl() }}" alt="{{ $image?->description_image ?: $product->name }}" width="180" height="180" loading="lazy">
                             </div>
                             <div class="rd-plant__info">
                                 <p class="rd-plant__name">{{ $product->name }}</p>

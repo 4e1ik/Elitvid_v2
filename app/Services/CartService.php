@@ -47,14 +47,13 @@ class CartService
                 $product->{$product->product_type}->data ?? [],
                 fn ($variant) => filled($variant['size'] ?? null) || filled($variant['weight'] ?? null) || filled($variant['price'] ?? null)
             ));
-            $image = $product->mainImage();
 
             $lines[] = [
                 'product_id' => (int) $id,
                 'name' => $product->name,
                 'available' => true,
                 'article' => $product->article,
-                'image' => $image ? asset('storage/'.str_replace('public/', '', $image->image)) : null,
+                'image' => $product->mainImageUrl(),
                 'variants' => $variants,
                 // у растения размеры L/W/H вместо таблицы вариантов
                 'dimensions' => $product->product_type === 'plant' ? ($product->plant?->sizes() ?? []) : [],

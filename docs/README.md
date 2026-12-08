@@ -8,6 +8,7 @@
 |----------|--------------|
 | [ai/CONSTITUTION.md](ai/CONSTITUTION.md) | начало любой задачи: продукт, стек, роли, куда смотреть в коде |
 | [ai/SERVICE_MAP.md](ai/SERVICE_MAP.md) | ищешь модуль, маршрут, точку входа |
+| [ai/seo-i-foto.md](ai/seo-i-foto.md) | canonical, Open Graph, JSON-LD, заглушка и правила фото товаров |
 | [ai/layers.md](ai/layers.md) | пишешь любой серверный код: правила слоёв и эталоны `ai/examples/` |
 | `ai/decisions/` | хочешь понять, почему сделано так; принимаешь значимое решение |
 | [routes.md](routes.md) | реестр маршрутов: метод, адрес, обработчик, доступ |
