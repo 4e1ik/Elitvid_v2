@@ -40,7 +40,12 @@
     <meta name="description"
           content="@if(isset($pageContent) && $pageContent){{ $pageContent->meta_description ?? 'Качественные изделия из полистоуна от производителя Elitvid.com. В нашем каталоге широкий выбор декоративных элементов для интерьера и экстерьера. Надежность, эстетика и доступные цены – только у нас!' }}@else{{ $metaDescription ?? 'Качественные изделия из полистоуна от производителя Elitvid.com. В нашем каталоге широкий выбор декоративных элементов для интерьера и экстерьера. Надежность, эстетика и доступные цены – только у нас!' }}@endif">
     @yield('404')
-    @yield('cannonicalUrl')
+    {{-- canonical: свой у карточки товара; у остальных — адрес без параметров, кроме номера страницы списка; у 404 — нет --}}
+    @hasSection('cannonicalUrl')
+        @yield('cannonicalUrl')
+    @elseif (! View::hasSection('404'))
+        <link rel="canonical" href="{{ url()->current() }}{{ request()->filled('page') ? '?page=' . (int) request('page') : '' }}">
+    @endif
 </head>
 <body class="@yield('body-class')">
 <div class="cookie-consent" role="region" aria-label="Согласие на cookies">
