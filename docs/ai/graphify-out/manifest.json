@@ -2964,10 +2964,10 @@
     "semantic_hash": "8c8ee55a3f58bb35984f1bfb7922f9af"
   },
   "resources/views/elitvid/site/pots.blade.php": {
-    "mtime": 1796723814.2280188,
-    "seen": 1796723889.592088,
-    "ast_hash": "3c206788a9fb1587d727def58ff7acda",
-    "semantic_hash": "3c206788a9fb1587d727def58ff7acda"
+    "mtime": 1796731929.2293308,
+    "seen": 1796732839.095953,
+    "ast_hash": "7c1d0c22284ccb5fb4899e7257146472",
+    "semantic_hash": "7c1d0c22284ccb5fb4899e7257146472"
   },
   "resources/views/elitvid/site/pots/pot_product_page.blade.php": {
     "mtime": 1796729839.0525806,
@@ -3126,10 +3126,10 @@
     "semantic_hash": "a6c62cc5eebbce9f7666bee8d26a665e"
   },
   "resources/views/layouts/elitvid/elitvid.blade.php": {
-    "mtime": 1796731493.6390984,
-    "seen": 1796731505.5585978,
-    "ast_hash": "e5a452a0532ce8c25551aa260d7c833f",
-    "semantic_hash": "e5a452a0532ce8c25551aa260d7c833f"
+    "mtime": 1796731954.2094483,
+    "seen": 1796732839.097413,
+    "ast_hash": "79285409161524788f82c3ee23a9c038",
+    "semantic_hash": "79285409161524788f82c3ee23a9c038"
   },
   "resources/views/mail/feedback_call.blade.php": {
     "mtime": 1768024922.2726789,
@@ -4953,10 +4953,10 @@
     "ast_empty": true
   },
   "public/elitvid_assets/redesign/redesign.css": {
-    "mtime": 1796723814.2254314,
-    "seen": 1796723889.5895731,
-    "ast_hash": "10ecbd99799cc0e2a6cc19ae94df69c0",
-    "semantic_hash": "10ecbd99799cc0e2a6cc19ae94df69c0",
+    "mtime": 1796732578.2990448,
+    "seen": 1796732839.091124,
+    "ast_hash": "5a684ec5c3b24fac78e5c462b9fb2880",
+    "semantic_hash": "5a684ec5c3b24fac78e5c462b9fb2880",
     "ast_empty": true
   },
   "public/elitvid_assets/reset.css": {
