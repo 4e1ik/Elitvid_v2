@@ -1,6 +1,6 @@
 # SEO и фото товаров
 
-Карта кода для спек 029–033. Остальное — [SERVICE_MAP.md](SERVICE_MAP.md).
+Карта кода для спек 029–034. Остальное — [SERVICE_MAP.md](SERVICE_MAP.md).
 
 ## SEO в макете
 
@@ -17,3 +17,7 @@ canonical — `layouts/elitvid/elitvid.blade.php`: секция `cannonicalUrl` 
 ## Сдвиг вёрстки от шрифтов
 
 Плашка cookies (`.cookie-consent`, спека 027) — `fixed`, контент не толкает; Lighthouse приписывал ей сдвиг подмены шрифтов. Регулярный, средний и лёгкий-кириллица Montserrat предзагружаются в `layouts/elitvid/elitvid.blade.php` (спека 033), `font-display: swap` прежний. Новый шрифт в первом экране всех страниц — добавить туда же. CLS печатает `tests/visual/lighthouse.mjs`.
+
+## Скорость: слайдер и плитки
+
+Swiper (стили, библиотека, `js/sliders/main_slider.js`) подключается только на страницах со слайдером (спека 034): `includes/elitvid/swiper.blade.php` пушит теги в `@stack('swiper')` макета, `@once` — без дублей. Новая вьюха с разметкой `class="… swiper"` — добавить `@include('includes.elitvid.swiper')`, иначе слайдер не запустится; `SwiperAssetsTest` это ловит. Причина: на странице без слайдера скрипт попадал в расчёт LCP Lighthouse (разбор — `specs/034-napravleniya-perf/research.md`). Фото плиток `redesign-directions` (`redesign/images/{beds,pots,…,urns}.webp`) — ширина ≤ 800 px, webp 70, портретные обрезаны по центру до 367:280; новую плитку готовить так же.

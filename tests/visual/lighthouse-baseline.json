@@ -15,13 +15,13 @@
   },
   "/napravleniya": {
     "mobile": {
-      "performance": 83,
+      "performance": 88,
       "seo": 100,
       "accessibility": 100,
       "best-practices": 100
     },
     "desktop": {
-      "performance": 99,
+      "performance": 100,
       "seo": 100,
       "accessibility": 100,
       "best-practices": 100

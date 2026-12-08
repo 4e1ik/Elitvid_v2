@@ -2892,10 +2892,10 @@
     "semantic_hash": "95bceef6b5f4afce14462267f1bca188"
   },
   "resources/views/elitvid/site/benches/bench_product_page.blade.php": {
-    "mtime": 1796723814.2278373,
-    "seen": 1796723889.591723,
-    "ast_hash": "20775068e8a4fa6741f0a28c1f9be4c7",
-    "semantic_hash": "20775068e8a4fa6741f0a28c1f9be4c7"
+    "mtime": 1796727256.3587651,
+    "seen": 1796727399.438485,
+    "ast_hash": "c82c99e4cde6919202ce0c15d4b9546a",
+    "semantic_hash": "c82c99e4cde6919202ce0c15d4b9546a"
   },
   "resources/views/elitvid/site/benches/lines_benches.blade.php": {
     "mtime": 1796714465.957364,
@@ -2934,16 +2934,16 @@
     "semantic_hash": "ecca681a1a2ac07174f9ad50e55306fb"
   },
   "resources/views/elitvid/site/bollards_and_fencing.blade.php": {
-    "mtime": 1796379225.9318852,
-    "seen": 1796380307.836258,
-    "ast_hash": "43639f036f41c57037c17af931324e02",
-    "semantic_hash": "43639f036f41c57037c17af931324e02"
+    "mtime": 1796727256.3581839,
+    "seen": 1796727399.4386199,
+    "ast_hash": "3cd2998924a6aaf159f8009a9548a887",
+    "semantic_hash": "3cd2998924a6aaf159f8009a9548a887"
   },
   "resources/views/elitvid/site/decorations.blade.php": {
-    "mtime": 1796379225.9298532,
-    "seen": 1796380307.836322,
-    "ast_hash": "06c2460868aae19c0d6c826bc235567d",
-    "semantic_hash": "06c2460868aae19c0d6c826bc235567d"
+    "mtime": 1796727256.358434,
+    "seen": 1796727399.438642,
+    "ast_hash": "dbc0ba06d17d8c2d97761c66c6fc67b7",
+    "semantic_hash": "dbc0ba06d17d8c2d97761c66c6fc67b7"
   },
   "resources/views/elitvid/site/directions.blade.php": {
     "mtime": 1796714465.958025,
@@ -2958,10 +2958,10 @@
     "semantic_hash": "f323089c772da564d50775a68ae8271e"
   },
   "resources/views/elitvid/site/index.blade.php": {
-    "mtime": 1796380791.9957125,
-    "seen": 1796381908.681925,
-    "ast_hash": "616f18135ad7159fbb311671cbb9883b",
-    "semantic_hash": "616f18135ad7159fbb311671cbb9883b"
+    "mtime": 1796727256.3576634,
+    "seen": 1796727399.4387589,
+    "ast_hash": "8c8ee55a3f58bb35984f1bfb7922f9af",
+    "semantic_hash": "8c8ee55a3f58bb35984f1bfb7922f9af"
   },
   "resources/views/elitvid/site/pots.blade.php": {
     "mtime": 1796723814.2280188,
@@ -2970,10 +2970,10 @@
     "semantic_hash": "3c206788a9fb1587d727def58ff7acda"
   },
   "resources/views/elitvid/site/pots/pot_product_page.blade.php": {
-    "mtime": 1796723814.2281528,
-    "seen": 1796723889.5920892,
-    "ast_hash": "b8dec2f805e90a9647e83cea9b1d782d",
-    "semantic_hash": "b8dec2f805e90a9647e83cea9b1d782d"
+    "mtime": 1796727256.3586562,
+    "seen": 1796727399.4388008,
+    "ast_hash": "009bad53b6b152e09c841aa29b442513",
+    "semantic_hash": "009bad53b6b152e09c841aa29b442513"
   },
   "resources/views/elitvid/site/pots/round_pots.blade.php": {
     "mtime": 1796714465.9586902,
@@ -2982,10 +2982,10 @@
     "semantic_hash": "06a63d11a840f4b2e51a93d5161b1a74"
   },
   "resources/views/elitvid/site/static_page.blade.php": {
-    "mtime": 1796714465.9588897,
-    "seen": 1796715931.042038,
-    "ast_hash": "18b4b42da04db53a537697f759bec3fc",
-    "semantic_hash": "18b4b42da04db53a537697f759bec3fc"
+    "mtime": 1796727256.3578763,
+    "seen": 1796727399.438848,
+    "ast_hash": "cf856a41ba2314deae7989abb901c106",
+    "semantic_hash": "cf856a41ba2314deae7989abb901c106"
   },
   "resources/views/elitvid/site/test.blade.php": {
     "mtime": 1768848695.2080379,
@@ -3126,10 +3126,10 @@
     "semantic_hash": "a6c62cc5eebbce9f7666bee8d26a665e"
   },
   "resources/views/layouts/elitvid/elitvid.blade.php": {
-    "mtime": 1796723814.4386501,
-    "seen": 1796723889.592793,
-    "ast_hash": "78ace6a4e1dc43545aecd4a46be03078",
-    "semantic_hash": "78ace6a4e1dc43545aecd4a46be03078"
+    "mtime": 1796727256.3571908,
+    "seen": 1796727399.4394722,
+    "ast_hash": "bc015d35aaaaf01f69efe60c5d7bcb06",
+    "semantic_hash": "bc015d35aaaaf01f69efe60c5d7bcb06"
   },
   "resources/views/mail/feedback_call.blade.php": {
     "mtime": 1768024922.2726789,
@@ -3462,10 +3462,10 @@
     "semantic_hash": "8122d197a52cdeedb447ebc70675b346"
   },
   "resources/views/components/elitvid/works.blade.php": {
-    "mtime": 1795284703.7325459,
-    "seen": 1795712490.8765771,
-    "ast_hash": "ab21eb2d18d89b904f5e0b2c81d74e47",
-    "semantic_hash": "ab21eb2d18d89b904f5e0b2c81d74e47"
+    "mtime": 1796727256.359032,
+    "seen": 1796727399.437676,
+    "ast_hash": "41166e2ef3c7cbd3596fd1f3c7524a32",
+    "semantic_hash": "41166e2ef3c7cbd3596fd1f3c7524a32"
   },
   "tests/Feature/BenchRedirectTest.php": {
     "mtime": 1795284808.10704,
@@ -3546,10 +3546,10 @@
     "semantic_hash": "bee1b26c0de548e161a2091974ac2c9a"
   },
   "resources/views/elitvid/site/urns/urn_product_page.blade.php": {
-    "mtime": 1796723814.2283115,
-    "seen": 1796723889.5922,
-    "ast_hash": "898e308a6567d94e3b1e946317409f70",
-    "semantic_hash": "898e308a6567d94e3b1e946317409f70"
+    "mtime": 1796727256.3588572,
+    "seen": 1796727399.43889,
+    "ast_hash": "5afce2d0234b777b535abcbcd2aace1a",
+    "semantic_hash": "5afce2d0234b777b535abcbcd2aace1a"
   },
   "resources/views/includes/elitvid/admin/create_urn_form.blade.php": {
     "mtime": 1795628812.388793,
@@ -5378,5 +5378,17 @@
     "seen": 1796723889.593226,
     "ast_hash": "a210056d07f6abd5dab921e8d36a47ab",
     "semantic_hash": "a210056d07f6abd5dab921e8d36a47ab"
+  },
+  "resources/views/includes/elitvid/swiper.blade.php": {
+    "mtime": 1796727256.3231752,
+    "seen": 1796727399.439382,
+    "ast_hash": "5f260e381e554b61c3423096803d9716",
+    "semantic_hash": "5f260e381e554b61c3423096803d9716"
+  },
+  "tests/Feature/SwiperAssetsTest.php": {
+    "mtime": 1796727242.8249507,
+    "seen": 1796727399.440149,
+    "ast_hash": "5930b98e9a15d46a258b7fabff5eec2e",
+    "semantic_hash": "5930b98e9a15d46a258b7fabff5eec2e"
   }
 }

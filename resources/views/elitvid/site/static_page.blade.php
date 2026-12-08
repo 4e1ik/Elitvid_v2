@@ -1,4 +1,5 @@
 @extends('layouts.elitvid.elitvid')
+@include('includes.elitvid.swiper')
 @if ($ogPhoto = $pageContent->images()->where('main_image', true)->first())
     @section('ogImage', asset('storage/' . str_replace('public/', '', $ogPhoto->image)))
 @endif
