@@ -713,12 +713,14 @@
     align-items: end;
 }
 
+/* рамка во всю колонку резервирует высоту по width/height до загрузки; фото по центру того же размера (спека 032) */
 .rd-form-row__image {
     justify-self: center;
     max-width: 100%;
     max-height: 252px;
-    width: auto;
+    width: 100%;
     height: auto;
+    object-fit: contain;
 }
 
 .rd-form-row__text {
@@ -2341,6 +2343,17 @@ main section.cart-page .cart-page__line::after {
     .rd-header__burger span {
         transition: none;
     }
+}
+
+/* Карточка товара: width/height у картинок задают только пропорцию, высота считается по ширине из CSS;
+   фото галереи скрыты сразу, imageUpdater.js показывает выбранное inline-стилем (спека 032) */
+main .product img,
+main .offered_products img {
+    height: auto;
+}
+
+main .product .main-image__image {
+    display: none;
 }
 
 /* «Другие формы» в карточке урны: фото разных пропорций (VEKTOR 2:3) вписываются в одну рамку 4:3, карточки одного размера */

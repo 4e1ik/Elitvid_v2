@@ -27,16 +27,16 @@
             <section class="rd-section">
                 <h2>Коллекции каменных скамеек</h2>
                 <div class="rd-forms rd-forms--side">
-                    <x-elitvid.form-row side :image="$collectionImage('verona')" :alt="$collectionAlt('verona')" title="Verona" :href="route('verona_benches')">
+                    <x-elitvid.form-row side width="500" height="260" :image="$collectionImage('verona')" :alt="$collectionAlt('verona')" title="Verona" :href="route('verona_benches')">
                         Коллекция с потрясающими природными формами, гармонично впишется в любой ландшафт.
                     </x-elitvid.form-row>
-                    <x-elitvid.form-row side :image="$collectionImage('stones')" :alt="$collectionAlt('stones')" title="Stones" :href="route('stones_benches')">
+                    <x-elitvid.form-row side width="500" height="260" :image="$collectionImage('stones')" :alt="$collectionAlt('stones')" title="Stones" :href="route('stones_benches')">
                         Идеальна для создания стильных пространств возле офисов и в парковых зонах.
                     </x-elitvid.form-row>
-                    <x-elitvid.form-row side :image="$collectionImage('lines')" :alt="$collectionAlt('lines')" title="Lines" :href="route('lines_benches')">
+                    <x-elitvid.form-row side width="500" height="260" :image="$collectionImage('lines')" :alt="$collectionAlt('lines')" title="Lines" :href="route('lines_benches')">
                         Подходят для создания различных композиций в торговых центрах и на улице.
                     </x-elitvid.form-row>
-                    <x-elitvid.form-row side :image="$collectionImage('solo')" :alt="$collectionAlt('solo')" title="Solo" :href="route('solo_benches')">
+                    <x-elitvid.form-row side width="500" height="260" :image="$collectionImage('solo')" :alt="$collectionAlt('solo')" title="Solo" :href="route('solo_benches')">
                         Подойдёт для торговых центров, стильно впишется в любой дизайн-проект.
                     </x-elitvid.form-row>
                 </div>
