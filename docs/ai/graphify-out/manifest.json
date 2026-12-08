@@ -3126,10 +3126,10 @@
     "semantic_hash": "a6c62cc5eebbce9f7666bee8d26a665e"
   },
   "resources/views/layouts/elitvid/elitvid.blade.php": {
-    "mtime": 1796380916.7435431,
-    "seen": 1796381908.683359,
-    "ast_hash": "8016ba34c0b07df39c2c894db5679050",
-    "semantic_hash": "8016ba34c0b07df39c2c894db5679050"
+    "mtime": 1796384810.7691898,
+    "seen": 1796385373.053909,
+    "ast_hash": "2270a97e1cce2f56cb1cbd9f74bdd971",
+    "semantic_hash": "2270a97e1cce2f56cb1cbd9f74bdd971"
   },
   "resources/views/mail/feedback_call.blade.php": {
     "mtime": 1768024922.2726789,
@@ -3396,10 +3396,10 @@
     "semantic_hash": "5a400da1dbae7b1ffa1615ee4d012f28"
   },
   "resources/views/elitvid/site/cart.blade.php": {
-    "mtime": 1796362831.221306,
-    "seen": 1796363073.170502,
-    "ast_hash": "7df0016335debd71e2a38d3ba72e4b0c",
-    "semantic_hash": "7df0016335debd71e2a38d3ba72e4b0c"
+    "mtime": 1796383175.8173666,
+    "seen": 1796385373.0521631,
+    "ast_hash": "198804bdf8e7f910377adc2257e8c88a",
+    "semantic_hash": "198804bdf8e7f910377adc2257e8c88a"
   },
   "resources/views/includes/elitvid/redesign-directions.blade.php": {
     "mtime": 1796362831.2214873,
@@ -4953,10 +4953,10 @@
     "ast_empty": true
   },
   "public/elitvid_assets/redesign/redesign.css": {
-    "mtime": 1796380916.7389882,
-    "seen": 1796381908.677206,
-    "ast_hash": "31b1a7d8dbee15bccd532a0fe8b6d058",
-    "semantic_hash": "31b1a7d8dbee15bccd532a0fe8b6d058",
+    "mtime": 1796384301.5428517,
+    "seen": 1796385373.047519,
+    "ast_hash": "bf2309ec724ddfbdb8be7fe16e0d2516",
+    "semantic_hash": "bf2309ec724ddfbdb8be7fe16e0d2516",
     "ast_empty": true
   },
   "public/elitvid_assets/reset.css": {
@@ -5049,10 +5049,10 @@
     "semantic_hash": "989af6b37565aa727d0cd11a22707a05"
   },
   "tests/visual/lighthouse-baseline.json": {
-    "mtime": 1796376483.7522118,
-    "seen": 1796376699.516244,
-    "ast_hash": "3da4c939a3b19c54156a2e4f117f6e54",
-    "semantic_hash": "3da4c939a3b19c54156a2e4f117f6e54",
+    "mtime": 1796385370.018411,
+    "seen": 1796385373.055348,
+    "ast_hash": "d198f5c0c7d9cc13a54e93e8ac040643",
+    "semantic_hash": "d198f5c0c7d9cc13a54e93e8ac040643",
     "ast_empty": true
   },
   "tests/visual/lighthouse.mjs": {
@@ -5324,5 +5324,11 @@
     "seen": 1796381908.684851,
     "ast_hash": "cb23b4aff1031c7ad62136faeee3390a",
     "semantic_hash": "cb23b4aff1031c7ad62136faeee3390a"
+  },
+  "tests/visual/third-party-scripts.spec.ts": {
+    "mtime": 1796383627.7207322,
+    "seen": 1796385373.055455,
+    "ast_hash": "4cc6f0eaac3448f4568c11b84a37d2e3",
+    "semantic_hash": "4cc6f0eaac3448f4568c11b84a37d2e3"
   }
 }
