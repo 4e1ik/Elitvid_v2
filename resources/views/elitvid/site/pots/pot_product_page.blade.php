@@ -1,8 +1,9 @@
 @extends('layouts.elitvid.elitvid')
 
-@section('cannonicalUrl')
-    <link rel="canonical" href="{{ $canonicalUrl }}">
-@endsection
+@section('cannonicalUrl', $canonicalUrl)
+@if ($ogPhoto = $product->mainImage())
+    @section('ogImage', asset('storage/' . str_replace('public/', '', $ogPhoto->image)))
+@endif
 
 @section('content')
     <main>

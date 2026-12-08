@@ -1,4 +1,5 @@
 @extends('layouts.elitvid.elitvid')
+@section('ogImage', asset('/elitvid_assets/redesign/images/urns-hero.webp'))
 
 @section('body-class', 'rd-page')
 

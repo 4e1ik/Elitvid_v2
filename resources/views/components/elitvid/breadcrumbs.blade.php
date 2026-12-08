@@ -13,3 +13,4 @@
         @endforeach
     </nav>
 @endif
+@include('includes.elitvid.breadcrumbs-jsonld')

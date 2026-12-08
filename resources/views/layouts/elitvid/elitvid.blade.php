@@ -32,20 +32,34 @@
     <link rel="shortcut icon" href="{{asset('/favicon2.webp')}}" sizes="67x67">
     {{--    <link rel="icon" type="image/svg+xml" href="{{asset('/favicon.svg')}}" sizes="16x16">--}}
 
-    <title>@if(isset($pageContent) && $pageContent)
-            {{$pageContent->meta_title ?? 'Изделия из полистоуна от производителя на заказ - Elitvid.com'}}
-        @else
-            {{$metaTitle ?? 'Изделия из полистоуна от производителя на заказ - Elitvid.com'}}
-        @endif</title>
-    <meta name="description"
-          content="@if(isset($pageContent) && $pageContent){{ $pageContent->meta_description ?? 'Качественные изделия из полистоуна от производителя Elitvid.com. В нашем каталоге широкий выбор декоративных элементов для интерьера и экстерьера. Надежность, эстетика и доступные цены – только у нас!' }}@else{{ $metaDescription ?? 'Качественные изделия из полистоуна от производителя Elitvid.com. В нашем каталоге широкий выбор декоративных элементов для интерьера и экстерьера. Надежность, эстетика и доступные цены – только у нас!' }}@endif">
+    @php
+        $hasPageContent = isset($pageContent) && $pageContent;
+        $seoTitle = ($hasPageContent ? $pageContent->meta_title : ($metaTitle ?? null)) ?? 'Изделия из полистоуна от производителя на заказ - Elitvid.com';
+        $seoDescription = ($hasPageContent ? $pageContent->meta_description : ($metaDescription ?? null)) ?? 'Качественные изделия из полистоуна от производителя Elitvid.com. В нашем каталоге широкий выбор декоративных элементов для интерьера и экстерьера. Надежность, эстетика и доступные цены – только у нас!';
+        // canonical: свой у карточки товара (секция cannonicalUrl); у остальных — адрес без параметров, кроме номера страницы списка; у 404 — нет
+        $canonical = match (true) {
+            View::hasSection('cannonicalUrl') => html_entity_decode(View::yieldContent('cannonicalUrl')),
+            View::hasSection('404') => null,
+            default => url()->current() . (request()->filled('page') ? '?page=' . (int) request('page') : ''),
+        };
+    @endphp
+    <title>{{ $seoTitle }}</title>
+    <meta name="description" content="{{ $seoDescription }}">
     @yield('404')
-    {{-- canonical: свой у карточки товара; у остальных — адрес без параметров, кроме номера страницы списка; у 404 — нет --}}
-    @hasSection('cannonicalUrl')
-        @yield('cannonicalUrl')
-    @elseif (! View::hasSection('404'))
-        <link rel="canonical" href="{{ url()->current() }}{{ request()->filled('page') ? '?page=' . (int) request('page') : '' }}">
+    @if ($canonical)
+        <link rel="canonical" href="{{ $canonical }}">
     @endif
+    {{-- Open Graph (спека 030): картинка — секция ogImage страницы, иначе фото с главной --}}
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Elitvid">
+    <meta property="og:locale" content="ru_RU">
+    <meta property="og:title" content="{{ $seoTitle }}">
+    <meta property="og:description" content="{{ $seoDescription }}">
+    @if ($canonical)
+        <meta property="og:url" content="{{ $canonical }}">
+    @endif
+    <meta property="og:image" content="@hasSection('ogImage')@yield('ogImage')@else{{ asset('/elitvid_assets/redesign/images/hero.webp') }}@endif">
+    @include('includes.elitvid.seo-organization')
 </head>
 <body class="@yield('body-class')">
 <div class="cookie-consent" role="region" aria-label="Согласие на cookies">
