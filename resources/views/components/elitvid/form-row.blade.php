@@ -1,8 +1,8 @@
-@props(['image', 'title', 'href', 'alt' => '', 'side' => false])
+@props(['image', 'width', 'height', 'title', 'href', 'alt' => '', 'side' => false])
 
 {{-- side: текст и кнопка справа, линия посередине (кадр «скамьи»); иначе линия под текстом, кнопка справа (кадр «кашпо») --}}
 <div @class(['rd-form-row', 'rd-form-row--side' => $side])>
-    <img class="rd-form-row__image" src="{{ $image }}" alt="{{ $alt }}" loading="lazy">
+    <img class="rd-form-row__image" src="{{ $image }}" alt="{{ $alt }}" width="{{ $width }}" height="{{ $height }}" loading="lazy">
     @if ($side)
         <span class="rd-form-row__line" aria-hidden="true"></span>
     @endif

@@ -76,23 +76,23 @@
                         <div class="images_textures__images">
                             <div class="image_texture" data-texture="porous">
                                 <img data-texture="porous"
-                                     src="{{ asset('/elitvid_assets/newDesign/newDesign/imgs/pots/textures/texture-porous.webp') }}"
+                                     src="{{ asset('/elitvid_assets/newDesign/newDesign/imgs/pots/textures/texture-porous.webp') }}" width="120" height="60"
                                      alt="{{ $static_images_arr['/elitvid_assets/newDesign/newDesign/imgs/pots/textures/texture-porous.webp'] ?? '' }}"
                                      loading="lazy">
                                 <p>Пористая</p>
                                 <img data-texture="porous" class="texture_popup__image"
-                                     src="{{ asset('/elitvid_assets/newDesign/newDesign/imgs/pots/textures/texture-porous.webp') }}"
+                                     src="{{ asset('/elitvid_assets/newDesign/newDesign/imgs/pots/textures/texture-porous.webp') }}" width="120" height="60"
                                      alt="{{ $static_images_arr['/elitvid_assets/newDesign/newDesign/imgs/pots/textures/texture-porous.webp'] ?? '' }}">
                                 <p class="texture_popup__text">Пористая</p>
                             </div>
                             <div class="image_texture" data-texture="marble">
                                 <img data-texture="marble"
-                                     src="{{ asset('/elitvid_assets/newDesign/newDesign/imgs/pots/textures/texture-marble.webp') }}"
+                                     src="{{ asset('/elitvid_assets/newDesign/newDesign/imgs/pots/textures/texture-marble.webp') }}" width="240" height="120"
                                      alt="{{ $static_images_arr['/elitvid_assets/newDesign/newDesign/imgs/pots/textures/texture-marble.webp'] ?? '' }}"
                                      loading="lazy">
                                 <p>Мрамор</p>
                                 <img data-texture="marble" class="texture_popup__image"
-                                     src="{{ asset('/elitvid_assets/newDesign/newDesign/imgs/pots/textures/texture-marble.webp') }}"
+                                     src="{{ asset('/elitvid_assets/newDesign/newDesign/imgs/pots/textures/texture-marble.webp') }}" width="240" height="120"
                                      alt="{{ $static_images_arr['/elitvid_assets/newDesign/newDesign/imgs/pots/textures/texture-marble.webp'] ?? '' }}">
                                 <p class="texture_popup__text">Мрамор</p>
                             </div>
@@ -101,9 +101,10 @@
                     <div id="product-images" class="content_images__main-image">
                         @php
                             $firstImage = $product->mainImage();
+                            [$firstWidth, $firstHeight] = $product->mainImageSize();
                         @endphp
                         <img id="first_image" data-color="{{ $firstImage?->color }}" data-texture="{{ $firstImage?->texture }}"
-                            src="{{ $product->mainImageUrl() }}"
+                            src="{{ $product->mainImageUrl() }}" width="{{ $firstWidth }}" height="{{ $firstHeight }}"
                             alt="{{ $firstImage?->description_image ?: $product->name }}" loading="lazy">
                         @foreach ($product->images as $image)
                             <img id="image" data-texture="{{ $image->texture }}" data-color="{{ $image->color }}"
@@ -116,42 +117,42 @@
                         <h4>Цвета</h4>
                         <div class="images_colors__images">
                             <div data-color="grey" data-title="Серый бетон" class="image_color">
-                                <img src="{{ asset('/elitvid_assets/newDesign/newDesign/imgs/pots/colors/grey_concrete_color.webp') }}"
+                                <img src="{{ asset('/elitvid_assets/newDesign/newDesign/imgs/pots/colors/grey_concrete_color.webp') }}" width="48" height="48"
                                     alt="{{ $static_images_arr['/elitvid_assets/newDesign/newDesign/imgs/pots/colors/grey_concrete_color.webp'] ?? '' }}"
                                     loading="lazy">
                             </div>
                             <div data-color="graphite" data-title="Графит" class="image_color">
-                                <img src="{{ asset('/elitvid_assets/newDesign/newDesign/imgs/pots/colors/graphite_color.webp') }}"
+                                <img src="{{ asset('/elitvid_assets/newDesign/newDesign/imgs/pots/colors/graphite_color.webp') }}" width="48" height="48"
                                     alt="{{ $static_images_arr['/elitvid_assets/newDesign/newDesign/imgs/pots/colors/graphite_color.webp'] ?? '' }}"
                                     loading="lazy">
                             </div>
                             <div data-color="black" data-title="Черный" class="image_color">
-                                <img src="{{ asset('/elitvid_assets/newDesign/newDesign/imgs/pots/colors/black_color.webp') }}"
+                                <img src="{{ asset('/elitvid_assets/newDesign/newDesign/imgs/pots/colors/black_color.webp') }}" width="48" height="48"
                                     alt="{{ $static_images_arr['/elitvid_assets/newDesign/newDesign/imgs/pots/colors/black_color.webp'] ?? '' }}"
                                     loading="lazy">
                             </div>
                             <div data-color="white" data-title="Белый" class="image_color">
-                                <img src="{{ asset('/elitvid_assets/newDesign/newDesign/imgs/pots/colors/white_color.webp') }}"
+                                <img src="{{ asset('/elitvid_assets/newDesign/newDesign/imgs/pots/colors/white_color.webp') }}" width="48" height="48"
                                     alt="{{ $static_images_arr['/elitvid_assets/newDesign/newDesign/imgs/pots/colors/white_color.webp'] ?? '' }}"
                                     loading="lazy">
                             </div>
                             <div data-color="ivory" data-title="Слоновая кость" class="image_color">
-                                <img src="{{ asset('/elitvid_assets/newDesign/newDesign/imgs/pots/colors/ivory_color.webp') }}"
+                                <img src="{{ asset('/elitvid_assets/newDesign/newDesign/imgs/pots/colors/ivory_color.webp') }}" width="48" height="48"
                                     alt="{{ $static_images_arr['/elitvid_assets/newDesign/newDesign/imgs/pots/colors/ivory_color.webp'] ?? '' }}"
                                     loading="lazy">
                             </div>
                             <div data-color="sand" data-title="Песочный" class="image_color">
-                                <img src="{{ asset('/elitvid_assets/newDesign/newDesign/imgs/pots/colors/sand_color.webp') }}"
+                                <img src="{{ asset('/elitvid_assets/newDesign/newDesign/imgs/pots/colors/sand_color.webp') }}" width="48" height="48"
                                     alt="{{ $static_images_arr['/elitvid_assets/newDesign/newDesign/imgs/pots/colors/sand_color.webp'] ?? '' }}"
                                     loading="lazy">
                             </div>
                             <div data-color="orange" data-title="Оранжевый" class="image_color">
-                                <img src="{{ asset('/elitvid_assets/newDesign/newDesign/imgs/pots/colors/orange_color.webp') }}"
+                                <img src="{{ asset('/elitvid_assets/newDesign/newDesign/imgs/pots/colors/orange_color.webp') }}" width="48" height="48"
                                     alt="{{ $static_images_arr['/elitvid_assets/newDesign/newDesign/imgs/pots/colors/orange_color.webp'] ?? '' }}"
                                     loading="lazy">
                             </div>
                             <div data-color="bronze" data-title="Бронза" class="image_color">
-                                <img src="{{ asset('/elitvid_assets/newDesign/newDesign/imgs/pots/colors/bronze_color.webp') }}"
+                                <img src="{{ asset('/elitvid_assets/newDesign/newDesign/imgs/pots/colors/bronze_color.webp') }}" width="48" height="48"
                                     alt="{{ $static_images_arr['/elitvid_assets/newDesign/newDesign/imgs/pots/colors/bronze_color.webp'] ?? '' }}"
                                     loading="lazy">
                             </div>
@@ -161,42 +162,42 @@
                         <h4>Цвета древесины</h4>
                         <div class="images_colors__images images_color-boards__images">
                             <div data-title="Белый" class="image_color">
-                                <img src="{{ asset('/elitvid_assets/newDesign/newDesign/imgs/benches/colors/white.webp') }}"
+                                <img src="{{ asset('/elitvid_assets/newDesign/newDesign/imgs/benches/colors/white.webp') }}" width="72" height="72"
                                     alt="{{ $static_images_arr['/elitvid_assets/newDesign/newDesign/imgs/benches/colors/white.webp'] ?? '' }}"
                                     loading="lazy">
                             </div>
                             <div data-title="Серый" class="image_color">
-                                <img src="{{ asset('/elitvid_assets/newDesign/newDesign/imgs/benches/colors/grey.webp') }}"
+                                <img src="{{ asset('/elitvid_assets/newDesign/newDesign/imgs/benches/colors/grey.webp') }}" width="72" height="72"
                                     alt="{{ $static_images_arr['/elitvid_assets/newDesign/newDesign/imgs/benches/colors/grey.webp'] ?? '' }}"
                                     loading="lazy">
                             </div>
                             <div data-title="Бесцветный" class="image_color">
-                                <img src="{{ asset('/elitvid_assets/newDesign/newDesign/imgs/benches/colors/no_color.webp') }}"
+                                <img src="{{ asset('/elitvid_assets/newDesign/newDesign/imgs/benches/colors/no_color.webp') }}" width="72" height="72"
                                     alt="{{ $static_images_arr['/elitvid_assets/newDesign/newDesign/imgs/benches/colors/no_color.webp'] ?? '' }}"
                                     loading="lazy">
                             </div>
                             <div data-title="Сосна" class="image_color">
-                                <img src="{{ asset('/elitvid_assets/newDesign/newDesign/imgs/benches/colors/pine.webp') }}"
+                                <img src="{{ asset('/elitvid_assets/newDesign/newDesign/imgs/benches/colors/pine.webp') }}" width="72" height="72"
                                     alt="{{ $static_images_arr['/elitvid_assets/newDesign/newDesign/imgs/benches/colors/pine.webp'] ?? '' }}"
                                     loading="lazy">
                             </div>
                             <div data-title="Тик" class="image_color">
-                                <img src="{{ asset('/elitvid_assets/newDesign/newDesign/imgs/benches/colors/teak.webp') }}"
+                                <img src="{{ asset('/elitvid_assets/newDesign/newDesign/imgs/benches/colors/teak.webp') }}" width="72" height="72"
                                     alt="{{ $static_images_arr['/elitvid_assets/newDesign/newDesign/imgs/benches/colors/teak.webp'] ?? '' }}"
                                     loading="lazy">
                             </div>
                             <div data-title="Мерабу" class="image_color">
-                                <img src="{{ asset('/elitvid_assets/newDesign/newDesign/imgs/benches/colors/merabu.webp') }}"
+                                <img src="{{ asset('/elitvid_assets/newDesign/newDesign/imgs/benches/colors/merabu.webp') }}" width="72" height="72"
                                     alt="{{ $static_images_arr['/elitvid_assets/newDesign/newDesign/imgs/benches/colors/merabu.webp'] ?? '' }}"
                                     loading="lazy">
                             </div>
                             <div data-title="Дуб" class="image_color">
-                                <img src="{{ asset('/elitvid_assets/newDesign/newDesign/imgs/benches/colors/oak.webp') }}"
+                                <img src="{{ asset('/elitvid_assets/newDesign/newDesign/imgs/benches/colors/oak.webp') }}" width="72" height="72"
                                     alt="{{ $static_images_arr['/elitvid_assets/newDesign/newDesign/imgs/benches/colors/oak.webp'] ?? '' }}"
                                     loading="lazy">
                             </div>
                             <div data-title="Палисандр" class="image_color">
-                                <img src="{{ asset('/elitvid_assets/newDesign/newDesign/imgs/benches/colors/rosewood.webp') }}"
+                                <img src="{{ asset('/elitvid_assets/newDesign/newDesign/imgs/benches/colors/rosewood.webp') }}" width="48" height="48"
                                     alt="{{ $static_images_arr['/elitvid_assets/newDesign/newDesign/imgs/benches/colors/rosewood.webp'] ?? '' }}"
                                     loading="lazy">
                             </div>
@@ -240,42 +241,42 @@
                         <h4>Цвета древесины</h4>
                         <div class="images_colors__images content_images_boards-colors">
                             <div data-title="Белый" class="image_color">
-                                <img src="{{ asset('/elitvid_assets/newDesign/newDesign/imgs/benches/colors/white.webp') }}"
+                                <img src="{{ asset('/elitvid_assets/newDesign/newDesign/imgs/benches/colors/white.webp') }}" width="72" height="72"
                                     alt="{{ $static_images_arr['/elitvid_assets/newDesign/newDesign/imgs/benches/colors/white.webp'] ?? '' }}"
                                     loading="lazy">
                             </div>
                             <div data-title="Серый" class="image_color">
-                                <img src="{{ asset('/elitvid_assets/newDesign/newDesign/imgs/benches/colors/grey.webp') }}"
+                                <img src="{{ asset('/elitvid_assets/newDesign/newDesign/imgs/benches/colors/grey.webp') }}" width="72" height="72"
                                     alt="{{ $static_images_arr['/elitvid_assets/newDesign/newDesign/imgs/benches/colors/grey.webp'] ?? '' }}"
                                     loading="lazy">
                             </div>
                             <div data-title="Бесцветный" class="image_color">
-                                <img src="{{ asset('/elitvid_assets/newDesign/newDesign/imgs/benches/colors/no_color.webp') }}"
+                                <img src="{{ asset('/elitvid_assets/newDesign/newDesign/imgs/benches/colors/no_color.webp') }}" width="72" height="72"
                                     alt="{{ $static_images_arr['/elitvid_assets/newDesign/newDesign/imgs/benches/colors/no_color.webp'] ?? '' }}"
                                     loading="lazy">
                             </div>
                             <div data-title="Сосна" class="image_color">
-                                <img src="{{ asset('/elitvid_assets/newDesign/newDesign/imgs/benches/colors/pine.webp') }}"
+                                <img src="{{ asset('/elitvid_assets/newDesign/newDesign/imgs/benches/colors/pine.webp') }}" width="72" height="72"
                                     alt="{{ $static_images_arr['/elitvid_assets/newDesign/newDesign/imgs/benches/colors/pine.webp'] ?? '' }}"
                                     loading="lazy">
                             </div>
                             <div data-title="Тик" class="image_color">
-                                <img src="{{ asset('/elitvid_assets/newDesign/newDesign/imgs/benches/colors/teak.webp') }}"
+                                <img src="{{ asset('/elitvid_assets/newDesign/newDesign/imgs/benches/colors/teak.webp') }}" width="72" height="72"
                                     alt="{{ $static_images_arr['/elitvid_assets/newDesign/newDesign/imgs/benches/colors/teak.webp'] ?? '' }}"
                                     loading="lazy">
                             </div>
                             <div data-title="Мерабу" class="image_color">
-                                <img src="{{ asset('/elitvid_assets/newDesign/newDesign/imgs/benches/colors/merabu.webp') }}"
+                                <img src="{{ asset('/elitvid_assets/newDesign/newDesign/imgs/benches/colors/merabu.webp') }}" width="72" height="72"
                                     alt="{{ $static_images_arr['/elitvid_assets/newDesign/newDesign/imgs/benches/colors/merabu.webp'] ?? '' }}"
                                     loading="lazy">
                             </div>
                             <div data-title="Дуб" class="image_color">
-                                <img src="{{ asset('/elitvid_assets/newDesign/newDesign/imgs/benches/colors/oak.webp') }}"
+                                <img src="{{ asset('/elitvid_assets/newDesign/newDesign/imgs/benches/colors/oak.webp') }}" width="72" height="72"
                                     alt="{{ $static_images_arr['/elitvid_assets/newDesign/newDesign/imgs/benches/colors/oak.webp'] ?? '' }}"
                                     loading="lazy">
                             </div>
                             <div data-title="Палисандр" class="image_color">
-                                <img src="{{ asset('/elitvid_assets/newDesign/newDesign/imgs/benches/colors/rosewood.webp') }}"
+                                <img src="{{ asset('/elitvid_assets/newDesign/newDesign/imgs/benches/colors/rosewood.webp') }}" width="48" height="48"
                                     alt="{{ $static_images_arr['/elitvid_assets/newDesign/newDesign/imgs/benches/colors/rosewood.webp'] ?? '' }}"
                                     loading="lazy">
                             </div>
@@ -299,7 +300,8 @@
                                         'slug' => $rand_product->slug,
                                     ]) }}"
                                         class="direction__link">
-                                        <img src="{{ $rand_product->mainImageUrl() }}"
+                                        @php([$randWidth, $randHeight] = $rand_product->mainImageSize())
+                                        <img src="{{ $rand_product->mainImageUrl() }}" width="{{ $randWidth }}" height="{{ $randHeight }}"
                                             alt="{{ $rand_product->mainImage()?->description_image ?: $rand_product->name }}"
                                             loading="lazy">
                                         <button type="button">{{ $rand_product->name }}</button>

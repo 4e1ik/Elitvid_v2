@@ -74,4 +74,10 @@ class Product extends Model
     {
         return $this->mainImage()?->url() ?? asset(Image::PLACEHOLDER);
     }
+
+    /** @return array{0: int, 1: int} ширина и высота главного фото или заглушки (спека 032) */
+    public function mainImageSize(): array
+    {
+        return $this->mainImage()?->size() ?? Image::PLACEHOLDER_SIZE;
+    }
 }
