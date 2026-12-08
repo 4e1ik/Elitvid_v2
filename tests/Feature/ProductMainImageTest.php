@@ -6,17 +6,26 @@ use App\Models\Product;
 use App\Models\Urn;
 use App\Services\ImageService;
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use Illuminate\Support\Facades\Storage;
 use Tests\TestCase;
 
 class ProductMainImageTest extends TestCase
 {
     use RefreshDatabase;
 
+    // спека 031: без файла на диске вместо фото показывается заглушка — кладём файлы на фейковый диск
+    protected function setUp(): void
+    {
+        parent::setUp();
+        Storage::fake('public');
+    }
+
     private function urn(array $images): Product
     {
         $product = Product::create(['name' => 'TITAN', 'slug' => 'titan', 'product_type' => 'urn', 'active' => true]);
         Urn::create(['product_id' => $product->id, 'material' => 'полимербетон', 'data' => [['size' => '500', 'weight' => '', 'price' => '']]]);
         foreach ($images as $name) {
+            Storage::disk('public')->put("images/$name.webp", 'x');
             $product->images()->create(['image' => "public/images/$name.webp"]);
         }
 

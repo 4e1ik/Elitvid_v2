@@ -68,4 +68,10 @@ class Product extends Model
     {
         return $this->images->firstWhere('main_image', true) ?? $this->images->sortBy('id')->first();
     }
+
+    // Адрес главного фото; фото нет или файл пропал — заглушка (спека 031)
+    public function mainImageUrl(): string
+    {
+        return $this->mainImage()?->url() ?? asset(Image::PLACEHOLDER);
+    }
 }

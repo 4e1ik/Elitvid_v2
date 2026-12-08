@@ -23,7 +23,7 @@
                         <x-elitvid.direction-card
                             class="rd-card--product"
                             :href="route('show_urn_product', ['slug' => $product->slug])"
-                            :image="$product->mainImage() ? asset('storage/' . str_replace('public/', '', $product->mainImage()->image)) : ''"
+                            :image="$product->mainImageUrl()"
                             :alt="$product->mainImage()?->description_image ?: $product->name"
                             :label="$product->name" />
                     @endforeach

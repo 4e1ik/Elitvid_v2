@@ -1,8 +1,8 @@
 @extends('layouts.elitvid.elitvid')
 
 @section('cannonicalUrl', $canonicalUrl)
-@if ($ogPhoto = $product->mainImage())
-    @section('ogImage', asset('storage/' . str_replace('public/', '', $ogPhoto->image)))
+@if ($product->mainImage()?->fileExists())
+    @section('ogImage', $product->mainImageUrl())
 @endif
 
 @section('content')
@@ -80,13 +80,13 @@
                         @php
                             $firstImage = $product->mainImage();
                         @endphp
-                        <img id="first_image" data-color="{{ $firstImage->color }}" data-texture="{{ $firstImage->texture }}"
-                            src="{{ asset('storage/' . str_replace('public/', '', $firstImage->image)) }}"
-                            alt="{{ $firstImage->description_image ?: $product->name }}">
+                        <img id="first_image" data-color="{{ $firstImage?->color }}" data-texture="{{ $firstImage?->texture }}"
+                            src="{{ $product->mainImageUrl() }}"
+                            alt="{{ $firstImage?->description_image ?: $product->name }}">
                         @foreach ($product->images as $image)
                             <img id="image" data-texture="{{ $image->texture }}" data-color="{{ $image->color }}"
                                 class="main-image__image"
-                                src="{{ asset('storage/' . str_replace('public/', '', $image->image)) }}"
+                                src="{{ $image->url() }}"
                                 alt="{{ $image->description_image ?: $product->name }}">
                         @endforeach
                     </div>
@@ -184,7 +184,7 @@
                                         'slug' => $rand_product->slug,
                                     ]) }}"
                                         class="direction__link d-column">
-                                        <img src="{{ asset('storage/' . str_replace('public/', '', $rand_product->mainImage()->image)) }}"
+                                        <img src="{{ $rand_product->mainImageUrl() }}"
                                             alt="{{ $rand_product->mainImage()?->description_image ?: $rand_product->name }}"
                                             loading="lazy">
                                         <button type="button">{{ $rand_product->name }}</button>

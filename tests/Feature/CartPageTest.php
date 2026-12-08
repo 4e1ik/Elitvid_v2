@@ -11,12 +11,20 @@ use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\Http;
 use Illuminate\Support\Facades\Mail;
+use Illuminate\Support\Facades\Storage;
 use Illuminate\Testing\TestResponse;
 use Tests\TestCase;
 
 class CartPageTest extends TestCase
 {
     use RefreshDatabase;
+
+    // спека 031: без файла на диске вместо фото показывается заглушка — кладём файлы на фейковый диск
+    protected function setUp(): void
+    {
+        parent::setUp();
+        Storage::fake('public');
+    }
 
     private function pot(array $extra = []): Product
     {
@@ -26,6 +34,7 @@ class CartPageTest extends TestCase
             ['size' => '50x50x50', 'weight' => '22 кг', 'price' => '742,00 BYN'],
             ['size' => '', 'weight' => '', 'price' => ''],
         ]]);
+        Storage::disk('public')->put('images/cube-main.webp', 'x');
         $product->images()->create(['image' => 'public/images/cube-main.webp', 'main_image' => true]);
 
         return $product;

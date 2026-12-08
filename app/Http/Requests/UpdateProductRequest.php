@@ -90,9 +90,10 @@ class UpdateProductRequest extends FormRequest
 
             if ($productType === 'bench') {
                 // Для скамеек - должно быть ровно одно изображение
+                // одно новое фото заменяет старое (спека 031), поэтому лишние — только если нового нет
                 if ($totalImagesCount === 0) {
                     $validator->errors()->add('image', 'Для скамейки необходимо загрузить одно изображение.');
-                } elseif ($totalImagesCount > 1) {
+                } elseif ($newImagesCount === 0 && $existingImagesCount > 1) {
                     $validator->errors()->add('image', 'Для скамейки должно быть только одно изображение. Удалите существующие изображения перед загрузкой нового.');
                 }
             } elseif (in_array($productType, ['pot', 'urn'], true)) {

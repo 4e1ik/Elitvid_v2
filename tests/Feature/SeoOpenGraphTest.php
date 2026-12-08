@@ -7,6 +7,7 @@ use App\Models\Product;
 use App\Models\StaticPage;
 use App\Models\Urn;
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use Illuminate\Support\Facades\Storage;
 use Tests\TestCase;
 
 // Спека 030: Open Graph, JSON-LD Organization и BreadcrumbList.
@@ -14,10 +15,18 @@ class SeoOpenGraphTest extends TestCase
 {
     use RefreshDatabase;
 
+    // спека 031: без файла на диске вместо фото показывается заглушка — кладём файлы на фейковый диск
+    protected function setUp(): void
+    {
+        parent::setUp();
+        Storage::fake('public');
+    }
+
     private function urn(string $name, string $slug): Product
     {
         $product = Product::create(['name' => $name, 'slug' => $slug, 'product_type' => 'urn', 'active' => true]);
         Urn::create(['product_id' => $product->id, 'material' => 'бетон', 'data' => []]);
+        Storage::disk('public')->put("images/$slug.webp", 'x');
         $product->images()->create(['image' => "public/images/$slug.webp", 'main_image' => true]);
 
         return $product;

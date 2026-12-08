@@ -20,7 +20,7 @@ class ProductService
     public function store(array $data)
     {
         return DB::transaction(function () use ($data) {
-            if (empty($data['slug']) && !empty($data['name'])) {
+            if (empty($data['slug']) && ! empty($data['name'])) {
                 $data['slug'] = $this->slugGenerateHelper->slug($data['name']);
             }
 
@@ -42,7 +42,7 @@ class ProductService
                     break;
             }
 
-            if (!empty($data['image'])) {
+            if (! empty($data['image'])) {
                 $this->imageService->save(
                     images: $data['image'],
                     model: $product,
@@ -57,7 +57,7 @@ class ProductService
     public function update(array $data, Product $product)
     {
         return DB::transaction(function () use ($data, $product) {
-            if (empty($data['slug']) && !empty($data['name'])) {
+            if (empty($data['slug']) && ! empty($data['name'])) {
                 $data['slug'] = $this->slugGenerateHelper->slug($data['name']);
             }
 
@@ -65,7 +65,7 @@ class ProductService
 
             $productType = $data['product_type'] ?? $product->product_type ?? ($product->pot ? 'pot' : ($product->bench ? 'bench' : null));
 
-            if (!$productType) {
+            if (! $productType) {
                 abort(404, 'Тип продукта не определен');
             }
 
@@ -97,19 +97,32 @@ class ProductService
             }
 
             // Обрабатываем новые изображения
-            if (!empty($data['image'])) {
+            if (! empty($data['image'])) {
+                $imageData = $data['image_data'] ?? [];
+                $oldImages = collect();
+                if ($productType === 'bench') {
+                    $oldImages = $product->images()->get();
+                    $first = array_key_first($data['image']);
+                    $imageData[$first] = ['main_image' => true] + ($imageData[$first] ?? []);
+                }
+
                 $this->imageService->save(
                     images: $data['image'],
                     model: $product,
-                    imageData: $data['image_data'] ?? []
+                    imageData: $imageData
                 );
+
+                // у скамейки одно фото: новое заменяет старое (спека 031)
+                foreach ($oldImages as $oldImage) {
+                    $this->imageService->delete($oldImage);
+                }
             }
 
             return $product;
         });
     }
 
-    public function destroy(Product $product):bool
+    public function destroy(Product $product): bool
     {
         return DB::transaction(function () use ($product) {
             foreach ($product->images as $image) {

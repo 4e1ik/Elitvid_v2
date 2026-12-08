@@ -93,9 +93,9 @@
 | Админка | `app/Http/Controllers/Admin/StaticPageController.php` |
 | Модель | `app/Models/StaticPage.php` |
 
-## SEO в макете
+## SEO и фото товаров
 
-canonical — `layouts/elitvid/elitvid.blade.php`: секция `cannonicalUrl` карточки товара, иначе адрес без параметров, кроме `page`; у 404 нет. alt фото товара — `description_image ?: name` во вьюхах товаров и `components/elitvid/collection-page.blade.php`. Open Graph — там же, `og:image` из секции `ogImage` страницы или `hero.webp`. JSON-LD: Organization — `includes/elitvid/seo-organization.blade.php`, BreadcrumbList — `includes/elitvid/breadcrumbs-jsonld.blade.php` внутри видов крошек.
+См. [seo-i-foto.md](seo-i-foto.md): canonical, Open Graph, JSON-LD, заглушка фото, правила удаления и замены фото.
 
 ## Контент фиксированных страниц
 
