@@ -1,6 +1,6 @@
 # SEO и фото товаров
 
-Карта кода для спек 029–031. Остальное — [SERVICE_MAP.md](SERVICE_MAP.md).
+Карта кода для спек 029–031 и 033. Остальное — [SERVICE_MAP.md](SERVICE_MAP.md).
 
 ## SEO в макете
 
@@ -9,3 +9,7 @@ canonical — `layouts/elitvid/elitvid.blade.php`: секция `cannonicalUrl` 
 ## Фото товара
 
 Адрес — `Image::url()` / `Product::mainImageUrl()`: нет записи или файла → `redesign/images/no-photo.webp`. Последнее фото товара не удаляется — `DeleteImageRequest`; замена фото скамейки — `ProductService::update`.
+
+## Сдвиг вёрстки от шрифтов
+
+Плашка cookies (`.cookie-consent`, спека 027) — `fixed`, контент не толкает; Lighthouse приписывал ей сдвиг подмены шрифтов. Регулярный, средний и лёгкий-кириллица Montserrat предзагружаются в `layouts/elitvid/elitvid.blade.php` (спека 033), `font-display: swap` прежний. Новый шрифт в первом экране всех страниц — добавить туда же. CLS печатает `tests/visual/lighthouse.mjs`.

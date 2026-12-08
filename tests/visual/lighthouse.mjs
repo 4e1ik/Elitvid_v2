@@ -18,7 +18,8 @@ const writeBaseline = process.argv.includes('--baseline');
 // pages.ts — TypeScript; берём пути простым разбором, чтобы не тянуть сборщик
 const source = readFileSync(new URL('./pages.ts', import.meta.url), 'utf8');
 const only = process.argv.slice(2).filter((a) => a.startsWith('/')); // необязательно: проверить только эти адреса
-const paths = [...source.matchAll(/path: '([^']+)', lighthouse: true/g)].map((m) => m[1]).filter((p) => !only.length || only.includes(p));
+// адрес не из pages.ts (например, карточка товара) тоже можно прогнать, базовой линии у него нет
+const paths = only.length ? only : [...source.matchAll(/path: '([^']+)', lighthouse: true/g)].map((m) => m[1]);
 
 const chrome = await chromeLauncher.launch({
   chromePath: chromium.executablePath(),
@@ -42,7 +43,9 @@ try {
       const median = (c) => runs.map((r) => Math.round((r.categories[c].score ?? 0) * 100)).sort((a, b) => a - b)[Math.floor(RUNS / 2)];
       scores[path] ??= {};
       scores[path][preset] = Object.fromEntries(CATEGORIES.map((c) => [c, median(c)]));
-      console.log(`${path} ${preset}: ${CATEGORIES.map((c) => `${c} ${scores[path][preset][c]}`).join(', ')}`);
+      // CLS только печатаем: в базовую линию не пишем, сравнение по оценке performance
+      const cls = runs.map((r) => r.audits['cumulative-layout-shift'].numericValue).sort((a, b) => a - b)[Math.floor(RUNS / 2)];
+      console.log(`${path} ${preset}: ${CATEGORIES.map((c) => `${c} ${scores[path][preset][c]}`).join(', ')}, CLS ${cls.toFixed(3)}`);
     }
   }
 } finally {
