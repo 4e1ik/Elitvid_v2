@@ -31,6 +31,19 @@
                     </x-elitvid.form-row>
                 </div>
             </section>
+            <section class="rd-section">
+                <h2>Наглядный пример</h2>
+                <div class="rd-sizes">
+                    <figure>
+                        <img src="{{ asset('/elitvid_assets/redesign/images/pots-sizes-square.webp') }}" width="470" height="470" loading="lazy" alt="Квадратные кашпо 40, 60, 80 и 100 см рядом с человеком ростом 170 см">
+                        <figcaption>Квадратные кашпо</figcaption>
+                    </figure>
+                    <figure>
+                        <img src="{{ asset('/elitvid_assets/redesign/images/pots-sizes-round.webp') }}" width="470" height="470" loading="lazy" alt="Круглые кашпо диаметром 40, 60, 80 и 100 см рядом с человеком ростом 170 см">
+                        <figcaption>Круглые кашпо</figcaption>
+                    </figure>
+                </div>
+            </section>
             @if($pageContent && $pageContent->category_description)
                 <section class="rd-section rd-seo">{!! $pageContent->category_description !!}</section>
             @endif

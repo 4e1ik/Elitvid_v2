@@ -810,6 +810,30 @@
     margin: 24px 0 0;
 }
 
+/* «Наглядный пример» на странице кашпо: две размерные сетки в ряд */
+.rd-sizes {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 470px));
+    gap: 40px;
+}
+
+.rd-sizes figure {
+    margin: 0;
+}
+
+.rd-sizes img {
+    display: block;
+    width: 100%;
+    height: auto;
+}
+
+.rd-sizes figcaption {
+    margin-top: 24px;
+    font-family: "Montserrat-Light", sans-serif;
+    font-size: 24px;
+    text-transform: uppercase;
+}
+
 .rd-page .rd-seo {
     font-family: "Montserrat-Light", sans-serif;
     font-size: 20px;
@@ -1695,6 +1719,16 @@
 
     .rd-form-row__line {
         display: none;
+    }
+
+    .rd-sizes {
+        grid-template-columns: 1fr;
+        gap: 32px;
+    }
+
+    .rd-sizes figcaption {
+        margin-top: 16px;
+        font-size: 18px;
     }
 
     .rd-form-row--side .rd-form-row__link {
