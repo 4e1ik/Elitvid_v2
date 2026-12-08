@@ -1,4 +1,5 @@
 @extends('layouts.elitvid.elitvid')
+@include('includes.elitvid.swiper')
 
 @section('content')
     <main>

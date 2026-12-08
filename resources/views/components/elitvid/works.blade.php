@@ -1,4 +1,5 @@
 @props(['title', 'images'])
+@include('includes.elitvid.swiper')
 
 <section class="rd-section works">
     <h2>{{ $title }}</h2>
