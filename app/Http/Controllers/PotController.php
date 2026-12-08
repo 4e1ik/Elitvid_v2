@@ -17,9 +17,10 @@ class PotController
         public PageContentRepository $pageContentRepository,
         public StaticImagesRepository $staticImagesRepository,
         public CartService $cartService,
-    ){}
+    ) {}
 
-    function pots() {
+    public function pots()
+    {
         try {
             $static_pages = $this->staticPageRepository->getAllStaticPages();
             $pageContent = $this->pageContentRepository->getPageContent(page: 'pots');
@@ -37,7 +38,8 @@ class PotController
         }
     }
 
-    function square_rectangular_pots() {
+    public function square_rectangular_pots()
+    {
         try {
             $static_pages = $this->staticPageRepository->getAllStaticPages();
             $pageContent = $this->pageContentRepository->getPageContent(page: 'square_rectangular_pots');
@@ -57,7 +59,8 @@ class PotController
         }
     }
 
-    function round_pots() {
+    public function round_pots()
+    {
         try {
             $static_pages = $this->staticPageRepository->getAllStaticPages();
             $pageContent = $this->pageContentRepository->getPageContent(page: 'round_pots');
@@ -77,12 +80,12 @@ class PotController
         }
     }
 
-    function show_pot_product(string $collection, string $slug)
+    public function show_pot_product(string $collection, string $slug)
     {
         try {
             $static_pages = $this->staticPageRepository->getAllStaticPages();
             $product = Product::where('slug', $slug)->where('active', 1)->with(['images', 'pot'])->first();
-            if (!$product) {
+            if (! $product) {
                 abort(404);
             }
             $rand_products = Product::whereIn('active', [1])
@@ -92,11 +95,12 @@ class PotController
                 ->with(['images'])
                 ->inRandomOrder()
                 ->get();
-            $metaTitle = $product?->meta_title ?? 'Товар';
-            $metaDescription = $product?->meta_description ?? 'Описание товара';
+            $metaTitle = $product->seoTitle('Кашпо');
+            $metaDescription = $product->seoDescription('Кашпо');
             $static_images_arr = $this->staticImagesRepository->getStaticImagesForPage(page: 'pot_product_page');
             $canonicalUrl = route('show_pot_product', ['collection' => $collection, 'slug' => $product->slug]);
             $inCart = $this->cartService->has($product->id);
+
             return WebResponse::success(view('elitvid.site.pots.pot_product_page',
                 compact('product',
                     'rand_products',

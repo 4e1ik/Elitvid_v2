@@ -6,6 +6,8 @@
 
 canonical — `layouts/elitvid/elitvid.blade.php`: секция `cannonicalUrl` карточки товара, иначе адрес без параметров, кроме `page`; у 404 нет. alt фото товара — `description_image ?: name` во вьюхах товаров и `components/elitvid/collection-page.blade.php`. Open Graph — там же, `og:image` из секции `ogImage` страницы или `hero.webp`. JSON-LD: Organization — `includes/elitvid/seo-organization.blade.php`, BreadcrumbList — `includes/elitvid/breadcrumbs-jsonld.blade.php` внутри видов крошек.
 
+title и description (спека 036) — там же, первое непустое: мета `$pageContent` из админки → `$metaTitle` / `$metaDescription` контроллера → секции страницы `seoTitle` / `seoDescription` → общий дефолт. Карточки урн, кашпо, скамей передают `Product::seoTitle('Урна')` / `seoDescription()`: мета товара или текст по названию. Секции с запасным текстом по h1 — у `urns`, `plants`, `flowers`, `flowerbeds`; у `cart` — свои title и description.
+
 ## Фото товара
 
 Адрес — `Image::url()` / `Product::mainImageUrl()`: нет записи или файла → `redesign/images/no-photo.webp`. Последнее фото товара не удаляется — `DeleteImageRequest`; замена фото скамейки — `ProductService::update`.

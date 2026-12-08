@@ -17,7 +17,7 @@ class UrnController
         public StaticImagesRepository $staticImagesRepository,
         public UrnRepository $urnRepository,
         public CartService $cartService,
-    ){}
+    ) {}
 
     public function urns()
     {
@@ -35,15 +35,15 @@ class UrnController
     public function show_urn_product(string $slug)
     {
         $product = $this->urnRepository->findBySlug($slug);
-        if (!$product) {
+        if (! $product) {
             abort(404);
         }
 
         try {
             $static_pages = $this->staticPageRepository->getAllStaticPages();
             $rand_products = $this->urnRepository->random();
-            $metaTitle = $product->meta_title ?? 'Товар';
-            $metaDescription = $product->meta_description ?? 'Описание товара';
+            $metaTitle = $product->seoTitle('Урна');
+            $metaDescription = $product->seoDescription('Урна');
             // фактуры и цвета — те же файлы, что у кашпо, подписи из «Картинки › Страница товара кашпо»
             $static_images_arr = $this->staticImagesRepository->getStaticImagesForPage(page: 'pot_product_page');
             $canonicalUrl = route('show_urn_product', ['slug' => $product->slug]);
