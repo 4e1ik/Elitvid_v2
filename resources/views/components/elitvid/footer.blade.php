@@ -33,6 +33,7 @@
     <div class="rd-footer__legal">
         <a href="{{ route('static_page', ['slug' => config('legal.privacy')]) }}">Политика обработки персональных данных</a>
         <a href="{{ route('static_page', ['slug' => config('legal.cookies')]) }}">Политика использования cookie</a>
+        <button type="button" data-cookie-settings>Настройки cookie</button>
     </div>
     <div class="rd-footer__mobile">
         <div class="rd-footer__pitch">
@@ -76,6 +77,7 @@
         <div class="rd-footer__legal">
             <a href="{{ route('static_page', ['slug' => config('legal.privacy')]) }}">Политика обработки персональных данных</a>
             <a href="{{ route('static_page', ['slug' => config('legal.cookies')]) }}">Политика использования cookie</a>
+            <button type="button" data-cookie-settings>Настройки cookie</button>
         </div>
     </div>
 </footer>

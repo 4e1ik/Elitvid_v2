@@ -17,7 +17,7 @@
     {{--    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css"/>--}}
     @stack('swiper')
     <link rel="stylesheet" href="{{asset('/elitvid_assets/newDesign/newDesign/style.css')}}?v=1.9">
-    <link rel="stylesheet" href="{{asset('/elitvid_assets/redesign/redesign.css')}}?v=3.41">
+    <link rel="stylesheet" href="{{asset('/elitvid_assets/redesign/redesign.css')}}?v=3.42">
 
     {{--<script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>--}}
     {{--<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>--}}
@@ -289,6 +289,10 @@
             }
             banner.hidden = true;
             if (button.dataset.consent === 'accepted') loadAnalytics();
+        });
+        // «Настройки cookie» в подвале снова показывают плашку; новый выбор — со следующей загрузки (спека 041)
+        document.addEventListener('click', function (event) {
+            if (event.target.closest('[data-cookie-settings]')) banner.hidden = false;
         });
 
         function afterLoad() {

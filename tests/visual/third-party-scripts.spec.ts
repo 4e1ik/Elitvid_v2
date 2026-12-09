@@ -100,3 +100,19 @@ test('заявка без согласия: ошибка у галочки, reCA
   expect(requested.filter((u) => RECAPTCHA.test(u))).toEqual([]);
   expect(sent).toBe(false);
 });
+
+test('«Настройки cookie»: после «Принять» можно отказаться, аналитики нет после перезагрузки', async ({ page }) => {
+  const requested = await stubThirdParty(page);
+  await page.goto('/');
+  await page.getByRole('button', { name: 'Принять' }).click();
+  await expect(page.locator('.cookie-consent')).toBeHidden();
+  await page.locator('[data-cookie-settings]:visible').first().click();
+  await expect(page.locator('.cookie-consent')).toBeVisible();
+  await page.getByRole('button', { name: 'Отказаться' }).click();
+  await expect(page.locator('.cookie-consent')).toBeHidden();
+  requested.length = 0;
+  await page.reload();
+  await page.waitForLoadState('networkidle');
+  await expect(page.locator('.cookie-consent')).toBeHidden();
+  expect(requested.filter((u) => ANALYTICS.test(u))).toEqual([]);
+});

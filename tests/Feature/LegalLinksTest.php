@@ -47,4 +47,12 @@ class LegalLinksTest extends TestCase
 
         $this->get('/')->assertOk()->assertDontSee('Политика ПД');
     }
+
+    public function test_footer_has_cookie_settings_button(): void
+    {
+        $html = $this->get('/')->assertOk()->getContent();
+
+        preg_match('/<footer.*<\/footer>/s', $html, $footer);
+        $this->assertSame(2, preg_match_all('/<button[^>]*data-cookie-settings[^>]*>\s*Настройки cookie\s*<\/button>/u', $footer[0]), 'обе версии подвала');
+    }
 }

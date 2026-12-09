@@ -68,29 +68,29 @@ description: "Tasks for 041-personal-data-99z"
 **Цель**: кнопка «Настройки cookie» в подвале снова открывает окно.
 **Независимая проверка**: «Принять» → «Настройки cookie» → «Отказаться» → перезагрузка → нет запросов к mc.yandex.ru и googletagmanager.
 
-- [ ] T026 [P] [US4] Тест в `tests/Feature/LegalLinksTest.php`: подвал содержит кнопку `data-cookie-settings` с текстом «Настройки cookie»
-- [ ] T027 [US4] `resources/views/components/elitvid/footer.blade.php`: `<button type="button" data-cookie-settings>Настройки cookie</button>` в обеих версиях подвала
-- [ ] T028 [US4] `resources/views/layouts/elitvid/elitvid.blade.php`: клик по `[data-cookie-settings]` снимает `hidden` с `.cookie-consent`; существующий обработчик сохраняет выбор; cookie не удаляются (ответ владельца)
+- [X] T026 [P] [US4] Тест в `tests/Feature/LegalLinksTest.php`: подвал содержит кнопку `data-cookie-settings` с текстом «Настройки cookie»
+- [X] T027 [US4] `resources/views/components/elitvid/footer.blade.php`: `<button type="button" data-cookie-settings>Настройки cookie</button>` в обеих версиях подвала
+- [X] T028 [US4] `resources/views/layouts/elitvid/elitvid.blade.php`: клик по `[data-cookie-settings]` снимает `hidden` с `.cookie-consent`; существующий обработчик сохраняет выбор; cookie не удаляются (ответ владельца)
 
 ## Phase 7: US5 — лимит попыток входа (P3)
 
 **Цель**: 5 неудачных попыток → пауза с сообщением на русском.
 **Независимая проверка**: 6-я попытка, даже с верным паролем, отклонена.
 
-- [ ] T029 [P] [US5] Тест `tests/Feature/Auth/LoginThrottleTest.php`: 5 неверных паролей → 6-я с верным паролем отклонена, `assertGuest`, ошибка `email` содержит «Слишком много попыток»; после `RateLimiter::clear` вход проходит; неверный пароль → редирект на `login` с ошибкой `email` и старым вводом
-- [ ] T030 [US5] Создать `lang/ru/auth.php`: `failed` = «Неверный e-mail или пароль.», `throttle` = «Слишком много попыток входа. Повторите через :seconds сек.»
-- [ ] T031 [US5] `app/Http/Requests/Auth/LoginRequest.php`: `protected $redirectRoute = 'login';` `app/Http/Controllers/Admin/Auth/LoginController.php`: `login(LoginRequest $request)` — уже вошёл → `admin`; иначе `$request->authenticate()`, `session()->regenerate()`, редирект на `admin`
-- [ ] T032 [US5] Прогнать `LoginThrottleTest` и `tests/Feature/Auth/AuthenticationTest.php` — зелёные
+- [X] T029 [P] [US5] Тест `tests/Feature/Auth/LoginThrottleTest.php`: 5 неверных паролей → 6-я с верным паролем отклонена, `assertGuest`, ошибка `email` содержит «Слишком много попыток»; после `RateLimiter::clear` вход проходит; неверный пароль → редирект на `login` с ошибкой `email` и старым вводом
+- [X] T030 [US5] Создать `lang/ru/auth.php`: `failed` = «Неверный e-mail или пароль.», `throttle` = «Слишком много попыток входа. Повторите через :seconds сек.»
+- [X] T031 [US5] `app/Http/Requests/Auth/LoginRequest.php`: `protected $redirectRoute = 'login';` `app/Http/Controllers/Admin/Auth/LoginController.php`: `login(LoginRequest $request)` — уже вошёл → `admin`; иначе `$request->authenticate()`, `session()->regenerate()`, редирект на `admin`
+- [X] T032 [US5] Прогнать `LoginThrottleTest` и `tests/Feature/Auth/AuthenticationTest.php` — зелёные
 
 ## Phase 8: Polish & Cross-Cutting
 
-- [ ] T033 [P] `docs/routes/public.md` и `docs/routes/admin.md`: убрать `/storage/files/{filename}`, добавить `/admin/mails/{mail}/file`; `RouteRegistryTest` зелёный
-- [ ] T034 [P] `docs/ai/decisions/0004-storonnie-skripty-i-cookies.md`: reCAPTCHA грузится только при отправке с согласием; кнопка «Настройки cookie». Новое `docs/ai/decisions/0006-fajly-zayavok-i-soglasie.md`: закрытый диск, выдача по id, одна галочка без слов о загранице (решение владельца)
-- [ ] T035 [P] `docs/ai` и `docs/human` по разделу «После изменений» `app/AGENTS.md`: где файлы заявок, как менеджеру их скачать, где править политики
-- [ ] T036 Полный phpunit зелёный; Pint по изменённым файлам чистый; `make test-frontend` без новых нарушений
-- [ ] T037 Проход на стенде по `quickstart.md`, шаги 1–8: адрес, роль, что нажато, что на экране; скриншоты 320/768/1440 подвала, формы заявки, корзины и страницы политики
-- [ ] T038 `open-questions.md` п. 17–21 актуальны; выдать владельцу список того, что блокирует выкладку политики (`[[…]]`)
-- [ ] T039 `scripts/stop-checks.sh < /dev/null`: граф пересобран, `check-docs.sh` зелёный
+- [X] T033 [P] `docs/routes/public.md` и `docs/routes/admin.md`: убрать `/storage/files/{filename}`, добавить `/admin/mails/{mail}/file`; `RouteRegistryTest` зелёный
+- [X] T034 [P] `docs/ai/decisions/0004-storonnie-skripty-i-cookies.md`: reCAPTCHA грузится только при отправке с согласием; кнопка «Настройки cookie». Новое `docs/ai/decisions/0006-fajly-zayavok-i-soglasie.md`: закрытый диск, выдача по id, одна галочка без слов о загранице (решение владельца)
+- [X] T035 [P] `docs/ai` и `docs/human` по разделу «После изменений» `app/AGENTS.md`: где файлы заявок, как менеджеру их скачать, где править политики
+- [X] T036 Полный phpunit зелёный; Pint по изменённым файлам чистый; `make test-frontend` без новых нарушений
+- [X] T037 Проход на стенде по `quickstart.md`, шаги 1–8: адрес, роль, что нажато, что на экране; скриншоты 320/768/1440 подвала, формы заявки, корзины и страницы политики
+- [X] T038 `open-questions.md` п. 17–21 актуальны; выдать владельцу список того, что блокирует выкладку политики (`[[…]]`)
+- [X] T039 `scripts/stop-checks.sh < /dev/null`: граф пересобран, `check-docs.sh` зелёный
 
 ## Dependencies & Execution Order
 

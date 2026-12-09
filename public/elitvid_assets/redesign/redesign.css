@@ -3030,9 +3030,21 @@ form[data-cart-product][hidden] {
     margin: 40px auto 0;
 }
 
-.rd-footer .rd-footer__legal a {
+.rd-footer .rd-footer__legal a,
+.rd-footer .rd-footer__legal button {
     color: var(--rd-muted);
     line-height: 1.4;
+}
+
+.rd-footer__legal button {
+    padding: 0;
+    background: none;
+    border: 0;
+    font-family: "Montserrat-Regular", sans-serif;
+    font-size: 14px;
+    text-align: left;
+    text-decoration: underline;
+    cursor: pointer;
 }
 
 @media (max-width: 900px) {

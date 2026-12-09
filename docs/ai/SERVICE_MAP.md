@@ -140,7 +140,7 @@
 
 | Часть | Где |
 |---|---|
-| Вход | `GET|POST /login`, `app/Http/Controllers/Admin/Auth/LoginController.php` |
+| Вход | `GET|POST /login`, `app/Http/Controllers/Admin/Auth/LoginController.php` → `app/Http/Requests/Auth/LoginRequest.php` (5 попыток на e-mail+IP, тексты `lang/ru/auth.php`) |
 | Сводка | `app/Http/Controllers/Admin/AdminController.php` |
 | Пользователи | `app/Http/Controllers/Admin/UserController.php` |
 | Меню | `resources/views/layouts/elitvid/admin/admin.blade.php` |
