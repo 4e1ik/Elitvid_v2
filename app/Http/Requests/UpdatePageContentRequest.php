@@ -5,6 +5,7 @@ namespace App\Http\Requests;
 use App\DTO\PageContentData;
 use App\Rules\UploadedImageRule;
 use Illuminate\Foundation\Http\FormRequest;
+use Illuminate\Validation\Rule;
 
 class UpdatePageContentRequest extends FormRequest
 {
@@ -45,10 +46,10 @@ class UpdatePageContentRequest extends FormRequest
             'main_image' => ['nullable', new UploadedImageRule],
             'main_image_description' => 'nullable|string|max:5000',
 
-            // Плитка направлений (спека 040)
-            'menu_name' => 'nullable|string|max:255',
-            'menu_image' => ['nullable', new UploadedImageRule],
-            'menu_image_description' => 'nullable|string|max:5000',
+            // Плитка направлений (спека 040); у страницы без плитки поля меню отбрасываются (FR-010)
+            'menu_name' => [$noTile = Rule::excludeIf(! $this->route('pageContent')->hasMenuTile()), 'nullable', 'string', 'max:255'],
+            'menu_image' => [$noTile, 'nullable', new UploadedImageRule],
+            'menu_image_description' => [$noTile, 'nullable', 'string', 'max:5000'],
         ];
     }
 

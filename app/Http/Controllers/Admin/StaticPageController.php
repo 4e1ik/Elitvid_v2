@@ -35,7 +35,7 @@ class StaticPageController extends Controller
     public function store(CreateStaticPageRequest $request)
     {
         try {
-            $data = $request->all();
+            $data = $request->validated();
             $this->staticPageService->store($data);
 
             return WebResponse::success(redirect()->route('admin_page_contents.index')
@@ -57,7 +57,7 @@ class StaticPageController extends Controller
     public function update(UpdateStaticPageRequest $request, StaticPage $staticPage)
     {
         try {
-            $data = $request->all();
+            $data = $request->validated();
             $this->staticPageService->update($data, $staticPage);
 
             return WebResponse::success(redirect()->route('admin_page_contents.index')

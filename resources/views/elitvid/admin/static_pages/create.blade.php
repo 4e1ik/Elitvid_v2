@@ -132,46 +132,6 @@
                                 </div>
                                 @enderror
                             </div>
-                            <div class="col-md-6 padding-0" style="padding-left: 15px;">
-                                <h3>Картинка меню</h3>
-                                <div class="alert" style="margin-bottom: 15px; padding: 10px; font-size: 13px; background-color: #ff9800; color: #fff; border-color: #ff9800;">
-                                    <span class="fa fa-info-circle"></span> 
-                                    <strong>Рекомендуемый размер:</strong> 368x280 пикселей для корректного отображения в плитке направлений
-                                </div>
-                                <div class="col-md-12" style="margin-bottom: 20px;">
-                                    <label style="display: flex; justify-content: center; align-items: center; padding: 20px; border: 2px dashed #ddd; border-radius: 5px; cursor: pointer; background: #fafafa;"
-                                           for="menu_image" class="dropzone dz-clickable">
-                                        <span>Переместите файл сюда для загрузки</span>
-                                    </label>
-                                    <input style="display: none" id="menu_image" type="file" name="menu_image" accept="image/*">
-                                </div>
-                                <div id="menu-image-preview" class="col-md-12" style="margin-top: 20px; display: none;">
-                                    <div style="position: relative; display: inline-block;">
-                                        <img id="menu-image-preview-img" style="max-width: 100%; max-height: 300px; border: 1px solid #ddd; border-radius: 5px;" src="" alt="Превью картинки меню">
-                                        <button type="button" id="remove-menu-image" class="btn btn-danger btn-sm" style="position: absolute; top: 5px; right: 5px;">
-                                            <span class="fa fa-times"></span>
-                                        </button>
-                                    </div>
-                                    <div style="margin-top: 10px;">
-                                        <label>Описание картинки меню</label>
-                                        <input type="text" class="form-control" name="menu_image_description" id="menu_image_description" placeholder="Описание изображения">
-                                    </div>
-                                </div>
-                                <div style="margin-top: 20px;">
-                                    <h4>Название в меню</h4>
-                                    <input type="text" class="form-control @error('menu_name') danger @enderror" name="menu_name" value="{{old('menu_name')}}" placeholder="Название, которое будет отображаться в меню">
-                                    @error('menu_name')
-                                    <div class="text-danger" style="margin-top: 5px;">
-                                        {{$message}}
-                                    </div>
-                                    @enderror
-                                </div>
-                                @error('menu_image')
-                                <div class="text-danger" style="margin-top: 10px;">
-                                    {{$message}}
-                                </div>
-                                @enderror
-                            </div>
                         </div>
                     </div>
                 </div>
@@ -332,33 +292,6 @@
                 removeMainImageBtn.addEventListener('click', function() {
                     mainImageInput.value = '';
                     mainImagePreview.style.display = 'none';
-                });
-            }
-
-            // Превью картинки меню
-            const menuImageInput = document.getElementById('menu_image');
-            const menuImagePreview = document.getElementById('menu-image-preview');
-            const menuImagePreviewImg = document.getElementById('menu-image-preview-img');
-            const removeMenuImageBtn = document.getElementById('remove-menu-image');
-
-            if (menuImageInput && menuImagePreview && menuImagePreviewImg) {
-                menuImageInput.addEventListener('change', function(e) {
-                    const file = e.target.files[0];
-                    if (file) {
-                        const reader = new FileReader();
-                        reader.onload = function(event) {
-                            menuImagePreviewImg.src = event.target.result;
-                            menuImagePreview.style.display = 'block';
-                        };
-                        reader.readAsDataURL(file);
-                    }
-                });
-            }
-
-            if (removeMenuImageBtn && menuImageInput && menuImagePreview) {
-                removeMenuImageBtn.addEventListener('click', function() {
-                    menuImageInput.value = '';
-                    menuImagePreview.style.display = 'none';
                 });
             }
 

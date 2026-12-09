@@ -31,10 +31,8 @@ class ViewServiceProvider extends ServiceProvider
 
         // Плитки направлений: картинка меню и название в меню из админки (спека 040)
         view()->composer('includes.elitvid.redesign-directions', function ($view) {
-            $sitePages = app(PageContentRepository::class)
-                ->getByPages(['flowerbeds', 'pots', 'flowers', 'plants', 'benches', 'urns']);
-            $staticPages = app(StaticPageRepository::class)
-                ->getBySlugs(['kamennye-rotondy-kolonny', 'kamennye-navesy-i-parklety', 'stolby-i-nakryvki-iz-kamnya']);
+            $sitePages = app(PageContentRepository::class)->getByPages(config('direction_tiles'));
+            $staticPages = app(StaticPageRepository::class)->getBySlugs(config('direction_tiles'));
             $view->with('menuPages', collect($sitePages->all() + $staticPages->all()));
         });
     }

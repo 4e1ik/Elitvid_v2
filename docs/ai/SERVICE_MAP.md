@@ -99,7 +99,7 @@
 | Правка фиксированной | `PageContentController@update` → `UpdatePageContentRequest::toData()` → `PageContentData` → `PageContentService` |
 | Правка статической | `app/Http/Controllers/Admin/StaticPageController.php`; сайт по slug — `StaticPagesController` (нет/выключена → 404) |
 | Шапка, картинка меню | трейт `app/Models/Concerns/HasPageImages.php` (`mainImage()`, `menuImage()`); замена — `ImageService::replaceFlagged` |
-| Плитки направлений | composer в `ViewServiceProvider` → `includes/elitvid/redesign-directions.blade.php`; фото шапки — `--rd-hero-photo` в `redesign.css` |
+| Плитки направлений | список ключей `config/direction_tiles.php` (и `hasMenuTile()` — поля меню в админке только у них); composer в `ViewServiceProvider` → `includes/elitvid/redesign-directions.blade.php`; фото шапки — `--rd-hero-photo` в `redesign.css` |
 | Картинки страниц | `app/Http/Controllers/Admin/StaticImagesController.php`, `app/Models/StaticImages.php` |
 
 ## Блог

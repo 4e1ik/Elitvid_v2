@@ -20,6 +20,11 @@ class PageContent extends Model
         'category_description',
     ];
 
+    public function hasMenuTile(): bool
+    {
+        return in_array($this->page, config('direction_tiles'), true);
+    }
+
     /**
      * Полиморфная связь: PageContent имеет одну Gallery
      */

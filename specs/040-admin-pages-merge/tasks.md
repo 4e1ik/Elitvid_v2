@@ -73,6 +73,14 @@ description: "Tasks for 040-admin-pages-merge"
 - [X] T033 [P] `admin-changes-prod.md`: на проде — миграция T002; контент вносится через админку
 - [X] T034 Граф `docs/ai/graphify-out/` пересобрать с текущего коммита (конституция VII)
 
+## Phase 7: Поля меню только у страниц с плиткой (FR-010)
+
+- [X] T035 Тест `tests/Feature/AdminPagesTest.php`: форма страницы с плиткой показывает `menu_name`, без плитки — нет; создание статической без полей меню; присланные `menu_name`/`menu_image` для страницы без плитки не сохраняются (страница сайта и статическая)
+- [X] T036 `config/direction_tiles.php` — список 9 ключей плиток; `hasMenuTile()` в `PageContent` и `StaticPage`; `ViewServiceProvider` берёт ключи из конфига
+- [X] T037 Request: `UpdatePageContentRequest`, `UpdateStaticPageRequest` — `exclude` полей меню, если у страницы нет плитки; `CreateStaticPageRequest` — правила полей меню убрать
+- [X] T038 Blade: `page_contents/edit`, `static_pages/edit` — блок меню под `hasMenuTile()`; `static_pages/create` — блок меню и его JS убрать
+- [ ] T039 Полный phpunit, lint, документация, граф, проход на стенде
+
 ## Dependencies
 
 - Phase 2 → все истории. US1 → US2 (общие Request, DTO, Service, edit.blade.php). US3 независима от US1/US2 по файлам, кроме `PageContentController` (разные методы).
