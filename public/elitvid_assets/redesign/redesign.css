@@ -2966,3 +2966,8 @@ span.rd-pagination__arrow {
         font-size: 24px;
     }
 }
+
+/* вторая форма кнопки корзины ждёт своей очереди скрытой; display у форм в стилях карточек сильнее [hidden] (спека 039) */
+form[data-cart-product][hidden] {
+    display: none !important;
+}

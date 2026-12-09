@@ -47,19 +47,7 @@
                                     <p class="rd-plant__article">{{ $product->article }}</p>
                                 @endif
                             </div>
-                            @if ($product->in_cart)
-                                <form class="rd-plant__cart" method="post" action="{{ route('cart.update', ['product' => $product->id]) }}">
-                                    @csrf
-                                    <input type="hidden" name="quantity" value="0">
-                                    <button class="rd-btn rd-cart-btn rd-cart-btn--remove" type="submit">Удалить</button>
-                                </form>
-                            @else
-                                <form class="rd-plant__cart" method="post" action="{{ route('cart.add') }}">
-                                    @csrf
-                                    <input type="hidden" name="product_id" value="{{ $product->id }}">
-                                    <button class="rd-btn rd-cart-btn" type="submit">Добавить в корзину</button>
-                                </form>
-                            @endif
+                            <x-elitvid.cart-toggle :product="$product->id" :in-cart="$product->in_cart" form-class="rd-plant__cart" button-class="rd-btn rd-cart-btn" remove-class="rd-cart-btn--remove" remove-label="Удалить" />
                         </li>
                     @endforeach
                 </ul>

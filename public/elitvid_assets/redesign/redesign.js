@@ -159,10 +159,8 @@ document.addEventListener("DOMContentLoaded", function () {
             var img = variant.querySelector("img");
             popupImg.src = img.currentSrc || img.src;
             popupImg.alt = img.alt;
-            popupBody.replaceChildren(
-                variant.querySelector(".rd-plant__info").cloneNode(true),
-                variant.querySelector(".rd-plant__cart").cloneNode(true)
-            );
+            var parts = [variant.querySelector(".rd-plant__info")].concat(Array.prototype.slice.call(variant.querySelectorAll(".rd-plant__cart")));
+            popupBody.replaceChildren.apply(popupBody, parts.map(function (part) { return part.cloneNode(true); }));
             popupArrows.forEach(function (arrow) { arrow.hidden = variants(current).length < 2; });
         };
         var show = function (row, index) {
@@ -234,6 +232,44 @@ document.addEventListener("DOMContentLoaded", function () {
             sessionStorage.setItem(storeKey, JSON.stringify({ views: views, row: row.getAttribute("data-flower-group") }));
         });
     }
+
+    // Кнопки корзины: форма уходит фоном, у всех форм товара на странице меняется видимая (спека 039).
+    // Ответ не 2xx или нет сети — обычная отправка, посетитель видит ответ сервера, как раньше.
+    document.addEventListener("submit", function (event) {
+        var form = event.target;
+        if (!form.hasAttribute || !form.hasAttribute("data-cart-product") || !window.fetch) {
+            return;
+        }
+        event.preventDefault();
+        if (form.getAttribute("aria-busy") === "true") {
+            return;
+        }
+        form.setAttribute("aria-busy", "true");
+        var product = form.getAttribute("data-cart-product");
+        var added = form.getAttribute("data-cart-action") === "add";
+        fetch(form.action, {
+            method: "POST",
+            body: new FormData(form),
+            headers: { "Accept": "application/json", "X-Requested-With": "XMLHttpRequest" },
+            credentials: "same-origin"
+        }).then(function (response) {
+            if (!response.ok) {
+                throw new Error(String(response.status));
+            }
+            form.removeAttribute("aria-busy");
+            sessionStorage.removeItem("rd-flowers-view"); // перезагрузки не будет — возврат к виду «Цветов» не нужен
+            document.querySelectorAll('form[data-cart-product="' + product + '"]').forEach(function (other) {
+                other.hidden = (other.getAttribute("data-cart-action") === "add") === added;
+            });
+            var next = form.parentElement.querySelector('form[data-cart-product="' + product + '"]:not([hidden]) button');
+            if (next) {
+                next.focus();
+            }
+        }).catch(function () {
+            form.removeAttribute("aria-busy");
+            HTMLFormElement.prototype.submit.call(form);
+        });
+    });
 
     document.querySelectorAll("[data-rd-close]").forEach(function (button) {
         button.addEventListener("click", function () {
