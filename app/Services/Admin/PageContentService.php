@@ -23,8 +23,7 @@ class PageContentService
                 'category_description' => $data->categoryDescription,
                 'title' => $data->title,
                 'subtitle' => $data->subtitle,
-                'menu_name' => $data->menuName,
-            ]);
+            ] + ($pageContent->hasMenuTile() ? ['menu_name' => $data->menuName] : []));
 
             $gallery = $pageContent->gallery;
             if (! $gallery) {

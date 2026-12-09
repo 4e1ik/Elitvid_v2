@@ -26,6 +26,11 @@ class StaticPage extends Model
         'active' => 'boolean',
     ];
 
+    public function hasMenuTile(): bool
+    {
+        return in_array($this->slug, config('direction_tiles'), true);
+    }
+
     /**
      * Связь для обратной совместимости
      */

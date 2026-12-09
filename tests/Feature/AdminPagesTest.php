@@ -188,4 +188,60 @@ class AdminPagesTest extends TestCase
             ->assertDontSee('Контент страниц')
             ->assertDontSee('href="'.route('static_pages.index').'"', false);
     }
+
+    // FR-010: поля меню только у страниц с плиткой направлений.
+    public function test_menu_fields_only_on_pages_with_tile(): void
+    {
+        $main = PageContent::firstOrCreate(['page' => 'main']);
+        $rotunda = StaticPage::create(['title' => 'Ротонды', 'slug' => 'kamennye-rotondy-kolonny', 'active' => true]);
+        $maf = StaticPage::create(['title' => 'МАФ', 'slug' => 'malye-arhitekturnye-formy', 'active' => true]);
+
+        $this->as('admin')->get(route('admin_page_contents.edit', $main))->assertOk()
+            ->assertSee('name="title"', false)
+            ->assertDontSee('name="menu_name"', false)
+            ->assertDontSee('name="menu_image"', false);
+        $this->get(route('static_pages.edit', $rotunda))->assertOk()
+            ->assertSee('name="menu_name"', false)
+            ->assertSee('name="menu_image"', false);
+        $this->get(route('static_pages.edit', $maf))->assertOk()
+            ->assertDontSee('name="menu_name"', false)
+            ->assertDontSee('name="menu_image"', false);
+        $this->get(route('static_pages.create'))->assertOk()
+            ->assertDontSee('name="menu_name"', false)
+            ->assertDontSee('name="menu_image"', false);
+    }
+
+    public function test_menu_fields_sent_for_page_without_tile_are_not_saved(): void
+    {
+        Storage::fake('public');
+        $main = PageContent::firstOrCreate(['page' => 'main']);
+        $maf = StaticPage::create(['title' => 'МАФ', 'slug' => 'malye-arhitekturnye-formy', 'menu_name' => 'МАФ', 'active' => true]);
+        $menu = ['menu_name' => 'Чужое', 'menu_image' => UploadedFile::fake()->image('m.jpg')];
+
+        $this->as('manager');
+        $this->save($main, $menu)->assertSessionHasNoErrors();
+        $this->put(route('static_pages.update', $maf), $menu + ['title' => 'МАФ'])->assertSessionHasNoErrors();
+
+        $this->assertNull($main->fresh()->menu_name);
+        $this->assertSame(0, $main->images()->where('menu_image', true)->count());
+        $this->assertSame('МАФ', $maf->fresh()->menu_name);
+        $this->assertSame(0, $maf->images()->where('menu_image', true)->count());
+    }
+
+    public function test_static_page_is_created_without_menu_fields(): void
+    {
+        Storage::fake('public');
+
+        $this->as('manager')->post(route('static_pages.store'), [
+            'title' => 'Новая страница',
+            'subtitle' => 'Подзаголовок',
+            'content' => 'Главный текст страницы',
+            'meta_title' => 'Новая',
+            'meta_description' => 'Описание новой страницы',
+            'main_image' => UploadedFile::fake()->image('main.jpg'),
+        ])->assertSessionHasNoErrors();
+
+        $page = StaticPage::where('title', 'Новая страница')->firstOrFail();
+        $this->assertNull($page->menu_name);
+    }
 }

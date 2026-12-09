@@ -151,6 +151,8 @@
                                 </div>
                                 @enderror
                                 </div>
+                                {{-- Только у страниц с плиткой направлений (спека 040, FR-010) --}}
+                                @if ($staticPage->hasMenuTile())
                                 <div class="col-md-6" style="padding-left: 15px;">
                                     <h3>Картинка меню</h3>
                                 <div class="alert" style="margin-bottom: 15px; padding: 10px; font-size: 13px; background-color: #ff9800; color: #fff; border-color: #ff9800;">
@@ -212,6 +214,7 @@
                                 </div>
                                 @enderror
                                 </div>
+                                @endif
                             </div>
                         </div>
                     </div>

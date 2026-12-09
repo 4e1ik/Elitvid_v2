@@ -182,7 +182,8 @@
                                 </div>
                             </div>
 
-                            <!-- Плитка направлений (спека 040) -->
+                            <!-- Плитка направлений (спека 040): только у страниц с плиткой, FR-010 -->
+                            @if ($pageContent->hasMenuTile())
                             <div class="panel" style="margin-bottom: 20px;">
                                 <div class="panel-heading">
                                     <h4>Картинка меню</h4>
@@ -241,6 +242,7 @@
                                     </div>
                                 </div>
                             </div>
+                            @endif
 
                             <!-- Галерея -->
                             <div class="panel" style="margin-bottom: 20px;">
@@ -376,6 +378,7 @@
             ['main', 'menu'].forEach(function(kind) {
                 const input = document.getElementById(kind + '_image');
                 const preview = document.getElementById(kind + '-image-preview');
+                if (!input) return; // у страницы без плитки блока меню нет
                 input.addEventListener('change', function(e) {
                     const file = e.target.files[0];
                     if (!file) return;
