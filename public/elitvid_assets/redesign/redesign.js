@@ -138,6 +138,103 @@ document.addEventListener("DOMContentLoaded", function () {
         render();
     });
 
+    // «Цветы»: строка — группа, стрелки листают виды; клик по фото — попап (спека 038)
+    var flowerRows = document.querySelectorAll("[data-flower-group]");
+    if (flowerRows.length) {
+        var popup = document.querySelector(".rd-flower-popup");
+        var popupImg = popup.querySelector(".rd-flower-popup__img");
+        var popupBody = popup.querySelector(".rd-flower-popup__body");
+        var popupArrows = popup.querySelectorAll(".rd-flower__arrow");
+        var current = null;
+        var storeKey = "rd-flowers-view";
+
+        var variants = function (row) {
+            return row.querySelectorAll(".rd-flower__variant");
+        };
+        var shownIndex = function (row) {
+            return Array.prototype.findIndex.call(variants(row), function (v) { return !v.hidden; });
+        };
+        var renderPopup = function () {
+            var variant = variants(current)[shownIndex(current)];
+            var img = variant.querySelector("img");
+            popupImg.src = img.currentSrc || img.src;
+            popupImg.alt = img.alt;
+            popupBody.replaceChildren(
+                variant.querySelector(".rd-plant__info").cloneNode(true),
+                variant.querySelector(".rd-plant__cart").cloneNode(true)
+            );
+            popupArrows.forEach(function (arrow) { arrow.hidden = variants(current).length < 2; });
+        };
+        var show = function (row, index) {
+            var list = variants(row);
+            var next = (index + list.length) % list.length;
+            list.forEach(function (v, i) { v.hidden = i !== next; });
+            if (row === current) {
+                renderPopup();
+            }
+        };
+        var closePopup = function () {
+            popup.hidden = true;
+            popup.classList.remove("is-open");
+            if (current) {
+                current.querySelector(".rd-flower__variant:not([hidden]) .rd-flower__photo").focus();
+            }
+            current = null;
+        };
+
+        // после корзины страница перезагружается: вернуть каждую строку на её вид и прокрутить к нажатой
+        var saved = null;
+        try { saved = JSON.parse(sessionStorage.getItem(storeKey)); } catch (e) {}
+        sessionStorage.removeItem(storeKey);
+        flowerRows.forEach(function (row) {
+            var id = row.getAttribute("data-flower-group");
+            if (saved && saved.views && saved.views[id]) {
+                show(row, saved.views[id]);
+            }
+            if (saved && saved.row === id) {
+                row.scrollIntoView({ block: "center" });
+            }
+            row.querySelectorAll(".rd-flower__arrow").forEach(function (arrow) {
+                arrow.addEventListener("click", function () {
+                    show(row, shownIndex(row) + Number(arrow.getAttribute("data-step")));
+                });
+            });
+            row.querySelectorAll(".rd-flower__photo").forEach(function (photo) {
+                photo.addEventListener("click", function () {
+                    current = row;
+                    renderPopup();
+                    popup.hidden = false;
+                    popup.classList.add("is-open");
+                    popupArrows[1].focus();
+                });
+            });
+        });
+        popupArrows.forEach(function (arrow) {
+            arrow.addEventListener("click", function () {
+                show(current, shownIndex(current) + Number(arrow.getAttribute("data-step")));
+            });
+        });
+        popup.addEventListener("click", function (event) {
+            if (event.target === popup) {
+                closePopup();
+            }
+        });
+        document.addEventListener("keydown", function (event) {
+            if (event.key === "Escape" && current) {
+                closePopup();
+            }
+        });
+        document.addEventListener("submit", function (event) {
+            var row = event.target.closest("[data-flower-group]") || current;
+            if (!row || !event.target.classList.contains("rd-plant__cart")) {
+                return;
+            }
+            var views = {};
+            flowerRows.forEach(function (r) { views[r.getAttribute("data-flower-group")] = shownIndex(r); });
+            sessionStorage.setItem(storeKey, JSON.stringify({ views: views, row: row.getAttribute("data-flower-group") }));
+        });
+    }
+
     document.querySelectorAll("[data-rd-close]").forEach(function (button) {
         button.addEventListener("click", function () {
             if (form) {

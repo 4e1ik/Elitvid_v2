@@ -5,6 +5,7 @@ namespace Tests\Feature;
 use App\Models\Bench;
 use App\Models\Blog;
 use App\Models\Flower;
+use App\Models\FlowerGroup;
 use App\Models\Image;
 use App\Models\Pot;
 use App\Models\Product;
@@ -112,7 +113,7 @@ class ProductWithoutPhotoTest extends TestCase
     public function test_flowers_and_cart_show_placeholder(): void
     {
         $flower = Product::create(['name' => 'Роза', 'slug' => 'roza', 'product_type' => 'flower', 'active' => true]);
-        Flower::create(['product_id' => $flower->id, 'size' => '50 см']);
+        Flower::create(['product_id' => $flower->id, 'size' => '50 см', 'flower_group_id' => FlowerGroup::create(['name' => 'Группа'])->id]);
         $flower->images()->create(['image' => 'public/images/-roza.webp', 'main_image' => true]);
         $urn = $this->product('urn', 'CARTED', ['-carted.webp']);
 

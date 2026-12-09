@@ -3,6 +3,7 @@
 namespace Tests\Feature;
 
 use App\Models\Flower;
+use App\Models\FlowerGroup;
 use App\Models\Product;
 use App\Models\Urn;
 use App\Models\User;
@@ -34,6 +35,7 @@ class FlowersAdminTest extends TestCase
             'article' => 'CH07848416',
             'active' => 1,
             'image' => UploadedFile::fake()->image('hydrangea.jpg'),
+            'flower_group_id' => FlowerGroup::firstOrCreate(['name' => 'Гортензии'])->id,
         ], $override);
     }
 
@@ -53,10 +55,12 @@ class FlowersAdminTest extends TestCase
         $this->assertSame('flower', $flower->product->product_type);
         $this->assertSame('CH07848416', $flower->product->article);
         $this->assertSame('высота 60 см', $flower->size);
+        $this->assertSame('Гортензии', $flower->group->name);
         $this->assertCount(1, $flower->product->images);
         Storage::disk('public')->assertExists(str_replace('public/', '', $flower->product->images->first()->image));
 
-        $this->get(route('admin_flowers.index'))->assertOk()->assertSee('Гортензия голубая');
+        $this->get(route('admin_flowers.index'))->assertOk()->assertSee('Гортензия голубая')->assertSee('Гортензии');
+        $this->get(route('admin_flowers.create'))->assertOk()->assertSee('Гортензии');
         $this->get(route('flowers'))->assertSee('Гортензия голубая');
     }
 
@@ -128,6 +132,8 @@ class FlowersAdminTest extends TestCase
         $this->post(route('admin_flowers.store'), $this->form(['name' => '']))->assertSessionHasErrors('name');
         $this->post(route('admin_flowers.store'), $this->form(['article' => str_repeat('a', 51)]))->assertSessionHasErrors('article');
         $this->post(route('admin_flowers.store'), $this->form(['size' => str_repeat('a', 101)]))->assertSessionHasErrors('size');
+        $this->post(route('admin_flowers.store'), $this->form(['flower_group_id' => null]))->assertSessionHasErrors('flower_group_id');
+        $this->post(route('admin_flowers.store'), $this->form(['flower_group_id' => 999]))->assertSessionHasErrors('flower_group_id');
 
         $this->assertSame(0, Flower::count());
     }

@@ -5,6 +5,7 @@ use App\Http\Controllers\Admin\Auth\LoginController;
 use App\Http\Controllers\Admin\BenchController as AdminBenchController;
 use App\Http\Controllers\Admin\BlogController;
 use App\Http\Controllers\Admin\FlowerController as AdminFlowerController;
+use App\Http\Controllers\Admin\FlowerGroupController as AdminFlowerGroupController;
 use App\Http\Controllers\Admin\ImageController;
 use App\Http\Controllers\Admin\MailController as AdminMailController;
 use App\Http\Controllers\Admin\OrderController as AdminOrderController;
@@ -154,6 +155,8 @@ Route::middleware(['auth', 'role.access:admin,manager,viewer'])->prefix('admin')
     Route::get('/flowers', [AdminFlowerController::class, 'index'])->name('admin_flowers.index');
     Route::get('/flowers/create', [AdminFlowerController::class, 'create'])->name('admin_flowers.create');
     Route::get('/flowers/{flower}/edit', [AdminFlowerController::class, 'edit'])->name('admin_flowers.edit');
+    Route::get('/flower-groups/create', [AdminFlowerGroupController::class, 'create'])->name('admin_flower_groups.create');
+    Route::get('/flower-groups/{flowerGroup}/edit', [AdminFlowerGroupController::class, 'edit'])->name('admin_flower_groups.edit');
 
     Route::prefix('static_images')->group(function () {
         Route::get('/{page}', [AdminController::class, 'static_images'])->name('admin_static_images');
@@ -198,6 +201,8 @@ Route::middleware(['auth', 'role.access:admin,manager,viewer'])->prefix('admin')
         Route::put('/plants/{plant}', [AdminPlantController::class, 'update'])->name('admin_plants.update');
         Route::post('/flowers', [AdminFlowerController::class, 'store'])->name('admin_flowers.store');
         Route::put('/flowers/{flower}', [AdminFlowerController::class, 'update'])->name('admin_flowers.update');
+        Route::post('/flower-groups', [AdminFlowerGroupController::class, 'store'])->name('admin_flower_groups.store');
+        Route::put('/flower-groups/{flowerGroup}', [AdminFlowerGroupController::class, 'update'])->name('admin_flower_groups.update');
     });
 
     Route::middleware('role.access:admin')->group(function () {
@@ -207,5 +212,6 @@ Route::middleware(['auth', 'role.access:admin,manager,viewer'])->prefix('admin')
         Route::delete('products/{product}', [ProductController::class, 'destroy'])->name('products.destroy');
         Route::delete('/plants/{plant}', [AdminPlantController::class, 'destroy'])->name('admin_plants.destroy');
         Route::delete('/flowers/{flower}', [AdminFlowerController::class, 'destroy'])->name('admin_flowers.destroy');
+        Route::delete('/flower-groups/{flowerGroup}', [AdminFlowerGroupController::class, 'destroy'])->name('admin_flower_groups.destroy');
     });
 });

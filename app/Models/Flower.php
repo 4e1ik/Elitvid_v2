@@ -10,6 +10,7 @@ class Flower extends Model
     protected $fillable = [
         'product_id',
         'size',
+        'flower_group_id',
     ];
 
     /**
@@ -18,5 +19,13 @@ class Flower extends Model
     public function product(): BelongsTo
     {
         return $this->belongsTo(Product::class);
+    }
+
+    /**
+     * @return BelongsTo<FlowerGroup, $this>
+     */
+    public function group(): BelongsTo
+    {
+        return $this->belongsTo(FlowerGroup::class, 'flower_group_id');
     }
 }

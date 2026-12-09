@@ -2,7 +2,7 @@
 
 namespace App\Services;
 
-use App\Models\Product;
+use App\Models\FlowerGroup;
 use App\Repositories\FlowerRepository;
 use Illuminate\Contracts\Pagination\LengthAwarePaginator;
 
@@ -14,15 +14,17 @@ class FlowerService
     ) {}
 
     /**
-     * Страница списка «Цветы»: 10 включённых цветов, у каждого готовый флаг in_cart для кнопки.
+     * Страница списка «Цветы»: 10 групп, у каждого вида готовый флаг in_cart для кнопки.
      *
-     * @return LengthAwarePaginator<int, Product>
+     * @return LengthAwarePaginator<int, FlowerGroup>
      */
     public function page(): LengthAwarePaginator
     {
-        $page = $this->flowers->activePage(10);
-        foreach ($page->items() as $product) {
-            $product->setAttribute('in_cart', $this->cartService->has($product->id));
+        $page = $this->flowers->activeGroupsPage(10);
+        foreach ($page->items() as $group) {
+            foreach ($group->flowers as $flower) {
+                $flower->product->setAttribute('in_cart', $this->cartService->has($flower->product->id));
+            }
         }
 
         return $page;
