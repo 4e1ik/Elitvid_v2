@@ -8,7 +8,12 @@ class PageContentRepository
 {
     public function getAllPages()
     {
-        return PageContent::with('gallery')->get();
+        // порядок как в config/pages.php, неизвестные ключи — в конце (спека 040)
+        $order = array_flip(array_keys(config('pages', [])));
+
+        return PageContent::with('gallery')->get()
+            ->sortBy(fn (PageContent $page) => $order[$page->page] ?? PHP_INT_MAX)
+            ->values();
 
     }
 

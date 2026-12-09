@@ -10,8 +10,7 @@
 
                     <ul class="nav navbar-nav" style="margin-top: 15px;">
                         <li><a href="{{ route('admin_blog') }}"><span class="fa fa-file-text"></span> Блог</a></li>
-                        <li><a href="{{ route('admin_page_contents.index') }}"><span class="fa fa-file-text-o"></span> Контент страниц</a></li>
-                        <li><a href="{{ route('static_pages.index') }}"><span class="fa fa-files-o"></span> Статические страницы</a></li>
+                        <li><a href="{{ route('admin_page_contents.index') }}"><span class="fa fa-file-text-o"></span> Страницы</a></li>
                     </ul>
                 </div>
             </div>
@@ -63,12 +62,12 @@
                         </div>
                     </div>
                     <div class="col-md-12 padding-0" style="margin-top: 20px;">
-                        <div class="col-md-6">
+                        <div class="col-md-12">
                             <a href="{{ route('admin_page_contents.index') }}" style="text-decoration: none; color: inherit;">
                                 <div class="panel box-v1" style="cursor: pointer; transition: transform 0.2s;" onmouseover="this.style.transform='scale(1.02)'" onmouseout="this.style.transform='scale(1)'">
                                     <div class="panel-heading bg-white border-none">
                                         <div class="col-md-6 col-sm-6 col-xs-6 text-left padding-0">
-                                            <h4 class="text-left">Страницы (контент)</h4>
+                                            <h4 class="text-left">Страницы</h4>
                                         </div>
                                         <div class="col-md-6 col-sm-6 col-xs-6 text-right">
                                             <h4>
@@ -77,29 +76,8 @@
                                         </div>
                                     </div>
                                     <div class="panel-body text-center">
-                                        <h1>{{ $stats['page_contents'] }}</h1>
-                                        <p>Статические страницы, которые нельзя создать</p>
-                                    <hr/>
-                                </div>
-                            </div>
-                            </a>
-                        </div>
-                        <div class="col-md-6">
-                            <a href="{{ route('static_pages.index') }}" style="text-decoration: none; color: inherit;">
-                                <div class="panel box-v1" style="cursor: pointer; transition: transform 0.2s;" onmouseover="this.style.transform='scale(1.02)'" onmouseout="this.style.transform='scale(1)'">
-                                    <div class="panel-heading bg-white border-none">
-                                        <div class="col-md-6 col-sm-6 col-xs-6 text-left padding-0">
-                                            <h4 class="text-left">Статические страницы</h4>
-                                        </div>
-                                        <div class="col-md-6 col-sm-6 col-xs-6 text-right">
-                                            <h4>
-                                                <span class="icon-folder icons icon text-right"></span>
-                                            </h4>
-                                        </div>
-                                    </div>
-                                    <div class="panel-body text-center">
-                                        <h1>{{ $stats['static_pages'] }}</h1>
-                                        <p>Статические страницы, которые можно создать</p>
+                                        <h1>{{ $stats['page_contents'] + $stats['static_pages'] }}</h1>
+                                        <p>Страницы сайта и созданные в админке</p>
                                         <hr/>
                                     </div>
                                 </div>

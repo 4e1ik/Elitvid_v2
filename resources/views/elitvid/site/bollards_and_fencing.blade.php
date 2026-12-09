@@ -9,8 +9,8 @@
         <section class="main decor-bleed">
             <div class="description">
                 <div class="description-text">
-                    <h1>{!! $staticPage->title ?? 'Болларды <br> и ограждения <br> из камня' !!}</h1>
-                    <p>{!! $staticPage->description ?? 'Обладают противотаранными свойствами поэтому идеально подходят для защиты зданий и площадей. Есть возможность нанести орнамент или логотип на ваше изделие. А также же разместить металлическую вставку.' !!}</p>
+                    <h1>{!! $pageContent?->title ?: ($staticPage->title ?? 'Болларды <br> и ограждения <br> из камня') !!}</h1>
+                    <p>{!! $pageContent?->subtitle ?: $staticPage->description ?? 'Обладают противотаранными свойствами поэтому идеально подходят для защиты зданий и площадей. Есть возможность нанести орнамент или логотип на ваше изделие. А также же разместить металлическую вставку.' !!}</p>
                 </div>
                 <div class="submit-application">
                     <button class="submit-application--button open_popup_application">
@@ -21,7 +21,7 @@
             </div>
             <div class="stages">
                 <div class="image">
-                    <img src="{{asset($staticPage->main_image ?? '/elitvid_assets/newDesign/newDesign/imgs/bollards/main_bollards.webp')}}" alt="{{$staticPage->alt_image ?? ($static_images_arr['/elitvid_assets/newDesign/newDesign/imgs/bollards/main_bollards.webp'] ?? 'Болларды и ограждения')}}"
+                    <img src="{{ $pageContent?->mainImage()?->url() ?? asset($staticPage->main_image ?? '/elitvid_assets/newDesign/newDesign/imgs/bollards/main_bollards.webp') }}" alt="{{ $pageContent?->mainImage()?->description_image ?? $staticPage->alt_image ?? ($static_images_arr['/elitvid_assets/newDesign/newDesign/imgs/bollards/main_bollards.webp'] ?? 'Болларды и ограждения')}}"
                          class="main-page-up" loading="lazy">
                     <div class="image-gradient-overlay"></div>
                 </div>

@@ -13,11 +13,11 @@
 @section('content')
     <main>
         @include('includes.elitvid.popup_application')
-        <section class="rd-hero rd-hero--crumbs rd-hero--flowers">
+        <section class="rd-hero rd-hero--crumbs rd-hero--flowers" @if ($heroPhoto = $pageContent?->mainImage()?->url()) style="--rd-hero-photo: url('{{ $heroPhoto }}')"@endif>
             <div class="rd-wrap">
                 <x-elitvid.breadcrumbs />
-                <h1>Цветы</h1>
-                <p>Доверьте нам свои идеи, и мы поможем Вам воплотить их в жизнь. Свяжитесь с нами сегодня и начните реализацию своего проекта!</p>
+                <h1>{!! $pageContent?->title ?: 'Цветы' !!}</h1>
+                <p>{!! $pageContent?->subtitle ?: 'Доверьте нам свои идеи, и мы поможем Вам воплотить их в жизнь. Свяжитесь с нами сегодня и начните реализацию своего проекта!' !!}</p>
                 <div class="rd-hero__photo" role="img" aria-label="Букет цветов"></div>
                 {{-- «Скачать каталог» — когда появится PDF каталога цветов (open-questions.md) --}}
                 <button class="rd-btn rd-btn--accent open_popup_application" type="button">Оставить заявку</button>

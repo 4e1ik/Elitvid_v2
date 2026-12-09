@@ -2,10 +2,13 @@
 
 namespace App\Models;
 
+use App\Models\Concerns\HasPageImages;
 use Illuminate\Database\Eloquent\Model;
 
 class StaticPage extends Model
 {
+    use HasPageImages;
+
     protected $table = 'static_pages';
 
     protected $fillable = [
@@ -30,13 +33,4 @@ class StaticPage extends Model
     {
         return $this->morphOne(Gallery::class, 'galleriable');
     }
-
-    /**
-     * Прямая связь с изображениями (main_image, menu_image)
-     */
-    public function images()
-    {
-        return $this->morphMany(Image::class, 'imageable');
-    }
 }
-

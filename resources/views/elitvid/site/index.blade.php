@@ -6,10 +6,10 @@
 @section('content')
     <main>
         @include('includes.elitvid.popup_application')
-        <section class="rd-hero">
+        <section class="rd-hero" @if ($heroPhoto = $pageContent?->mainImage()?->url()) style="--rd-hero-photo: url('{{ $heroPhoto }}')"@endif>
             <div class="rd-wrap">
-                <h1>Изделия из<br class="rd-br-wide"> полистоуна<br class="rd-br-wide"> от производителя</h1>
-                <p>Наш опыт и знания позволяют нам реализовать самые сложные и оригинальные задачи по Вашим размерам, эскизам и чертежам.</p>
+                <h1>{!! $pageContent?->title ?: 'Изделия из<br class="rd-br-wide"> полистоуна<br class="rd-br-wide"> от производителя' !!}</h1>
+                <p>{!! $pageContent?->subtitle ?: 'Наш опыт и знания позволяют нам реализовать самые сложные и оригинальные задачи по Вашим размерам, эскизам и чертежам.' !!}</p>
                 <div class="rd-hero__photo" role="img" aria-label="Ротонда из полистоуна"></div>
                 <p class="rd-stages"><span>Проектирование</span><i aria-hidden="true"></i><span>Монтаж</span><i aria-hidden="true"></i><span>Производство</span></p>
                 <button class="rd-btn rd-btn--accent open_popup_application" type="button">Оставить заявку</button>

@@ -2,15 +2,19 @@
 
 namespace App\Models;
 
+use App\Models\Concerns\HasPageImages;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 
 class PageContent extends Model
 {
-    use HasFactory;
+    use HasFactory, HasPageImages;
 
     protected $fillable = [
         'page',
+        'title',
+        'subtitle',
+        'menu_name',
         'meta_title',
         'meta_description',
         'category_description',

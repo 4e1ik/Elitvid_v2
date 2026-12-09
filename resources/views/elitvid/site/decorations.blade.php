@@ -9,8 +9,8 @@
         <section class="main decor-bleed">
             <div class="description">
                 <div class="description-text">
-                    <h1>декоративные <br>элементы</h1>
-                    <p>Изготовим изделие любой сложности с арнаментом, логотипом, металлической вставкой по Вашему эскизу или чертежу!</p>
+                    <h1>{!! $pageContent?->title ?: 'декоративные <br>элементы' !!}</h1>
+                    <p>{!! $pageContent?->subtitle ?: 'Изготовим изделие любой сложности с арнаментом, логотипом, металлической вставкой по Вашему эскизу или чертежу!' !!}</p>
                 </div>
                 <div class="submit-application">
                     <button class="submit-application--button open_popup_application">
@@ -20,7 +20,7 @@
             </div>
             <div class="stages">
                 <div class="image">
-                    <img src="{{asset('/elitvid_assets/newDesign/newDesign/imgs/decorations.webp')}}" alt="{{$static_images_arr['/elitvid_assets/newDesign/newDesign/imgs/decorations.webp'] ?? ''}}"
+                    <img src="{{ $pageContent?->mainImage()?->url() ?? asset('/elitvid_assets/newDesign/newDesign/imgs/decorations.webp') }}" alt="{{ $pageContent?->mainImage()?->description_image ?? ($static_images_arr['/elitvid_assets/newDesign/newDesign/imgs/decorations.webp'] ?? '') }}"
                          class="main-page-up" loading="lazy">
                 </div>
                 <div class="submit-application submit-application--mobile">

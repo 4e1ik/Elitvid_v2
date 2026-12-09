@@ -29,7 +29,7 @@
 | Сервисы и репозитории | `app/Services`, `app/Repositories` | корзина в сессии, заказы, выборки урн |
 | Роли | `app/Enums/UserRole.php`, `app/Http/Middleware/RoleAccessMiddleware.php`, `DenyRolesMiddleware.php` | кто входит и кто может писать |
 | Фиксированные страницы | `config/pages.php` | ключи страниц, которые не создаются как запись админки |
-| Модели | `app/Models` | товары (`products.article` — необязательный артикул), скамейки, кашпо, урны, растения (`plants`: L/W/H у `product_type = plant`), цветы (`flowers`: `size` у `product_type = flower`, группа `flower_groups` через `flower_group_id`), заказы (`order_items.article`), блог, письма, страницы |
+| Модели | `app/Models` | товары (`products.article` — необязательный артикул), скамейки, кашпо, урны, растения (`plants`: L/W/H у `product_type = plant`), цветы (`flowers`: `size` у `product_type = flower`, группа `flower_groups` через `flower_group_id`), заказы (`order_items.article`), блог, письма, страницы (`page_contents.title/subtitle/menu_name`; главная картинка и картинка меню — `images` с флагами `main_image`/`menu_image` у `PageContent` и `StaticPage`) |
 
 ## Документы
 

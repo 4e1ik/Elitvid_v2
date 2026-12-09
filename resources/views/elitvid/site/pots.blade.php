@@ -6,11 +6,11 @@
 @section('content')
     <main>
         @include('includes.elitvid.popup_application')
-        <section class="rd-hero rd-hero--catalog rd-hero--pots rd-hero--crumbs">
+        <section class="rd-hero rd-hero--catalog rd-hero--pots rd-hero--crumbs" @if ($heroPhoto = $pageContent?->mainImage()?->url()) style="--rd-hero-photo: url('{{ $heroPhoto }}')"@endif>
             <div class="rd-wrap">
                 <x-elitvid.breadcrumbs />
-                <h1>Вазоны и кашпо</h1>
-                <p>Работаем по индивидуальным размерам, эскизам и чертежам, а также предоставляем Каталог готовых изделий</p>
+                <h1>{!! $pageContent?->title ?: 'Вазоны и кашпо' !!}</h1>
+                <p>{!! $pageContent?->subtitle ?: 'Работаем по индивидуальным размерам, эскизам и чертежам, а также предоставляем Каталог готовых изделий' !!}</p>
                 <div class="rd-hero__photo" role="img" aria-label="Кашпо и скамьи из полистоуна с подсветкой"></div>
                 <div class="rd-hero__actions">
                     <button class="rd-btn rd-btn--accent open_popup_application" type="button">Оставить заявку</button>

@@ -171,8 +171,7 @@
                         <li><a href="{{route('admin_static_images', ['page' => 'square_rectangular_pots'])}}">Квадратные и прямоугольные кашпо</a></li>
                     </ul>
                 </li>
-                <li><a href="{{route('admin_page_contents.index')}}"><span class="fa fa-file-text-o"></span>Контент страниц</a></li>
-                <li><a href="{{route('static_pages.index')}}"><span class="fa fa-file-text"></span>Статические страницы</a></li>
+                <li><a href="{{route('admin_page_contents.index')}}"><span class="fa fa-file-text-o"></span>Страницы</a></li>
                 <li><a href="{{route('admin_blog')}}"><span class="fa fa-newspaper-o"></span>Блог</a></li>
                 <li><a href="{{route('admin_mails.index')}}"><span class="fa fa-envelope-o"></span> Письма</a></li>
                 <li><a href="{{route('admin_orders.index')}}"><span class="fa fa-shopping-cart"></span> Заказы</a></li>
@@ -739,8 +738,7 @@
                         <li><a href="{{route('admin_static_images', ['page' => 'square_rectangular_pots'])}}">Квадратные и прямоугольные кашпо</a></li>
                     </ul>
                 </li>
-                <li><a href="{{route('admin_page_contents.index')}}"><span class="fa fa-file-text-o"></span>Контент страниц</a></li>
-                <li><a href="{{route('static_pages.index')}}"><span class="fa fa-file-text"></span>Статические страницы</a></li>
+                <li><a href="{{route('admin_page_contents.index')}}"><span class="fa fa-file-text-o"></span>Страницы</a></li>
                 <li><a href="{{route('admin_blog')}}"><span class="fa fa-newspaper-o"></span>Блог</a></li>
                 <li><a href="{{route('admin_mails.index')}}"><span class="fa fa-envelope-o"></span> Письма</a></li>
                 <li><a href="{{route('admin_orders.index')}}"><span class="fa fa-shopping-cart"></span> Заказы</a></li>

@@ -2,6 +2,7 @@
 
 namespace App\Services\Admin;
 
+use App\DTO\PageContentData;
 use App\Models\Gallery;
 use App\Models\PageContent;
 use App\Services\ImageService;
@@ -11,15 +12,22 @@ class PageContentService
 {
     public function __construct(
         public ImageService $imageService
-    ){}
+    ) {}
 
-    public function update(array $data, PageContent $pageContent)
+    public function update(PageContentData $data, PageContent $pageContent)
     {
         return DB::transaction(function () use ($data, $pageContent) {
-//            dd();
-            $pageContent->update($data);
+            $pageContent->update([
+                'meta_title' => $data->metaTitle,
+                'meta_description' => $data->metaDescription,
+                'category_description' => $data->categoryDescription,
+                'title' => $data->title,
+                'subtitle' => $data->subtitle,
+                'menu_name' => $data->menuName,
+            ]);
+
             $gallery = $pageContent->gallery;
-            if (!$gallery) {
+            if (! $gallery) {
                 $gallery = Gallery::create([
                     'type' => $pageContent->page,
                     'galleriable_id' => $pageContent->id,
@@ -27,16 +35,23 @@ class PageContentService
                     'active' => 1,
                 ]);
             } else {
-                if (!isset($data['active'])) $data['active'] = 0;
-                $gallery->update($data);
+                $gallery->update(['active' => $data->galleryActive]);
             }
 
-            if (isset($data['gallery_images'], $data)) {
+            if ($data->galleryImages) {
                 $this->imageService->save(
-                    images: $data['gallery_images'], model: $gallery,
+                    images: $data->galleryImages, model: $gallery,
                     // форма шлёт строки, ImageService ждёт ['description_image' => ...] на каждое фото
-                    imageData: array_map(fn ($d) => ['description_image' => $d], $data['gallery_descriptions'] ?? [])
+                    imageData: array_map(fn ($d) => ['description_image' => $d], $data->galleryDescriptions)
                 );
+            }
+
+            if ($data->mainImage) {
+                $this->imageService->replaceFlagged($pageContent, $data->mainImage, 'main_image', $data->mainImageDescription);
+            }
+
+            if ($data->menuImage) {
+                $this->imageService->replaceFlagged($pageContent, $data->menuImage, 'menu_image', $data->menuImageDescription);
             }
         });
     }
