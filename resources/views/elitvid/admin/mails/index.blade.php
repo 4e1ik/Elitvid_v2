@@ -120,7 +120,8 @@
         .mail-toggle-details[aria-expanded="true"] .fa-chevron-down { transform: rotate(180deg); }
     </style>
     <script>
-        $(function () {
+        // jQuery и Bootstrap подключаются в конце каркаса админки — ждём DOMContentLoaded (спека 042)
+        document.addEventListener('DOMContentLoaded', function () {
             $('.mail-details-collapse').on('show.bs.collapse', function () {
                 var id = $(this).attr('id');
                 $('button[data-target="#' + id + '"]').html('<span class="fa fa-chevron-down"></span> Свернуть');
