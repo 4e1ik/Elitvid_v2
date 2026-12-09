@@ -2,14 +2,16 @@
 
 namespace Tests\Feature;
 
+use App\Mail\OrderMail;
 use App\Models\Order;
 use App\Models\Product;
 use App\Models\User;
+use App\Services\CartService;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Carbon;
 use Illuminate\Support\Facades\Http;
 use Illuminate\Support\Facades\Mail;
-use App\Mail\OrderMail;
+use Illuminate\Testing\TestResponse;
 use Tests\TestCase;
 
 class CartOrderTest extends TestCase
@@ -35,6 +37,7 @@ class CartOrderTest extends TestCase
                 'name_corp' => 'Проверка',
                 'textarea' => 'Два товара',
                 'g-recaptcha-response' => 'token',
+                'consent' => '1',
             ])
             ->assertRedirect(route('cart.show'));
 
@@ -77,6 +80,7 @@ class CartOrderTest extends TestCase
         $this->assertStringContainsString('CUBE; KOLONNA', $csv->getContent());
         $this->assertStringContainsString('Дата;Имя;Почта;Телефон;Организация;Комментарий;Товары', $csv->getContent());
     }
+
     public function test_removing_from_product_page_returns_to_it_and_empties_the_line(): void
     {
         $cube = Product::create(['name' => 'CUBE', 'slug' => 'cube', 'product_type' => 'pot', 'active' => true]);
@@ -88,7 +92,7 @@ class CartOrderTest extends TestCase
             ->assertRedirect($productPage)
             ->assertSessionHas('cart', []);
 
-        $this->assertFalse(app(\App\Services\CartService::class)->has($cube->id));
+        $this->assertFalse(app(CartService::class)->has($cube->id));
     }
 
     public function test_removing_on_cart_page_stays_on_cart_page(): void
@@ -110,10 +114,10 @@ class CartOrderTest extends TestCase
         $this->post(route('cart.add'), ['product_id' => $cube->id])
             ->assertSessionHas('cart', [$cube->id => 1]);
 
-        $this->assertTrue(app(\App\Services\CartService::class)->has($cube->id));
+        $this->assertTrue(app(CartService::class)->has($cube->id));
     }
 
-    private function placeOrder(): \Illuminate\Testing\TestResponse
+    private function placeOrder(): TestResponse
     {
         Http::fake([
             'https://www.google.com/recaptcha/api/siteverify' => Http::response(['success' => true]),
@@ -128,6 +132,7 @@ class CartOrderTest extends TestCase
                 'phone' => '291112233',
                 'country' => '🇧🇾 +375',
                 'g-recaptcha-response' => 'token',
+                'consent' => '1',
             ]);
     }
 

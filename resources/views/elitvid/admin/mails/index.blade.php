@@ -85,7 +85,7 @@
                                                                         <p><strong>Организация:</strong> {{ $mail->corporation_name ?: '—' }}</p>
                                                                         @if($mail->file)
                                                                             <p><strong>Файл:</strong>
-                                                                                <a href="{{ \Illuminate\Support\Facades\Storage::disk('public')->url($mail->file) }}" rel="noopener noreferrer" target="_blank">
+                                                                                <a href="{{ route('admin_mails.file', $mail) }}">
                                                                                     {{ basename($mail->file) }} <span class="fa fa-external-link"></span>
                                                                                 </a>
                                                                             </p>

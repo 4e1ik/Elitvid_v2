@@ -116,10 +116,11 @@
 | Часть | Где |
 |---|---|
 | Приём формы | `POST /send_mail`, `app/Http/Controllers/MailController.php` |
-| Проверка полей | `app/Http/Requests/MailRequest.php` |
 | Список в админке | `app/Http/Controllers/Admin/MailController.php` |
 | Запись | `app/Models/Mail.php` |
-| Файл вложения | `app/Http/Controllers/MailAttachmentController.php` |
+| Проверка полей | `app/Http/Requests/MailRequest.php` (`consent` обязателен, спека 041) |
+| Файл вложения | закрытый диск `local`, `files/<random40>/<имя>`; выдача `GET /admin/mails/{mail}/file` → `Admin\MailController@file` → `app/Services/MailAttachmentDownloader.php` (admin, manager) |
+| Перенос старых файлов | `php artisan mails:secure-files`, `app/Console/Commands/SecureMailFiles.php` |
 
 ## Корзина и заказы
 
@@ -139,7 +140,7 @@
 
 | Часть | Где |
 |---|---|
-| Вход | `GET|POST /login`, `app/Http/Controllers/Admin/Auth/LoginController.php` |
+| Вход | `GET|POST /login`, `app/Http/Controllers/Admin/Auth/LoginController.php` → `app/Http/Requests/Auth/LoginRequest.php` (5 попыток на e-mail+IP, тексты `lang/ru/auth.php`) |
 | Сводка | `app/Http/Controllers/Admin/AdminController.php` |
 | Пользователи | `app/Http/Controllers/Admin/UserController.php` |
 | Меню | `resources/views/layouts/elitvid/admin/admin.blade.php` |

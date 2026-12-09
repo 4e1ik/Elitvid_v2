@@ -98,6 +98,17 @@
                             @enderror
                         </div>
                     </div>
+                    <div class="popup__input rd-consent">
+                        <label for="application-consent">
+                            <input id="application-consent" type="checkbox" name="consent" value="1">
+                            <span>Я согласен(на) на обработку персональных данных в соответствии с <a href="{{ route('static_page', ['slug' => config('legal.privacy')]) }}" target="_blank">Политикой обработки персональных данных</a></span>
+                        </label>
+                        <div class="form_error">
+                            @error('consent')
+                                <div class="text-danger">{{ $message }}</div>
+                            @enderror
+                        </div>
+                    </div>
                     <input type="hidden" name="g-recaptcha-response" id="g-recaptcha-response">
                     <div style="position: absolute; margin:0; color: #c94a4a;" class="form_error">
                         @error('g-recaptcha-response')
@@ -109,8 +120,6 @@
                     <div class="submit__button">
                         <button class="form__form-button" type="button" onclick="onClick(event)">Заказать</button>
 {{--                        <button type="submit">Оставить заявку</button>--}}
-                        <p>Отправляя заявку, вы даете согласие на обработку своих персональных данных в соответствии
-                            с Политикой конфиденциальности.</p>
                     </div>
                 </div>
             </div>

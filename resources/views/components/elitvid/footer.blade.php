@@ -30,6 +30,11 @@
             </div>
         </div>
     </div>
+    <div class="rd-footer__legal">
+        <a href="{{ route('static_page', ['slug' => config('legal.privacy')]) }}">Политика обработки персональных данных</a>
+        <a href="{{ route('static_page', ['slug' => config('legal.cookies')]) }}">Политика использования cookie</a>
+        <button type="button" data-cookie-settings>Настройки cookie</button>
+    </div>
     <div class="rd-footer__mobile">
         <div class="rd-footer__pitch">
             <img src="{{ asset('/elitvid_assets/newDesign/newDesign/imgs/logo/logo-big.svg') }}" alt="Элитвид" width="72" height="64">
@@ -68,6 +73,11 @@
                     <img src="{{ asset('/elitvid_assets/redesign/images/social-fb.svg') }}" alt="Facebook" width="24" height="24">
                 </div>
             </div>
+        </div>
+        <div class="rd-footer__legal">
+            <a href="{{ route('static_page', ['slug' => config('legal.privacy')]) }}">Политика обработки персональных данных</a>
+            <a href="{{ route('static_page', ['slug' => config('legal.cookies')]) }}">Политика использования cookie</a>
+            <button type="button" data-cookie-settings>Настройки cookie</button>
         </div>
     </div>
 </footer>

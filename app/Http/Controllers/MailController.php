@@ -6,10 +6,10 @@ use App\Helpers\WebResponse;
 use App\Http\Requests\MailRequest;
 use App\Mail\FeedbackMail;
 use App\Models\Mail as ModelMail;
-use App\Repositories\Admin\MailRepository;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Mail;
 use Illuminate\Support\Facades\Storage;
+use Illuminate\Support\Str;
 
 class MailController extends Controller
 {
@@ -21,7 +21,8 @@ class MailController extends Controller
 
             if ($mailRequest->hasFile('file')) {
                 $name = $mailRequest->file('file')->getClientOriginalName();
-                $path = Storage::disk('public')->putFileAs('files', $mailRequest->file('file'), $name);
+                // закрытый диск и случайная папка: адрес не угадать, исходное имя остаётся (спека 041)
+                $path = Storage::disk('local')->putFileAs('files/'.Str::random(40), $mailRequest->file('file'), $name);
                 $data['file'] = $path;
                 Mail::to($mail)->send(new FeedbackMail($data));
             } else {
@@ -29,7 +30,7 @@ class MailController extends Controller
             }
 
             DB::transaction(function () use ($data) {
-                ModelMail::create( [
+                ModelMail::create([
                     'name' => $data['name'],
                     'email' => $data['email'],
                     'phone' => $data['country'].$data['phone'],
@@ -41,7 +42,7 @@ class MailController extends Controller
 
             return WebResponse::success(response()->json([
                 'success' => true,
-                'message' => 'Письмо успешно отправлено!'
+                'message' => 'Письмо успешно отправлено!',
             ]));
         } catch (\Exception $e) {
             return WebResponse::error($e, false);

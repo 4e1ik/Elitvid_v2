@@ -2,6 +2,7 @@
 
 namespace App\Http\Requests;
 
+use Illuminate\Contracts\Validation\ValidationRule;
 use Illuminate\Foundation\Http\FormRequest;
 use Illuminate\Support\Facades\Http;
 
@@ -18,7 +19,7 @@ class MailRequest extends FormRequest
     /**
      * Get the validation rules that apply to the request.
      *
-     * @return array<string, \Illuminate\Contracts\Validation\ValidationRule|array<mixed>|string>
+     * @return array<string, ValidationRule|array<mixed>|string>
      */
     public function rules(): array
     {
@@ -29,17 +30,18 @@ class MailRequest extends FormRequest
             'phone' => [
                 'required',
                 'string',
-                'regex:/^(29\d{7}|33\d{7}|44\d{7}|25\d{7}|9\d{9}|7\d{9})$/'
+                'regex:/^(29\d{7}|33\d{7}|44\d{7}|25\d{7}|9\d{9}|7\d{9})$/',
             ],
             'file' => 'file|max:512',
             'textarea' => 'max:100',
-            'g-recaptcha-response' => ['required', function (string $attribute, mixed $value, \Closure $fail){
-            $g_response = Http::asForm()->post("https://www.google.com/recaptcha/api/siteverify",[
-                'secret' => config('services.recaptcha.secret_key'),
-                'response' => $value,
-                'remoteip' => \request()->ip(),
-            ]);
-                if (!$g_response->json('success')){
+            'consent' => 'accepted',
+            'g-recaptcha-response' => ['required', function (string $attribute, mixed $value, \Closure $fail) {
+                $g_response = Http::asForm()->post('https://www.google.com/recaptcha/api/siteverify', [
+                    'secret' => config('services.recaptcha.secret_key'),
+                    'response' => $value,
+                    'remoteip' => \request()->ip(),
+                ]);
+                if (! $g_response->json('success')) {
                     $fail('Похоже, что вы - Робот!');
                 }
             }],
@@ -50,6 +52,7 @@ class MailRequest extends FormRequest
     {
         return [
             'phone.regex' => 'Неверный формат номера телефона.',
+            'consent.accepted' => 'Отметьте согласие на обработку персональных данных.',
         ];
     }
 

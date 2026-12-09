@@ -25,13 +25,14 @@ class PlaceOrderRequest extends FormRequest
                 'regex:/^(29\d{7}|33\d{7}|44\d{7}|25\d{7}|9\d{9}|7\d{9})$/',
             ],
             'textarea' => 'max:100',
+            'consent' => 'accepted',
             'g-recaptcha-response' => ['required', function (string $attribute, mixed $value, \Closure $fail) {
                 $g_response = Http::asForm()->post('https://www.google.com/recaptcha/api/siteverify', [
                     'secret' => config('services.recaptcha.secret_key'),
                     'response' => $value,
                     'remoteip' => request()->ip(),
                 ]);
-                if (!$g_response->json('success')) {
+                if (! $g_response->json('success')) {
                     $fail('Похоже, что вы - Робот!');
                 }
             }],
@@ -42,6 +43,7 @@ class PlaceOrderRequest extends FormRequest
     {
         return [
             'phone.regex' => 'Неверный формат номера телефона.',
+            'consent.accepted' => 'Отметьте согласие на обработку персональных данных.',
         ];
     }
 

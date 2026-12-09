@@ -2982,3 +2982,77 @@ form[data-cart-product][hidden] {
         background-image: var(--rd-hero-photo);
     }
 }
+
+/* Согласие на обработку ПД в формах заявки и заказа (спека 041) */
+.rd-form.popup .rd-consent {
+    grid-column: 1 / -1;
+    grid-row: 1; /* над файлом и кнопкой: согласие ставят до нажатия */
+}
+
+.rd-consent label {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    cursor: pointer;
+}
+
+.rd-form.popup .rd-consent input[type="checkbox"] {
+    flex: 0 0 20px;
+    width: 20px;
+    height: 20px;
+    margin: 0;
+    accent-color: var(--rd-accent);
+    cursor: pointer;
+}
+
+.rd-consent span {
+    color: var(--rd-muted);
+    font-size: 14px;
+    line-height: 1.4;
+    overflow-wrap: anywhere;
+}
+
+.rd-consent a,
+.cookie-consent__text a {
+    color: var(--rd-accent);
+    text-decoration: underline;
+}
+
+/* Ссылки на политики в подвале (спека 041): прямой потомок — десктоп, внутри __mobile — мобильный */
+.rd-footer__legal {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px 32px;
+}
+
+.rd-footer > .rd-footer__legal {
+    width: min(1180px, calc(100vw - 48px));
+    margin: 40px auto 0;
+}
+
+.rd-footer .rd-footer__legal a,
+.rd-footer .rd-footer__legal button {
+    color: var(--rd-muted);
+    line-height: 1.4;
+}
+
+.rd-footer__legal button {
+    padding: 0;
+    background: none;
+    border: 0;
+    font-family: "Montserrat-Regular", sans-serif;
+    font-size: 14px;
+    text-align: left;
+    text-decoration: underline;
+    cursor: pointer;
+}
+
+@media (max-width: 900px) {
+    .rd-footer > .rd-footer__legal {
+        display: none;
+    }
+
+    .rd-footer__mobile .rd-footer__legal {
+        flex-direction: column;
+    }
+}

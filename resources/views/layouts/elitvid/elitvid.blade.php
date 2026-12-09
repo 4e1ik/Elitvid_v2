@@ -17,7 +17,7 @@
     {{--    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css"/>--}}
     @stack('swiper')
     <link rel="stylesheet" href="{{asset('/elitvid_assets/newDesign/newDesign/style.css')}}?v=1.9">
-    <link rel="stylesheet" href="{{asset('/elitvid_assets/redesign/redesign.css')}}?v=3.39">
+    <link rel="stylesheet" href="{{asset('/elitvid_assets/redesign/redesign.css')}}?v=3.42">
 
     {{--<script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>--}}
     {{--<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>--}}
@@ -69,7 +69,7 @@
 <body class="@yield('body-class')">
 <div class="cookie-consent" role="region" aria-label="Согласие на cookies">
     <p class="cookie-consent__text">Мы используем cookies для аналитики посещений.
-        Они помогают нам делать сайт удобнее.</p>
+        Они помогают нам делать сайт удобнее. <a href="{{ route('static_page', ['slug' => config('legal.cookies')]) }}">Политика использования cookie</a></p>
     <div class="cookie-consent__buttons">
         <button class="rd-btn rd-btn--accent" type="button" data-consent="accepted">Принять</button>
         <button class="rd-btn cookie-consent__decline" type="button" data-consent="declined">Отказаться</button>
@@ -100,6 +100,12 @@
     {{--}--}}
     async function onClick(e) {
         e.preventDefault();
+        // без согласия данные в Google reCAPTCHA не уходят (спека 041)
+        if (!document.querySelector('#mail_form input[name="consent"]').checked) {
+            showErrors({consent: ['Отметьте согласие на обработку персональных данных.']});
+            return;
+        }
+        clearErrors();
         try {
             // Получаем токен reCAPTCHA
             const token = await new Promise((resolve, reject) => {
@@ -168,7 +174,7 @@
         // Показываем новые ошибки
         Object.entries(errors).forEach(([field, messages]) => {
             // Ищем input или textarea по имени
-            const inputOrTextarea = document.querySelector(`input[name="${field}"], textarea[name="${field}"]`);
+            const inputOrTextarea = document.querySelector(`#mail_form input[name="${field}"], #mail_form textarea[name="${field}"]`);
 
             if (inputOrTextarea) {
                 // Находим контейнер для ошибок
@@ -200,7 +206,7 @@
     }
 </script>
 <script>
-    // Сторонние скрипты — после загрузки страницы, аналитика — только после «Принять» (спека 027).
+    // Чат — после загрузки страницы, аналитика — только после «Принять» (спека 027), reCAPTCHA — только при отправке формы с согласием (спека 041).
     // Заглушки копят вызовы до загрузки; скрипты Метрики, GTM, gtag и чата сами разбирают эти очереди.
     window.ym = window.ym || function () {
         (ym.a = ym.a || []).push(arguments);
@@ -284,10 +290,13 @@
             banner.hidden = true;
             if (button.dataset.consent === 'accepted') loadAnalytics();
         });
+        // «Настройки cookie» в подвале снова показывают плашку; новый выбор — со следующей загрузки (спека 041)
+        document.addEventListener('click', function (event) {
+            if (event.target.closest('[data-cookie-settings]')) banner.hidden = false;
+        });
 
         function afterLoad() {
             load('https://s2.writer-cloud.com/chat/widgetloader/widget-loader.js?v=' + Math.round(new Date().getMinutes() / 5), 'mw');
-            load(RECAPTCHA);
             if (choice === 'accepted') loadAnalytics();
         }
 

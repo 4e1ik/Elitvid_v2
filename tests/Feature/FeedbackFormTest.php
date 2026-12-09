@@ -25,6 +25,7 @@ class FeedbackFormTest extends TestCase
             'name_corp' => 'Проверка',
             'textarea' => 'Нужны кашпо',
             'g-recaptcha-response' => 'token',
+            'consent' => '1',
         ], $override);
     }
 

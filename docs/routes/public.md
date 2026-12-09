@@ -40,5 +40,4 @@
 | `GET` | `/napravleniya/{slug}` | static_page | `StaticPagesController@index` | все |
 | `POST` | `/send_mail` | send_mail | `MailController@send` | все |
 | `GET` | `/sitemap.xml` | index | `SitemapController@index` — только HTML-страницы, без файлов (спека 035) | все |
-| `GET` | `/storage/files/{filename}` | mail_attachment.show | `MailAttachmentController@show` | все |
 | `GET` | `/thank_you` | thank-you | замыкание в `routes/` | все |

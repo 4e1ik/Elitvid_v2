@@ -21,11 +21,13 @@
                     </button>
                 </div>
             </div>
+            {{-- без главной картинки (страницы политик, спека 041) блок с картинкой не выводится --}}
+            @if ($mainImage = $pageContent->images()->where('main_image', true)->first())
             <div class="stages">
                 <div class="image">
                     <img
-                        src="{{asset('/storage/'.str_replace('public/','',$pageContent->images()->where('main_image', true)->first()->image) ?? '')}}"
-                        alt="{{$pageContent->images()->where('main_image', true)->first()?->description_image ?? 'Описание главной страницы статической страницы'}}"
+                        src="{{ asset('/storage/'.str_replace('public/', '', $mainImage->image)) }}"
+                        alt="{{ $mainImage->description_image ?? 'Описание главной страницы статической страницы' }}"
                         class="main-page-up" loading="lazy">
                     <div class="image-gradient-overlay"></div>
                 </div>
@@ -36,6 +38,7 @@
                     </button>
                 </div>
             </div>
+            @endif
         </section>
         @if($pageContent->content)
             <section class="description description-products">

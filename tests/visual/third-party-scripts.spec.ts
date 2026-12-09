@@ -1,6 +1,7 @@
 import { test, expect, type Page, type Route } from '@playwright/test';
 
-// Сторонние скрипты — после загрузки страницы, аналитика — только после «Принять» (спека 027).
+// Чат — после загрузки страницы, аналитика — только после «Принять» (спека 027),
+// reCAPTCHA — только при отправке формы с отмеченным согласием (спека 041).
 // Сторонние запросы перехватываются и отдаются заглушкой: интернет не нужен, письмо не уходит.
 const ANALYTICS = /mc\.yandex\.ru|googletagmanager\.com/;
 const CHAT = /writer-cloud\.com/;
@@ -28,13 +29,13 @@ const beforeLoad = (page: Page) => page.evaluate(() => {
     .map((r) => r.name);
 });
 
-test('без выбора: чат и reCAPTCHA после загрузки, аналитики нет, плашка видна', async ({ page }) => {
+test('без выбора: чат после загрузки, reCAPTCHA и аналитики нет, плашка видна', async ({ page }) => {
   const requested = await stubThirdParty(page);
   await page.goto('/');
   await page.waitForLoadState('networkidle');
   expect(await beforeLoad(page)).toEqual([]);
   expect(requested.some((u) => CHAT.test(u))).toBe(true);
-  expect(requested.some((u) => RECAPTCHA.test(u))).toBe(true);
+  expect(requested.filter((u) => RECAPTCHA.test(u))).toEqual([]);
   expect(requested.filter((u) => ANALYTICS.test(u))).toEqual([]);
   const banner = page.locator('.cookie-consent');
   await expect(banner).toBeVisible();
@@ -79,9 +80,39 @@ test('заявка до загрузки reCAPTCHA: скрипт догружа�
   });
   await page.goto('/');
   await page.locator('.open_popup_application:visible').first().click();
+  await page.locator('#application-consent').check();
   await page.locator('#mail_form .form__form-button').click();
   expect(await page.evaluate(() => (window as any).__executed)).toBeUndefined();
   release();
   await expect.poll(() => sent).toContain('stub-token');
   expect(await page.evaluate(() => (window as any).__executed)).toBe(1);
+});
+
+test('заявка без согласия: ошибка у галочки, reCAPTCHA не грузится, заявка не уходит', async ({ page }) => {
+  const requested = await stubThirdParty(page);
+  let sent = false;
+  await page.route('**/send_mail', async (route) => { sent = true; await route.abort(); });
+  await page.goto('/');
+  await page.waitForLoadState('networkidle');
+  await page.locator('.open_popup_application:visible').first().click();
+  await page.locator('#mail_form .form__form-button').click();
+  await expect(page.locator('#mail_form .rd-consent .form_error')).toHaveText('Отметьте согласие на обработку персональных данных.');
+  expect(requested.filter((u) => RECAPTCHA.test(u))).toEqual([]);
+  expect(sent).toBe(false);
+});
+
+test('«Настройки cookie»: после «Принять» можно отказаться, аналитики нет после перезагрузки', async ({ page }) => {
+  const requested = await stubThirdParty(page);
+  await page.goto('/');
+  await page.getByRole('button', { name: 'Принять' }).click();
+  await expect(page.locator('.cookie-consent')).toBeHidden();
+  await page.locator('[data-cookie-settings]:visible').first().click();
+  await expect(page.locator('.cookie-consent')).toBeVisible();
+  await page.getByRole('button', { name: 'Отказаться' }).click();
+  await expect(page.locator('.cookie-consent')).toBeHidden();
+  requested.length = 0;
+  await page.reload();
+  await page.waitForLoadState('networkidle');
+  await expect(page.locator('.cookie-consent')).toBeHidden();
+  expect(requested.filter((u) => ANALYTICS.test(u))).toEqual([]);
 });

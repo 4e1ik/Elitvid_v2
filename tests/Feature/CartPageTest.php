@@ -122,6 +122,7 @@ class CartPageTest extends TestCase
                 'phone' => '291112233',
                 'country' => '🇧🇾 +375',
                 'g-recaptcha-response' => 'token',
+                'consent' => '1',
             ])
             ->assertRedirect(route('cart.show'));
 
