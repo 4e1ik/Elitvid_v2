@@ -40,14 +40,14 @@ description: "Tasks for 041-personal-data-99z"
 **Цель**: одна неотмеченная галочка в форме заявки и корзине; без неё сервер отклоняет, reCAPTCHA не грузится.
 **Независимая проверка**: «Отправить» без галочки → ошибка, нет запросов к recaptcha и `/send_mail`.
 
-- [ ] T012 [P] [US2] Тест `tests/Feature/ConsentTest.php`: (а) `/send_mail` без `consent` → 422, `errors.consent` = «Отметьте согласие на обработку персональных данных.», письма нет, записи `mails` нет; (б) `consent=0` → то же; (в) `consent=1` → 200; (г) `/cart/order` без `consent` → редирект назад с ошибкой `consent`, заказа нет; с `consent=1` → «Заявка принята»; (д) главная и корзина содержат `name="consent"` без `checked` и ссылку на `route('static_page', ['slug' => config('legal.privacy')])`; (е) HTML главной не содержит `recaptcha/api.js` в `afterLoad` (строка `load(RECAPTCHA)` встречается только внутри `recaptchaReady`)
-- [ ] T013 [US2] Обновить `tests/Feature/FeedbackFormTest.php` и `tests/Feature/CartOrderTest.php`: в валидные данные добавить `'consent' => '1'` (причина: новое обязательное поле спеки 041)
-- [ ] T014 [P] [US2] `app/Http/Requests/MailRequest.php` и `app/Http/Requests/PlaceOrderRequest.php`: правило `'consent' => 'accepted'`, сообщение `consent.accepted` = «Отметьте согласие на обработку персональных данных.»
-- [ ] T015 [US2] `resources/views/includes/elitvid/popup_application.blade.php`: вместо абзаца «Отправляя заявку…» — `<label><input type="checkbox" name="consent" value="1"> Я согласен(на) на обработку персональных данных в соответствии с <a href="{{ route('static_page', ['slug' => config('legal.privacy')]) }}" target="_blank">Политикой обработки персональных данных</a></label>` и блок `.form_error` для `consent`
-- [ ] T016 [US2] `resources/views/elitvid/site/cart.blade.php`: та же галочка и `@error('consent')`; в `submitOrder()` — если галочка снята, показать ошибку у неё и выйти до `recaptchaReady()`
-- [ ] T017 [US2] `resources/views/layouts/elitvid/elitvid.blade.php`: в `onClick()` — проверка галочки до `recaptchaReady()` с той же ошибкой через `showErrors({consent: [...]})`; в `afterLoad()` удалить `load(RECAPTCHA)` (research R5)
-- [ ] T018 [P] [US2] `public/elitvid_assets/redesign/redesign.css`: стиль строки галочки в `.rd-form` и в корзине (чекбокс ≥ 20 px, текст переносится, без горизонтальной прокрутки на 320 px)
-- [ ] T019 [US2] Прогнать `ConsentTest`, `FeedbackFormTest`, `CartOrderTest` — зелёные
+- [X] T012 [P] [US2] Тест `tests/Feature/ConsentTest.php`: (а) `/send_mail` без `consent` → 422, `errors.consent` = «Отметьте согласие на обработку персональных данных.», письма нет, записи `mails` нет; (б) `consent=0` → то же; (в) `consent=1` → 200; (г) `/cart/order` без `consent` → редирект назад с ошибкой `consent`, заказа нет; с `consent=1` → «Заявка принята»; (д) главная и корзина содержат `name="consent"` без `checked` и ссылку на `route('static_page', ['slug' => config('legal.privacy')])`; (е) HTML главной не содержит `recaptcha/api.js` в `afterLoad` (строка `load(RECAPTCHA)` встречается только внутри `recaptchaReady`)
+- [X] T013 [US2] Обновить `tests/Feature/FeedbackFormTest.php` и `tests/Feature/CartOrderTest.php`: в валидные данные добавить `'consent' => '1'` (причина: новое обязательное поле спеки 041)
+- [X] T014 [P] [US2] `app/Http/Requests/MailRequest.php` и `app/Http/Requests/PlaceOrderRequest.php`: правило `'consent' => 'accepted'`, сообщение `consent.accepted` = «Отметьте согласие на обработку персональных данных.»
+- [X] T015 [US2] `resources/views/includes/elitvid/popup_application.blade.php`: вместо абзаца «Отправляя заявку…» — `<label><input type="checkbox" name="consent" value="1"> Я согласен(на) на обработку персональных данных в соответствии с <a href="{{ route('static_page', ['slug' => config('legal.privacy')]) }}" target="_blank">Политикой обработки персональных данных</a></label>` и блок `.form_error` для `consent`
+- [X] T016 [US2] `resources/views/elitvid/site/cart.blade.php`: та же галочка и `@error('consent')`; в `submitOrder()` — если галочка снята, показать ошибку у неё и выйти до `recaptchaReady()`
+- [X] T017 [US2] `resources/views/layouts/elitvid/elitvid.blade.php`: в `onClick()` — проверка галочки до `recaptchaReady()` с той же ошибкой через `showErrors({consent: [...]})`; в `afterLoad()` удалить `load(RECAPTCHA)` (research R5)
+- [X] T018 [P] [US2] `public/elitvid_assets/redesign/redesign.css`: стиль строки галочки в `.rd-form` и в корзине (чекбокс ≥ 20 px, текст переносится, без горизонтальной прокрутки на 320 px)
+- [X] T019 [US2] Прогнать `ConsentTest`, `FeedbackFormTest`, `CartOrderTest` — зелёные
 
 **Checkpoint**: без согласия заявки и заказы не уходят, reCAPTCHA до отправки не грузится.
 
@@ -56,12 +56,12 @@ description: "Tasks for 041-personal-data-99z"
 **Цель**: две статические страницы, ссылки в подвале и окне cookie.
 **Независимая проверка**: подвал любой страницы → обе ссылки открываются.
 
-- [ ] T020 [P] [US3] Тест `tests/Feature/LegalLinksTest.php`: (а) главная содержит ссылки на обе политики (`config('legal.privacy')`, `config('legal.cookies')`) в подвале и ссылку на политику cookie в `.cookie-consent`; (б) активная статическая страница без главной картинки открывается со статусом 200 и показывает `content`; (в) статические страницы политик не попадают в плитки направлений главной
-- [ ] T021 [US3] `resources/views/elitvid/site/static_page.blade.php`: блок `.stages .image` выводить только если есть главная картинка (сейчас `->first()->image` падает на null)
-- [ ] T022 [US3] `resources/views/components/elitvid/footer.blade.php`: в обеих версиях подвала (десктоп и `.rd-footer__mobile`) ссылки «Политика обработки персональных данных» и «Политика использования cookie»
-- [ ] T023 [US3] `resources/views/layouts/elitvid/elitvid.blade.php`: в `.cookie-consent__text` ссылка «Политика использования cookie»
-- [ ] T024 [P] [US3] `public/elitvid_assets/redesign/redesign.css`: блок юридических ссылок в `.rd-footer`; текст статьи на странице политики читается на 320/768/1440
-- [ ] T025 [US3] Завести в админке две статические страницы по черновику `docs/superpowers/specs/2026-12-09-privacy-policy-draft.md` (slug из `config/legal.php`, текст без пометок `(!)` для реализованного; `[[…]]` оставить до ответа владельца); шаги записать в `admin-changes-prod.md`, текст — в `prod-uploads/041-personal-data-99z/`
+- [X] T020 [P] [US3] Тест `tests/Feature/LegalLinksTest.php`: (а) главная содержит ссылки на обе политики (`config('legal.privacy')`, `config('legal.cookies')`) в подвале и ссылку на политику cookie в `.cookie-consent`; (б) активная статическая страница без главной картинки открывается со статусом 200 и показывает `content`; (в) статические страницы политик не попадают в плитки направлений главной
+- [X] T021 [US3] `resources/views/elitvid/site/static_page.blade.php`: блок `.stages .image` выводить только если есть главная картинка (сейчас `->first()->image` падает на null)
+- [X] T022 [US3] `resources/views/components/elitvid/footer.blade.php`: в обеих версиях подвала (десктоп и `.rd-footer__mobile`) ссылки «Политика обработки персональных данных» и «Политика использования cookie»
+- [X] T023 [US3] `resources/views/layouts/elitvid/elitvid.blade.php`: в `.cookie-consent__text` ссылка «Политика использования cookie»
+- [X] T024 [P] [US3] `public/elitvid_assets/redesign/redesign.css`: блок юридических ссылок в `.rd-footer`; текст статьи на странице политики читается на 320/768/1440
+- [X] T025 [US3] Завести в админке две статические страницы по черновику `docs/superpowers/specs/2026-12-09-privacy-policy-draft.md` (slug из `config/legal.php`, текст без пометок `(!)` для реализованного; `[[…]]` оставить до ответа владельца); шаги записать в `admin-changes-prod.md`, текст — в `prod-uploads/041-personal-data-99z/`
 
 ## Phase 6: US4 — изменить выбор по cookie (P2)
 

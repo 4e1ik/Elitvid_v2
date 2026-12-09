@@ -79,6 +79,17 @@
                                     @enderror
                                 </div>
                             </div>
+                            <div class="popup__input rd-consent">
+                                <label for="order-consent">
+                                    <input id="order-consent" type="checkbox" name="consent" value="1">
+                                    <span>Я согласен(на) на обработку персональных данных в соответствии с <a href="{{ route('static_page', ['slug' => config('legal.privacy')]) }}" target="_blank">Политикой обработки персональных данных</a></span>
+                                </label>
+                                <div class="form_error">
+                                    @error('consent')
+                                        <div class="text-danger">{{ $message }}</div>
+                                    @enderror
+                                </div>
+                            </div>
                             <input type="hidden" name="g-recaptcha-response" id="order-recaptcha">
                             <div class="form_error">
                                 @error('g-recaptcha-response')
@@ -87,7 +98,6 @@
                             </div>
                             <div class="submit__button">
                                 <button class="form__form-button" type="button" onclick="submitOrder(event)">Сформировать заявку</button>
-                                <p>Отправляя заявку, вы даете согласие на обработку своих персональных данных в соответствии с Политикой конфиденциальности.</p>
                             </div>
                         </div>
                     </form>
@@ -187,6 +197,14 @@
         <script>
             async function submitOrder(event) {
                 event.preventDefault();
+                var consent = document.getElementById('order-consent');
+                var consentError = consent.closest('.rd-consent').querySelector('.form_error');
+                if (!consent.checked) {
+                    // без согласия данные в Google reCAPTCHA не уходят (спека 041)
+                    consentError.innerHTML = '<div class="text-danger">Отметьте согласие на обработку персональных данных.</div>';
+                    return;
+                }
+                consentError.innerHTML = '';
                 try {
                     const token = await new Promise((resolve, reject) => {
                         recaptchaReady(async () => {

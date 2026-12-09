@@ -6,7 +6,7 @@
 
 ## Карта
 
-- `layouts/elitvid/elitvid.blade.php` — каркас публичных страниц: подключает CSS и JS, шапку, плашку cookies и единственный загрузчик сторонних скриптов (решение `docs/ai/decisions/0004-storonnie-skripty-i-cookies.md`). Сторонний `<script src>` прямо в разметку не ставить: чат и reCAPTCHA — после `load`, аналитика — после «Принять». Токен reCAPTCHA брать через `recaptchaReady(cb)`, не `grecaptcha.ready`.
+- `layouts/elitvid/elitvid.blade.php` — каркас публичных страниц: подключает CSS и JS, шапку, плашку cookies и единственный загрузчик сторонних скриптов (решение `docs/ai/decisions/0004-storonnie-skripty-i-cookies.md`). Сторонний `<script src>` прямо в разметку не ставить: чат — после `load`, аналитика — после «Принять», reCAPTCHA — только из `recaptchaReady()` при отправке с отмеченной галочкой `consent` (спека 041). Токен reCAPTCHA брать через `recaptchaReady(cb)`, не `grecaptcha.ready`.
 - `layouts/elitvid/admin/admin.blade.php` — каркас и меню админки. Пункты меню зависят от роли (`$authRole`).
 - `elitvid/site/` — публичные страницы. `elitvid/admin/` — экраны админки.
 - `includes/elitvid/` — куски страниц (окно заявки, хлебные крошки, каталог), `includes/elitvid/admin/` — формы админки.
