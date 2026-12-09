@@ -161,7 +161,7 @@
                                     <p class="cart-page__article">{{ $line['article'] }}</p>
                                 @endif
                             </div>
-                            <form class="cart-page__remove" method="post" action="{{ route('cart.update', $line['product_id']) }}">
+                            <form class="cart-page__remove" method="post" action="{{ route('cart.update', $line['product_id']) }}" data-cart-refresh="{{ route('cart.show') }}">
                                 @csrf
                                 <input type="hidden" name="quantity" value="0">
                                 <button class="rd-btn rd-btn--ghost" type="submit">Удалить</button>
@@ -174,7 +174,7 @@
                     @if($canOrder)
                         <button class="rd-btn rd-btn--accent open-order" type="button">Оставить заявку</button>
                     @endif
-                    <form method="post" action="{{ route('cart.clear') }}">
+                    <form method="post" action="{{ route('cart.clear') }}" data-cart-refresh="{{ route('cart.show') }}">
                         @csrf
                         <button class="cart-page__clear" type="submit">Очистить корзину</button>
                     </form>
@@ -208,7 +208,6 @@
 
             document.addEventListener('DOMContentLoaded', function () {
                 var popup = document.querySelector('.popup_order');
-                var openButton = document.querySelector('.open-order');
                 var cross = document.querySelector('.popup__cross_order');
                 if (!popup) {
                     return;
@@ -229,9 +228,12 @@
                     document.body.classList.remove('popup-open');
                 }
 
-                if (openButton) {
-                    openButton.addEventListener('click', showOrder);
-                }
+                // кнопку «Оставить заявку» блок корзины подменяет после удаления строки (спека 039) — слушаем документ
+                document.addEventListener('click', function (event) {
+                    if (event.target.closest('.open-order')) {
+                        showOrder();
+                    }
+                });
                 if (cross) {
                     cross.addEventListener('click', hideOrder);
                 }

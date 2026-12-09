@@ -81,11 +81,12 @@ class CartWithoutReloadTest extends TestCase
         $this->assertSame(['remove:hidden' => 1, 'add:shown' => 1], $this->forms($this->get(route('flowers'))->getContent(), $flower->id));
     }
 
-    public function test_cart_page_remove_keeps_reload(): void
+    public function test_cart_page_forms_refresh_in_place(): void
     {
         $urn = $this->urn();
 
         $html = $this->withSession(['cart' => [$urn->id => 1]])->get(route('cart.show'))->getContent();
+        $this->assertSame(2, substr_count($html, 'data-cart-refresh="'.route('cart.show').'"')); // «Удалить» и «Очистить корзину»
         $this->assertStringNotContainsString('data-cart-product', $html);
     }
 }
