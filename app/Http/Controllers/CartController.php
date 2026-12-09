@@ -41,6 +41,11 @@ class CartController extends Controller
     {
         $this->cartService->changeQuantity($product, (int) $request->validated('quantity'));
 
+        // кнопки корзины на карточках и в списках шлют фоном и ждут короткий ответ (спека 039)
+        if ($request->expectsJson()) {
+            return response()->json(['success' => true]);
+        }
+
         // карточка товара убирает товар и остаётся на месте; страница корзины возвращается к себе
         return redirect()->to(url()->previous(route('cart.show')));
     }
