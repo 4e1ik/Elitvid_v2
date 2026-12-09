@@ -2969,3 +2969,16 @@ span.rd-pagination__arrow {
 form[data-cart-product][hidden] {
     display: none !important;
 }
+
+/* фото шапки из админки (спека 040): style="--rd-hero-photo: url(...)" у секции сильнее фона по классу страницы */
+@media (min-width: 901px) {
+    .rd-page .rd-hero[style*="--rd-hero-photo"] {
+        background-image: var(--rd-hero-photo);
+    }
+}
+
+@media (max-width: 900px) {
+    .rd-page .rd-hero[style*="--rd-hero-photo"] .rd-hero__photo {
+        background-image: var(--rd-hero-photo);
+    }
+}

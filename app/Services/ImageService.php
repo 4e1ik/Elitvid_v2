@@ -6,6 +6,7 @@ use App\Helpers\GenerateUniqueNameHelper;
 use App\Models\Image;
 use App\Repositories\ImageRepository;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Storage;
 use Intervention\Image\ImageManager;
@@ -121,6 +122,15 @@ class ImageService
             return $updated;
         });
 
+    }
+
+    /** Заменяет картинку модели с флагом main_image или menu_image (спека 040) */
+    public function replaceFlagged(Model $model, UploadedFile $file, string $flag, ?string $description): void
+    {
+        DB::transaction(function () use ($model, $file, $flag, $description) {
+            $this->imageRepository->flaggedOf($model, $flag)->each(fn (Image $image) => $this->delete($image));
+            $this->save(images: [$file], model: $model, imageData: [[$flag => true, 'description_image' => $description]]);
+        });
     }
 
     public function delete(Image $image): bool

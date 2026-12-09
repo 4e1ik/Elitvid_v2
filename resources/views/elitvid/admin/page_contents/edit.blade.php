@@ -111,6 +111,137 @@
                                 </div>
                             </div>
 
+                            <!-- Шапка страницы (спека 040) -->
+                            <div class="panel" style="margin-bottom: 20px;">
+                                <div class="panel-heading">
+                                    <h4>Шапка страницы</h4>
+                                    <small class="text-muted">Пустое поле — на сайте остаётся текст и фото из шаблона</small>
+                                </div>
+                                <div class="panel-body">
+                                    <div class="form-group">
+                                        <label for="title">Заголовок (H1)</label>
+                                        <input type="text" class="form-control @error('title') danger @enderror" name="title" id="title" value="{{ old('title', $pageContent->title) }}">
+                                        <small class="text-muted"><span class="fa fa-info-circle"></span> Поле поддерживает HTML теги, например: &lt;br&gt; для переноса строки</small>
+                                        @error('title')
+                                            <div class="text-danger">{{ $message }}</div>
+                                        @enderror
+                                    </div>
+                                    <div class="form-group">
+                                        <label for="subtitle">Подзаголовок</label>
+                                        <textarea class="form-control @error('subtitle') danger @enderror" name="subtitle" id="subtitle" rows="3">{{ old('subtitle', $pageContent->subtitle) }}</textarea>
+                                        <small class="text-muted"><span class="fa fa-info-circle"></span> Поле поддерживает HTML теги, например: &lt;br&gt; для переноса строки</small>
+                                        @error('subtitle')
+                                            <div class="text-danger">{{ $message }}</div>
+                                        @enderror
+                                    </div>
+                                    <h4>Главная картинка</h4>
+                                    <div class="alert" style="margin-bottom: 15px; padding: 10px; font-size: 13px; background-color: #ff9800; color: #fff; border-color: #ff9800;">
+                                        <span class="fa fa-info-circle"></span>
+                                        <strong>Рекомендуемый размер:</strong> 1801x1216 пикселей для корректного отображения в шапке страницы
+                                    </div>
+                                    @php
+                                        $mainImage = $pageContent->images()->where('main_image', true)->first();
+                                    @endphp
+                                    @if($mainImage)
+                                        <div style="margin-bottom: 20px;">
+                                            <img style="max-width: 100%; height: auto; max-height: 300px; border: 1px solid #ddd; border-radius: 5px;"
+                                                 src="{{ $mainImage->url() }}" alt="{{ $mainImage->description_image ?? '' }}">
+                                            <p><small>Текущее изображение</small></p>
+                                            <div style="margin-top: 10px;">
+                                                <label>Описание главной картинки</label>
+                                                <input type="text" class="form-control" id="main_image_description_edit_{{ $mainImage->id }}" value="{{ $mainImage->description_image }}" placeholder="Описание изображения">
+                                                <button type="button" class="btn btn-primary btn-sm" style="margin-top: 5px;" onclick="updateImageDescription({{ $mainImage->id }}, '{{ route('images.update', ['image' => $mainImage]) }}')">
+                                                    <span class="fa fa-save"></span> Сохранить описание
+                                                </button>
+                                            </div>
+                                            <button type="button" class="btn btn-danger btn-sm" style="margin-top: 5px;" onclick="deleteImage({{ $mainImage->id }}, '{{ route('images.destroy', ['image' => $mainImage]) }}', 'Удалить главное изображение?')">
+                                                <span class="fa fa-trash"></span> Удалить
+                                            </button>
+                                        </div>
+                                    @endif
+                                    <label style="display: flex; justify-content: center; align-items: center; padding: 20px; border: 2px dashed #ddd; border-radius: 5px; cursor: pointer; background: #fafafa;"
+                                           for="main_image" class="dropzone dz-clickable">
+                                        <span>Переместите файл сюда для загрузки {{ $mainImage ? '(заменит текущее)' : '' }}</span>
+                                    </label>
+                                    <input style="display: none" id="main_image" type="file" name="main_image" accept="image/*">
+                                    <div id="main-image-preview" style="margin-top: 20px; display: none;">
+                                        <div style="position: relative; display: inline-block;">
+                                            <img id="main-image-preview-img" style="max-width: 100%; max-height: 300px; border: 1px solid #ddd; border-radius: 5px;" src="" alt="Превью главной картинки">
+                                            <button type="button" id="remove-main-image" class="btn btn-danger btn-sm" style="position: absolute; top: 5px; right: 5px;">
+                                                <span class="fa fa-times"></span>
+                                            </button>
+                                        </div>
+                                        <div style="margin-top: 10px;">
+                                            <label>Описание главной картинки</label>
+                                            <input type="text" class="form-control" name="main_image_description" placeholder="Описание изображения">
+                                        </div>
+                                    </div>
+                                    @error('main_image')
+                                        <div class="text-danger" style="margin-top: 10px;">{{ $message }}</div>
+                                    @enderror
+                                </div>
+                            </div>
+
+                            <!-- Плитка направлений (спека 040) -->
+                            <div class="panel" style="margin-bottom: 20px;">
+                                <div class="panel-heading">
+                                    <h4>Картинка меню</h4>
+                                </div>
+                                <div class="panel-body">
+                                    <div class="alert" style="margin-bottom: 15px; padding: 10px; font-size: 13px; background-color: #ff9800; color: #fff; border-color: #ff9800;">
+                                        <span class="fa fa-info-circle"></span>
+                                        <strong>Рекомендуемый размер:</strong> 368x280 пикселей для корректного отображения в плитке направлений
+                                    </div>
+                                    @php
+                                        $menuImage = $pageContent->images()->where('menu_image', true)->first();
+                                    @endphp
+                                    @if($menuImage)
+                                        <div style="margin-bottom: 20px;">
+                                            <img style="max-width: 100%; height: auto; max-height: 300px; border: 1px solid #ddd; border-radius: 5px;"
+                                                 src="{{ $menuImage->url() }}" alt="{{ $menuImage->description_image ?? '' }}">
+                                            <p><small>Текущее изображение</small></p>
+                                            <div style="margin-top: 10px;">
+                                                <label>Описание картинки меню</label>
+                                                <input type="text" class="form-control" id="menu_image_description_edit_{{ $menuImage->id }}" value="{{ $menuImage->description_image }}" placeholder="Описание изображения">
+                                                <button type="button" class="btn btn-primary btn-sm" style="margin-top: 5px;" onclick="updateImageDescription({{ $menuImage->id }}, '{{ route('images.update', ['image' => $menuImage]) }}')">
+                                                    <span class="fa fa-save"></span> Сохранить описание
+                                                </button>
+                                            </div>
+                                            <button type="button" class="btn btn-danger btn-sm" style="margin-top: 5px;" onclick="deleteImage({{ $menuImage->id }}, '{{ route('images.destroy', ['image' => $menuImage]) }}', 'Удалить изображение меню?')">
+                                                <span class="fa fa-trash"></span> Удалить
+                                            </button>
+                                        </div>
+                                    @endif
+                                    <label style="display: flex; justify-content: center; align-items: center; padding: 20px; border: 2px dashed #ddd; border-radius: 5px; cursor: pointer; background: #fafafa;"
+                                           for="menu_image" class="dropzone dz-clickable">
+                                        <span>Переместите файл сюда для загрузки {{ $menuImage ? '(заменит текущее)' : '' }}</span>
+                                    </label>
+                                    <input style="display: none" id="menu_image" type="file" name="menu_image" accept="image/*">
+                                    <div id="menu-image-preview" style="margin-top: 20px; display: none;">
+                                        <div style="position: relative; display: inline-block;">
+                                            <img id="menu-image-preview-img" style="max-width: 100%; max-height: 300px; border: 1px solid #ddd; border-radius: 5px;" src="" alt="Превью картинки меню">
+                                            <button type="button" id="remove-menu-image" class="btn btn-danger btn-sm" style="position: absolute; top: 5px; right: 5px;">
+                                                <span class="fa fa-times"></span>
+                                            </button>
+                                        </div>
+                                        <div style="margin-top: 10px;">
+                                            <label>Описание картинки меню</label>
+                                            <input type="text" class="form-control" name="menu_image_description" placeholder="Описание изображения">
+                                        </div>
+                                    </div>
+                                    @error('menu_image')
+                                        <div class="text-danger" style="margin-top: 10px;">{{ $message }}</div>
+                                    @enderror
+                                    <div style="margin-top: 20px;">
+                                        <h4>Название в меню</h4>
+                                        <input type="text" class="form-control @error('menu_name') danger @enderror" name="menu_name" value="{{ old('menu_name', $pageContent->menu_name) }}" placeholder="Название, которое будет отображаться в плитке">
+                                        @error('menu_name')
+                                            <div class="text-danger" style="margin-top: 5px;">{{ $message }}</div>
+                                        @enderror
+                                    </div>
+                                </div>
+                            </div>
+
                             <!-- Галерея -->
                             <div class="panel" style="margin-bottom: 20px;">
                                 <div class="panel-heading">
@@ -241,9 +372,31 @@
 
     <script>
         document.addEventListener('DOMContentLoaded', function() {
+            // Превью главной картинки и картинки меню (спека 040)
+            ['main', 'menu'].forEach(function(kind) {
+                const input = document.getElementById(kind + '_image');
+                const preview = document.getElementById(kind + '-image-preview');
+                input.addEventListener('change', function(e) {
+                    const file = e.target.files[0];
+                    if (!file) return;
+                    const reader = new FileReader();
+                    reader.onload = function(event) {
+                        document.getElementById(kind + '-image-preview-img').src = event.target.result;
+                        preview.style.display = 'block';
+                    };
+                    reader.readAsDataURL(file);
+                });
+                document.getElementById('remove-' + kind + '-image').addEventListener('click', function() {
+                    input.value = '';
+                    preview.style.display = 'none';
+                });
+            });
+
             // Функция для обновления описания изображения через AJAX
             window.updateImageDescription = function(imageId, url) {
-                const input = document.getElementById('gallery_image_description_edit_' + imageId);
+                const input = document.getElementById('gallery_image_description_edit_' + imageId) ||
+                             document.getElementById('menu_image_description_edit_' + imageId) ||
+                             document.getElementById('main_image_description_edit_' + imageId);
                 if (!input) return;
 
                 const description = input.value;

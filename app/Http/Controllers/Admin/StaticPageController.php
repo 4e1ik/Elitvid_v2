@@ -6,25 +6,21 @@ use App\Helpers\WebResponse;
 use App\Http\Controllers\Controller;
 use App\Http\Requests\CreateStaticPageRequest;
 use App\Http\Requests\UpdateStaticPageRequest;
+use App\Models\StaticPage;
 use App\Repositories\Admin\StaticPageRepository;
 use App\Services\Admin\StaticPageService;
-use App\Models\StaticPage;
 
 class StaticPageController extends Controller
 {
     public function __construct(
         public StaticPageService $staticPageService,
         public StaticPageRepository $staticPageRepository,
-    ){}
+    ) {}
 
     public function index()
     {
-        try {
-            $staticPages = $this->staticPageRepository->getAll();
-            return WebResponse::success(view('elitvid.admin.static_pages.index', compact('staticPages')));
-        } catch (\Exception $e) {
-            return WebResponse::error($e, true);
-        }
+        // общий список «Страницы» (спека 040)
+        return redirect()->route('admin_page_contents.index');
     }
 
     public function create()
@@ -41,7 +37,8 @@ class StaticPageController extends Controller
         try {
             $data = $request->all();
             $this->staticPageService->store($data);
-            return WebResponse::success(redirect()->route('static_pages.index')
+
+            return WebResponse::success(redirect()->route('admin_page_contents.index')
                 ->with('success', 'Статическая страница успешно создана'));
         } catch (\Exception $e) {
             return WebResponse::error($e, true);
@@ -62,7 +59,8 @@ class StaticPageController extends Controller
         try {
             $data = $request->all();
             $this->staticPageService->update($data, $staticPage);
-            return WebResponse::success(redirect()->route('static_pages.index')
+
+            return WebResponse::success(redirect()->route('admin_page_contents.index')
                 ->with('success', 'Статическая страница успешно обновлена'));
         } catch (\Exception $e) {
             return WebResponse::error($e, true);
@@ -73,7 +71,8 @@ class StaticPageController extends Controller
     {
         try {
             $this->staticPageService->destroy($staticPage);
-            return WebResponse::success(redirect()->route('static_pages.index')
+
+            return WebResponse::success(redirect()->route('admin_page_contents.index')
                 ->with('success', 'Статическая страница успешно удалена'));
         } catch (\Exception $e) {
             return WebResponse::error($e, true);

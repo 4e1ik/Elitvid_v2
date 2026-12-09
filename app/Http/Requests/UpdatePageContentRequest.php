@@ -2,6 +2,7 @@
 
 namespace App\Http\Requests;
 
+use App\DTO\PageContentData;
 use App\Rules\UploadedImageRule;
 use Illuminate\Foundation\Http\FormRequest;
 
@@ -30,13 +31,24 @@ class UpdatePageContentRequest extends FormRequest
 
             // Галерея
             'gallery_images' => 'nullable|array',
-            'gallery_images.*' => ['nullable', new UploadedImageRule()],
+            'gallery_images.*' => ['nullable', new UploadedImageRule],
 
             'gallery_descriptions' => 'nullable|array',
             'gallery_descriptions.*' => 'nullable|string|max:5000',
 
             // Активность галереи (чекбокс)
             'gallery_active' => 'nullable|boolean',
+
+            // Шапка страницы (спека 040)
+            'title' => 'nullable|string|max:5000',
+            'subtitle' => 'nullable|string|max:5000',
+            'main_image' => ['nullable', new UploadedImageRule],
+            'main_image_description' => 'nullable|string|max:5000',
+
+            // Плитка направлений (спека 040)
+            'menu_name' => 'nullable|string|max:255',
+            'menu_image' => ['nullable', new UploadedImageRule],
+            'menu_image_description' => 'nullable|string|max:5000',
         ];
     }
 
@@ -63,7 +75,34 @@ class UpdatePageContentRequest extends FormRequest
             'gallery_descriptions.*.max' => 'Описание изображения не должно превышать :max символов.',
 
             'gallery_active.boolean' => 'Поле "Галерея активна" должно быть логическим значением.',
+
+            'title.max' => 'Заголовок (H1) не должен превышать :max символов.',
+            'subtitle.max' => 'Подзаголовок не должен превышать :max символов.',
+            'main_image_description.max' => 'Описание главной картинки не должно превышать :max символов.',
+            'menu_name.max' => 'Название в меню не должно превышать :max символов.',
+            'menu_image_description.max' => 'Описание картинки меню не должно превышать :max символов.',
         ];
     }
-}
 
+    public function toData(): PageContentData
+    {
+        $data = $this->validated();
+
+        return new PageContentData(
+            metaTitle: $data['meta_title'] ?? null,
+            metaDescription: $data['meta_description'] ?? null,
+            categoryDescription: $data['category_description'] ?? null,
+            // чекбокс галереи в форме называется `active`
+            galleryActive: $this->boolean('active'),
+            galleryImages: $data['gallery_images'] ?? [],
+            galleryDescriptions: $data['gallery_descriptions'] ?? [],
+            title: $data['title'] ?? null,
+            subtitle: $data['subtitle'] ?? null,
+            mainImage: $data['main_image'] ?? null,
+            mainImageDescription: $data['main_image_description'] ?? null,
+            menuName: $data['menu_name'] ?? null,
+            menuImage: $data['menu_image'] ?? null,
+            menuImageDescription: $data['menu_image_description'] ?? null,
+        );
+    }
+}

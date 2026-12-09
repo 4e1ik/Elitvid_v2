@@ -86,27 +86,21 @@
 |---|---|
 | Сайт | `app/Http/Controllers/BollardsAndFencingController.php` |
 
-## Статические страницы направлений
-
-| Часть | Где |
-|---|---|
-| Сайт по slug | `app/Http/Controllers/StaticPagesController.php` (нет или выключена → 404) |
-| Админка | `app/Http/Controllers/Admin/StaticPageController.php` |
-| Модель | `app/Models/StaticPage.php` |
-
 ## SEO и фото товаров
 
 См. [seo-i-foto.md](seo-i-foto.md): canonical, Open Graph, JSON-LD, заглушка фото, правила удаления и замены фото.
 
-## Контент фиксированных страниц
+## Страницы: фиксированные (`PageContent`) и статические (`StaticPage`), спека 040
 
 | Часть | Где |
 |---|---|
-| Ключи | `config/pages.php` |
-| Админка | `app/Http/Controllers/Admin/PageContentController.php` |
-| Модель | `app/Models/PageContent.php` |
+| Ключи фиксированных | `config/pages.php` |
+| Админка, общий список | `Admin\PageContentController@index` (`GET static_pages` → redirect сюда) |
+| Правка фиксированной | `PageContentController@update` → `UpdatePageContentRequest::toData()` → `PageContentData` → `PageContentService` |
+| Правка статической | `app/Http/Controllers/Admin/StaticPageController.php`; сайт по slug — `StaticPagesController` (нет/выключена → 404) |
+| Шапка, картинка меню | трейт `app/Models/Concerns/HasPageImages.php` (`mainImage()`, `menuImage()`); замена — `ImageService::replaceFlagged` |
+| Плитки направлений | composer в `ViewServiceProvider` → `includes/elitvid/redesign-directions.blade.php`; фото шапки — `--rd-hero-photo` в `redesign.css` |
 | Картинки страниц | `app/Http/Controllers/Admin/StaticImagesController.php`, `app/Models/StaticImages.php` |
-| Галерея с подписями | `app/Services/Admin/PageContentService.php` (`gallery_images`, `gallery_descriptions`) |
 
 ## Блог
 

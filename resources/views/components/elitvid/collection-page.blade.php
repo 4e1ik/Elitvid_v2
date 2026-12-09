@@ -3,11 +3,11 @@
 
 <main>
     @include('includes.elitvid.popup_application')
-    <section class="rd-hero rd-hero--crumbs rd-hero--{{ $hero }}">
+    <section class="rd-hero rd-hero--crumbs rd-hero--{{ $hero }}" @if ($heroPhoto = $pageContent?->mainImage()?->url()) style="--rd-hero-photo: url('{{ $heroPhoto }}')"@endif>
         <div class="rd-wrap">
             <x-elitvid.breadcrumbs />
-            <h1>{{ $title }}</h1>
-            <p>{{ $text }}</p>
+            <h1>{!! $pageContent?->title ?: e($title) !!}</h1>
+            <p>{!! $pageContent?->subtitle ?: e($text) !!}</p>
             <div class="rd-hero__photo" role="img" aria-label="{{ $title }}"></div>
             <div class="rd-hero__actions">
                 <button class="rd-btn rd-btn--accent open_popup_application" type="button">Оставить заявку</button>

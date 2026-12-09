@@ -7,18 +7,21 @@ use App\Http\Controllers\Controller;
 use App\Http\Requests\UpdatePageContentRequest;
 use App\Models\PageContent;
 use App\Repositories\Admin\PageContentRepository;
+use App\Repositories\Admin\StaticPageRepository;
 use App\Services\Admin\PageContentService;
 use App\Services\ImageService;
+
 class PageContentController extends Controller
 {
     public function __construct(
-        public ImageService          $imageService,
+        public ImageService $imageService,
         public PageContentRepository $pageContentRepository,
-        public PageContentService    $pageContentService
-    ){}
+        public PageContentService $pageContentService,
+        public StaticPageRepository $staticPageRepository
+    ) {}
 
     /**
-     * Список всех страниц с контентом
+     * Раздел «Страницы»: страницы сайта и созданные в админке (спека 040)
      */
     public function index()
     {
@@ -27,7 +30,10 @@ class PageContentController extends Controller
             $pageContents->map(function ($pageContent) {
                 return $pageContent->name = config('pages', [])[$pageContent->page] ?? $pageContent->page;
             });
-            return WebResponse::success(view('elitvid.admin.page_contents.index', compact('pageContents')));
+
+            $staticPages = $this->staticPageRepository->getAll();
+
+            return WebResponse::success(view('elitvid.admin.page_contents.index', compact('pageContents', 'staticPages')));
         } catch (\Exception $e) {
             return WebResponse::error($e, true);
         }
@@ -40,6 +46,7 @@ class PageContentController extends Controller
     {
         try {
             $pageContent->pageName = config('pages', [])[$pageContent->page] ?? $pageContent->page;
+
             return WebResponse::success(view('elitvid.admin.page_contents.edit', compact('pageContent')));
         } catch (\Exception $e) {
             return WebResponse::error($e, true);
@@ -52,8 +59,8 @@ class PageContentController extends Controller
     public function update(UpdatePageContentRequest $request, PageContent $pageContent)
     {
         try {
-            $data = $request->all();
-            $this->pageContentService->update(data: $data, pageContent: $pageContent);
+            $this->pageContentService->update(data: $request->toData(), pageContent: $pageContent);
+
             return WebResponse::success(redirect()->route('admin_page_contents.index')
                 ->with('success', 'Контент страницы успешно обновлен'));
         } catch (\Exception $e) {
