@@ -51,6 +51,7 @@
 
 То же устройство, что у растений (файлы `Flower*` вместо `Plant*`); `/napravleniya/cvety` (`flowers`), админка `/admin/flowers*`.
 `Flower` — `size` (строка ≤ 100, необязательно). Корзина — тип `flower`, ключ позиции `size`. Вид `site/flowers.blade.php` на классах `rd-plants`/`rd-plant`; `page_contents.page = flowers`.
+Спека 038: `FlowerGroup` (`flower_groups.name`) — строка списка; `flowers.flower_group_id` обязателен, FK без каскада. Сайт пагинирует группы (`FlowerRepository::activeGroupsPage`), виды — включённые, по id. Админка групп — `Admin\FlowerGroupController` (`/admin/flower-groups*`, список на `admin_flowers.index`), удаляет только пустую (`FlowerGroupRepository::deleteIfEmpty`). Стрелки, попап и возврат к виду после корзины (`sessionStorage`) — `redesign.js`; стили — `.rd-light`, `.rd-flower*` в `redesign.css`.
 
 ## Главная картинка товара
 

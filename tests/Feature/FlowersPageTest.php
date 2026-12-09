@@ -3,6 +3,7 @@
 namespace Tests\Feature;
 
 use App\Models\Flower;
+use App\Models\FlowerGroup;
 use App\Models\Gallery;
 use App\Models\PageContent;
 use App\Models\Product;
@@ -13,10 +14,12 @@ class FlowersPageTest extends TestCase
 {
     use RefreshDatabase;
 
-    private function flower(string $name, bool $active = true, ?string $article = 'CH0001', ?string $size = '60 см'): Product
+    // без группы — своя группа на каждый цветок, т.е. своя строка списка (спека 038)
+    private function flower(string $name, bool $active = true, ?string $article = 'CH0001', ?string $size = '60 см', ?FlowerGroup $group = null): Product
     {
+        $group ??= FlowerGroup::create(['name' => 'Группа '.$name]);
         $product = Product::create(['name' => $name, 'slug' => 'flower-'.md5($name), 'article' => $article, 'product_type' => 'flower', 'active' => $active]);
-        Flower::create(['product_id' => $product->id, 'size' => $size]);
+        Flower::create(['product_id' => $product->id, 'size' => $size, 'flower_group_id' => $group->id]);
         $product->images()->create(['image' => 'public/images/flower.webp', 'main_image' => true]);
 
         return $product;
@@ -102,7 +105,7 @@ class FlowersPageTest extends TestCase
             ->post(route('cart.add'), ['product_id' => $flower->id])
             ->assertRedirect(route('flowers'));
 
-        $this->get(route('flowers'))->assertSee('Удалить');
+        $this->get(route('flowers'))->assertSee('Удалить из корзины');
 
         $this->get(route('cart.show'))
             ->assertSeeInOrder(['Подсолнух', '60 см', 'CH0001']);
@@ -121,5 +124,48 @@ class FlowersPageTest extends TestCase
             ->assertOk()
             ->assertSee('rel="preload" href="'.asset('elitvid_assets/redesign/images/flowers-hero.webp').'" as="image"', false)
             ->assertSee('<meta name="viewport" content="width=device-width, initial-scale=1">', false);
+    }
+
+    public function test_group_is_one_row_with_active_variants_in_order(): void
+    {
+        $group = FlowerGroup::create(['name' => 'Ромашки-группа']);
+        $this->flower('Ромашка белая', group: $group);
+        $this->flower('Ромашка скрытая', false, group: $group);
+        $this->flower('Ромашка жёлтая', group: $group);
+
+        $this->get(route('flowers'))
+            ->assertSeeInOrder(['Ромашка белая', 'Ромашка жёлтая'])
+            ->assertDontSee('Ромашка скрытая')
+            ->assertDontSee('Ромашки-группа')
+            ->assertSee('data-flower-group="'.$group->id.'"', false)
+            ->assertSee('rd-flower__arrow--prev', false)
+            ->assertSee('rd-flower-popup', false);
+    }
+
+    public function test_single_variant_has_no_arrows(): void
+    {
+        $this->flower('Одинокий');
+
+        $this->get(route('flowers'))->assertSee('Одинокий')->assertDontSee('rd-flower__arrow--prev', false);
+    }
+
+    public function test_group_without_active_variants_is_hidden_and_not_counted(): void
+    {
+        $this->flower('Скрытая роза', false);
+        foreach (range(1, 10) as $i) {
+            $this->flower(sprintf('Цветок-%02d', $i));
+        }
+
+        $this->get(route('flowers'))->assertDontSee('rd-pagination')->assertDontSee('Скрытая роза');
+    }
+
+    public function test_ten_groups_per_page_not_variants(): void
+    {
+        $group = FlowerGroup::create(['name' => 'Большая']);
+        foreach (range(1, 12) as $i) {
+            $this->flower(sprintf('Вид-%02d', $i), group: $group);
+        }
+
+        $this->get(route('flowers'))->assertSee('Вид-12')->assertDontSee('rd-pagination');
     }
 }

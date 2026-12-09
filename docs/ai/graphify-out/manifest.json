@@ -3126,10 +3126,10 @@
     "semantic_hash": "a6c62cc5eebbce9f7666bee8d26a665e"
   },
   "resources/views/layouts/elitvid/elitvid.blade.php": {
-    "mtime": 1796731954.2094483,
-    "seen": 1796732839.097413,
-    "ast_hash": "79285409161524788f82c3ee23a9c038",
-    "semantic_hash": "79285409161524788f82c3ee23a9c038"
+    "mtime": 1796757592.9816754,
+    "seen": 1796786557.1031811,
+    "ast_hash": "38a6c1e3eb006c5949fa23e671d15b0c",
+    "semantic_hash": "38a6c1e3eb006c5949fa23e671d15b0c"
   },
   "resources/views/mail/feedback_call.blade.php": {
     "mtime": 1768024922.2726789,
@@ -3168,10 +3168,10 @@
     "semantic_hash": "62bfb59371c073b4ec966528fdd9c3f9"
   },
   "routes/web.php": {
-    "mtime": 1796362881.363794,
-    "seen": 1796363073.1771479,
-    "ast_hash": "cb3f26f04a42604e1c3794764b67af79",
-    "semantic_hash": "cb3f26f04a42604e1c3794764b67af79"
+    "mtime": 1796757453.0289164,
+    "seen": 1796786557.10345,
+    "ast_hash": "f647d73bb4b9f9f1935a666038e06dfd",
+    "semantic_hash": "f647d73bb4b9f9f1935a666038e06dfd"
   },
   "scripts/init.sh": {
     "mtime": 1795276115.3857052,
@@ -3348,10 +3348,10 @@
     "semantic_hash": "6fd927ea93067797dcdeb1a1d460b547"
   },
   "public/elitvid_assets/redesign/redesign.js": {
-    "mtime": 1795354558.8730967,
-    "seen": 1795712490.876556,
-    "ast_hash": "8d1fcca1439b40c5ae3a0c1645bf03df",
-    "semantic_hash": "8d1fcca1439b40c5ae3a0c1645bf03df"
+    "mtime": 1796757571.9214597,
+    "seen": 1796786557.096574,
+    "ast_hash": "81f512c25a22963c6fd085004f3efd31",
+    "semantic_hash": "81f512c25a22963c6fd085004f3efd31"
   },
   "resources/views/components/elitvid/blog-card.blade.php": {
     "mtime": 1795281348.9058964,
@@ -4953,10 +4953,10 @@
     "ast_empty": true
   },
   "public/elitvid_assets/redesign/redesign.css": {
-    "mtime": 1796732578.2990448,
-    "seen": 1796732839.091124,
-    "ast_hash": "5a684ec5c3b24fac78e5c462b9fb2880",
-    "semantic_hash": "5a684ec5c3b24fac78e5c462b9fb2880",
+    "mtime": 1796757681.8929813,
+    "seen": 1796786557.096572,
+    "ast_hash": "3cc140d2929ce1ed22f70fee5ca40343",
+    "semantic_hash": "3cc140d2929ce1ed22f70fee5ca40343",
     "ast_empty": true
   },
   "public/elitvid_assets/reset.css": {
@@ -5200,28 +5200,28 @@
     "semantic_hash": "599a17129b77d06906a932db33eb6337"
   },
   "app/DTO/FlowerData.php": {
-    "mtime": 1796362812.8074672,
-    "seen": 1796363073.0407948,
-    "ast_hash": "ba4c9a7aec4110cf95ded7ac64800e80",
-    "semantic_hash": "ba4c9a7aec4110cf95ded7ac64800e80"
+    "mtime": 1796757468.7693832,
+    "seen": 1796786557.070067,
+    "ast_hash": "39df201af0a404d9783e6c4b65f95ebc",
+    "semantic_hash": "39df201af0a404d9783e6c4b65f95ebc"
   },
   "app/Http/Controllers/Admin/FlowerController.php": {
-    "mtime": 1796362812.826539,
-    "seen": 1796363073.0447328,
-    "ast_hash": "710746cd49799158289f1030c2014e76",
-    "semantic_hash": "710746cd49799158289f1030c2014e76"
+    "mtime": 1796757468.7699041,
+    "seen": 1796786557.0706828,
+    "ast_hash": "2510f6c2aed400c3de974822e023545d",
+    "semantic_hash": "2510f6c2aed400c3de974822e023545d"
   },
   "app/Http/Controllers/FlowerController.php": {
-    "mtime": 1796362812.8239627,
-    "seen": 1796363073.047602,
-    "ast_hash": "3b069955734d2641855dcde8a4eec40d",
-    "semantic_hash": "3b069955734d2641855dcde8a4eec40d"
+    "mtime": 1796757432.062155,
+    "seen": 1796786557.0713558,
+    "ast_hash": "0de920c255e1e0082733de7583afc316",
+    "semantic_hash": "0de920c255e1e0082733de7583afc316"
   },
   "app/Http/Requests/CreateFlowerRequest.php": {
-    "mtime": 1796362812.8108253,
-    "seen": 1796363073.051266,
-    "ast_hash": "457d40844ba9de94bcc3964c3dabcc4a",
-    "semantic_hash": "457d40844ba9de94bcc3964c3dabcc4a"
+    "mtime": 1796757468.769558,
+    "seen": 1796786557.0722828,
+    "ast_hash": "a55ddfe78748d6af39adc83737ba2a57",
+    "semantic_hash": "a55ddfe78748d6af39adc83737ba2a57"
   },
   "app/Http/Requests/UpdateFlowerRequest.php": {
     "mtime": 1796362812.8136854,
@@ -5230,22 +5230,22 @@
     "semantic_hash": "4ab1898e6b15991b4344af2cfd323098"
   },
   "app/Models/Flower.php": {
-    "mtime": 1796362812.7661269,
-    "seen": 1796363073.053719,
-    "ast_hash": "4cc5879fd66720e1c80e4a299ed8644f",
-    "semantic_hash": "4cc5879fd66720e1c80e4a299ed8644f"
+    "mtime": 1796757424.5278997,
+    "seen": 1796786557.0732732,
+    "ast_hash": "8a93fd370b5e0744210756b76f83f729",
+    "semantic_hash": "8a93fd370b5e0744210756b76f83f729"
   },
   "app/Repositories/Admin/FlowerRepository.php": {
-    "mtime": 1796362812.8179898,
-    "seen": 1796363073.056743,
-    "ast_hash": "ae3808da4d22d0c8cbd8b1be669d54fb",
-    "semantic_hash": "ae3808da4d22d0c8cbd8b1be669d54fb"
+    "mtime": 1796757468.7697246,
+    "seen": 1796786557.0742779,
+    "ast_hash": "bc5ce7a8a659a1f9d7abd3236d653e5b",
+    "semantic_hash": "bc5ce7a8a659a1f9d7abd3236d653e5b"
   },
   "app/Repositories/FlowerRepository.php": {
-    "mtime": 1796362812.8160987,
-    "seen": 1796363073.057934,
-    "ast_hash": "32bf03d09fecb3debb65a52e7c36bda2",
-    "semantic_hash": "32bf03d09fecb3debb65a52e7c36bda2"
+    "mtime": 1796757533.9843218,
+    "seen": 1796786557.0746398,
+    "ast_hash": "2e31038ebfee18a3637c63b0fd7fa15c",
+    "semantic_hash": "2e31038ebfee18a3637c63b0fd7fa15c"
   },
   "app/Services/Admin/FlowerService.php": {
     "mtime": 1796362812.822193,
@@ -5254,10 +5254,10 @@
     "semantic_hash": "b0b9e4738e58f4593f98634b60dff78b"
   },
   "app/Services/FlowerService.php": {
-    "mtime": 1796362812.8202443,
-    "seen": 1796363073.060559,
-    "ast_hash": "2b78aa2db16ed74b4ec17a7e2efc038a",
-    "semantic_hash": "2b78aa2db16ed74b4ec17a7e2efc038a"
+    "mtime": 1796757432.0597532,
+    "seen": 1796786557.075426,
+    "ast_hash": "da4229b013a68796265613fa8f4a810c",
+    "semantic_hash": "da4229b013a68796265613fa8f4a810c"
   },
   "database/migrations/2026_12_04_110000_create_flowers_table.php": {
     "mtime": 1796362812.763674,
@@ -5266,34 +5266,34 @@
     "semantic_hash": "cdecbdf1a94770c44612e8886868b594"
   },
   "resources/views/elitvid/admin/flowers/form.blade.php": {
-    "mtime": 1796362843.1414952,
-    "seen": 1796363073.165461,
-    "ast_hash": "27505fdf74f03bc20e26badac56c878c",
-    "semantic_hash": "27505fdf74f03bc20e26badac56c878c"
+    "mtime": 1796757485.7913473,
+    "seen": 1796786557.100113,
+    "ast_hash": "10e176d16b4df74a83cba1906f0875d5",
+    "semantic_hash": "10e176d16b4df74a83cba1906f0875d5"
   },
   "resources/views/elitvid/admin/flowers/index.blade.php": {
-    "mtime": 1796362843.1417615,
-    "seen": 1796363073.1655219,
-    "ast_hash": "81e92461a4f20fea83278ddb0c7bd384",
-    "semantic_hash": "81e92461a4f20fea83278ddb0c7bd384"
+    "mtime": 1796757485.7917852,
+    "seen": 1796786557.10016,
+    "ast_hash": "f7e139f96196f500406f8b6fd77a5d6f",
+    "semantic_hash": "f7e139f96196f500406f8b6fd77a5d6f"
   },
   "resources/views/elitvid/site/flowers.blade.php": {
-    "mtime": 1796731493.6387289,
-    "seen": 1796731505.557226,
-    "ast_hash": "8a085b68074a5f487d47b6948f170b1b",
-    "semantic_hash": "8a085b68074a5f487d47b6948f170b1b"
+    "mtime": 1796757681.8898292,
+    "seen": 1796786557.10148,
+    "ast_hash": "6a7ac2789f662ad64e31e105214688ff",
+    "semantic_hash": "6a7ac2789f662ad64e31e105214688ff"
   },
   "tests/Feature/FlowersAdminTest.php": {
-    "mtime": 1796362778.1626077,
-    "seen": 1796363073.179054,
-    "ast_hash": "223633f710c0f2ff1c0bbd9b8d5da057",
-    "semantic_hash": "223633f710c0f2ff1c0bbd9b8d5da057"
+    "mtime": 1796757412.284085,
+    "seen": 1796786557.1039622,
+    "ast_hash": "3e9debb7e4f20e887e78df36be3469e3",
+    "semantic_hash": "3e9debb7e4f20e887e78df36be3469e3"
   },
   "tests/Feature/FlowersPageTest.php": {
-    "mtime": 1796374820.7749178,
-    "seen": 1796376699.513313,
-    "ast_hash": "e7046889df0ee1f275810ebb63353dd3",
-    "semantic_hash": "e7046889df0ee1f275810ebb63353dd3"
+    "mtime": 1796757543.3371482,
+    "seen": 1796786557.10398,
+    "ast_hash": "662790f3501246f1106c5e1d63c3f716",
+    "semantic_hash": "662790f3501246f1106c5e1d63c3f716"
   },
   "tests/visual/form-labels.spec.ts": {
     "mtime": 1796372721.1307623,
@@ -5362,10 +5362,10 @@
     "semantic_hash": "ec1398390d6d3940f08effe963bd2fad"
   },
   "tests/Feature/ProductWithoutPhotoTest.php": {
-    "mtime": 1796715967.704414,
-    "seen": 1796718815.9315479,
-    "ast_hash": "2104ab03963226b8340b85ddec4f53e9",
-    "semantic_hash": "2104ab03963226b8340b85ddec4f53e9"
+    "mtime": 1796757412.283769,
+    "seen": 1796786557.104362,
+    "ast_hash": "84fc8fe45da685392f50e30014bd5c49",
+    "semantic_hash": "84fc8fe45da685392f50e30014bd5c49"
   },
   "tests/Feature/ImageDimensionsTest.php": {
     "mtime": 1796723814.2310715,
@@ -5408,5 +5408,59 @@
     "seen": 1796735309.946034,
     "ast_hash": "57706e4b27add8455a07385bd5772e47",
     "semantic_hash": "57706e4b27add8455a07385bd5772e47"
+  },
+  "app/DTO/FlowerGroupData.php": {
+    "mtime": 1796757453.002459,
+    "seen": 1796786557.070088,
+    "ast_hash": "5250ec3794673488cd309f7661784d09",
+    "semantic_hash": "5250ec3794673488cd309f7661784d09"
+  },
+  "app/Http/Controllers/Admin/FlowerGroupController.php": {
+    "mtime": 1796757453.0098944,
+    "seen": 1796786557.070705,
+    "ast_hash": "ed8a3dc520411fab35a0470695da7a29",
+    "semantic_hash": "ed8a3dc520411fab35a0470695da7a29"
+  },
+  "app/Http/Requests/FlowerGroupRequest.php": {
+    "mtime": 1796757453.0044293,
+    "seen": 1796786557.0724978,
+    "ast_hash": "dd09c542badd21421602ec73dfa8042c",
+    "semantic_hash": "dd09c542badd21421602ec73dfa8042c"
+  },
+  "app/Models/FlowerGroup.php": {
+    "mtime": 1796757424.512035,
+    "seen": 1796786557.073292,
+    "ast_hash": "4b36fe7b9bbc3f72fb909563fc09bb71",
+    "semantic_hash": "4b36fe7b9bbc3f72fb909563fc09bb71"
+  },
+  "app/Repositories/Admin/FlowerGroupRepository.php": {
+    "mtime": 1796757453.006332,
+    "seen": 1796786557.074257,
+    "ast_hash": "5f323640ca30b7ba7f7f8c564b359aab",
+    "semantic_hash": "5f323640ca30b7ba7f7f8c564b359aab"
+  },
+  "app/Services/Admin/FlowerGroupService.php": {
+    "mtime": 1796757453.008024,
+    "seen": 1796786557.075026,
+    "ast_hash": "2dfb2d5e1beb288945d735f39f7f9ee5",
+    "semantic_hash": "2dfb2d5e1beb288945d735f39f7f9ee5"
+  },
+  "database/migrations/2026_12_08_100000_create_flower_groups_table.php": {
+    "mtime": 1796757424.510299,
+    "seen": 1796786557.078424,
+    "ast_hash": "ad5738649e5ded45982b4f0db6a7fa9c",
+    "semantic_hash": "ad5738649e5ded45982b4f0db6a7fa9c"
+  },
+  "resources/views/elitvid/admin/flowers/group-form.blade.php": {
+    "mtime": 1796757485.7953832,
+    "seen": 1796786557.100137,
+    "ast_hash": "c94801ea902afdeb4b6e03d5d00c1013",
+    "semantic_hash": "c94801ea902afdeb4b6e03d5d00c1013"
+  },
+  "tests/Feature/FlowerGroupsAdminTest.php": {
+    "mtime": 1796757412.2871861,
+    "seen": 1796786557.103909,
+    "ast_hash": "c57b91d06392695d6513fbc84fc770f4",
+    "semantic_hash": "c57b91d06392695d6513fbc84fc770f4"
   }
 }

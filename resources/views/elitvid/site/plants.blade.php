@@ -25,8 +25,12 @@
         </section>
 
         <div class="rd-wrap">
-            <section class="rd-section rd-plants">
-                <h2>Коллекция растений</h2>
+            <h2 class="rd-flowers__title" id="plants-collection">Коллекция растений</h2>
+        </div>
+        {{-- светлый фон списка и «Примеров работ», как у «Цветов» (спека 038) --}}
+        <div class="rd-light">
+        <div class="rd-wrap">
+            <section class="rd-section rd-plants" aria-labelledby="plants-collection">
                 <ul class="rd-plants__list">
                     @foreach ($plants as $product)
                         @php($image = $product->mainImage())
@@ -47,13 +51,13 @@
                                 <form class="rd-plant__cart" method="post" action="{{ route('cart.update', ['product' => $product->id]) }}">
                                     @csrf
                                     <input type="hidden" name="quantity" value="0">
-                                    <button class="rd-btn rd-btn--ghost" type="submit">Удалить</button>
+                                    <button class="rd-btn rd-cart-btn rd-cart-btn--remove" type="submit">Удалить</button>
                                 </form>
                             @else
                                 <form class="rd-plant__cart" method="post" action="{{ route('cart.add') }}">
                                     @csrf
                                     <input type="hidden" name="product_id" value="{{ $product->id }}">
-                                    <button class="rd-btn rd-btn--ghost" type="submit">Добавить в корзину</button>
+                                    <button class="rd-btn rd-cart-btn" type="submit">Добавить в корзину</button>
                                 </form>
                             @endif
                         </li>
@@ -67,6 +71,7 @@
             @if(isset($pageContent->gallery) && $pageContent->gallery->active && $pageContent->gallery->images->isNotEmpty())
                 <x-elitvid.works title="Примеры работ" :images="$pageContent->gallery->images" />
             @endif
+        </div>
         </div>
     </main>
 @endsection

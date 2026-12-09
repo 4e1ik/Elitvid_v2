@@ -55,6 +55,11 @@
 | `POST` | `/admin/flowers` | admin_flowers.store | `Admin\FlowerController@store` | auth; роли: admin, manager, viewer; кроме: viewer |
 | `PUT` | `/admin/flowers/{flower}` | admin_flowers.update | `Admin\FlowerController@update` | auth; роли: admin, manager, viewer; кроме: viewer |
 | `DELETE` | `/admin/flowers/{flower}` | admin_flowers.destroy | `Admin\FlowerController@destroy` | auth; роли: admin, manager, viewer; роли: admin |
+| `GET` | `/admin/flower-groups/create` | admin_flower_groups.create | `Admin\FlowerGroupController@create` | auth; роли: admin, manager, viewer |
+| `GET` | `/admin/flower-groups/{flowerGroup}/edit` | admin_flower_groups.edit | `Admin\FlowerGroupController@edit` | auth; роли: admin, manager, viewer |
+| `POST` | `/admin/flower-groups` | admin_flower_groups.store | `Admin\FlowerGroupController@store` | auth; роли: admin, manager, viewer; кроме: viewer |
+| `PUT` | `/admin/flower-groups/{flowerGroup}` | admin_flower_groups.update | `Admin\FlowerGroupController@update` | auth; роли: admin, manager, viewer; кроме: viewer |
+| `DELETE` | `/admin/flower-groups/{flowerGroup}` | admin_flower_groups.destroy | `Admin\FlowerGroupController@destroy` | auth; роли: admin, manager, viewer; роли: admin |
 | `GET` | `/admin/users` | users.index | `Admin\UserController@index` | auth; роли: admin, manager, viewer; роли: admin |
 | `POST` | `/admin/users` | users.store | `Admin\UserController@store` | auth; роли: admin, manager, viewer; роли: admin |
 | `GET` | `/admin/users/create` | users.create | `Admin\UserController@create` | auth; роли: admin, manager, viewer; роли: admin |

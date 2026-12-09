@@ -24,6 +24,7 @@ class CreateFlowerRequest extends FormRequest
             'article' => ['nullable', 'string', 'max:50'],
             'active' => ['nullable', 'boolean'],
             'image' => ['required', new UploadedImageRule],
+            'flower_group_id' => ['required', 'integer', 'exists:flower_groups,id'],
         ];
     }
 
@@ -38,6 +39,8 @@ class CreateFlowerRequest extends FormRequest
             'size.max' => 'Размер не должен превышать :max символов.',
             'article.max' => 'Артикул не должен превышать :max символов.',
             'image.required' => 'Загрузите фото цветка.',
+            'flower_group_id.required' => 'Выберите группу.',
+            'flower_group_id.exists' => 'Выберите группу из списка.',
         ];
     }
 
@@ -51,6 +54,7 @@ class CreateFlowerRequest extends FormRequest
             size: $data['size'] ?? null,
             active: (bool) ($data['active'] ?? false),
             image: $this->file('image'),
+            groupId: (int) $data['flower_group_id'],
         );
     }
 }

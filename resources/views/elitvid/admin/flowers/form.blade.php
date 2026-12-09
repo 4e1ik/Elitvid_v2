@@ -30,6 +30,19 @@
                                 @error('name')<div class="text-danger">{{ $message }}</div>@enderror
                             </div>
                             <div class="form-group">
+                                <label for="flower_group_id">Группа (строка на сайте)</label>
+                                <select class="form-control" id="flower_group_id" name="flower_group_id" required>
+                                    <option value="">— выберите группу —</option>
+                                    @foreach($groups as $group)
+                                        <option value="{{ $group->id }}" @selected((int) old('flower_group_id', $flower?->flower_group_id) === $group->id)>{{ $group->name }}</option>
+                                    @endforeach
+                                </select>
+                                @if($groups->isEmpty())
+                                    <small class="text-muted">Групп нет — <a href="{{ route('admin_flower_groups.create') }}">добавьте группу</a>.</small>
+                                @endif
+                                @error('flower_group_id')<div class="text-danger">{{ $message }}</div>@enderror
+                            </div>
+                            <div class="form-group">
                                 <label for="size">Размер (необязательно)</label>
                                 <input class="form-control" type="text" id="size" name="size" maxlength="100"
                                        value="{{ old('size', $flower?->size) }}">

@@ -6,6 +6,7 @@ use App\Http\Controllers\Controller;
 use App\Http\Requests\CreateFlowerRequest;
 use App\Http\Requests\UpdateFlowerRequest;
 use App\Models\Flower;
+use App\Services\Admin\FlowerGroupService;
 use App\Services\Admin\FlowerService;
 use Illuminate\Contracts\View\View;
 use Illuminate\Http\RedirectResponse;
@@ -14,16 +15,17 @@ class FlowerController extends Controller
 {
     public function __construct(
         public FlowerService $flowerService,
+        public FlowerGroupService $groupService,
     ) {}
 
     public function index(): View
     {
-        return view('elitvid.admin.flowers.index', ['flowers' => $this->flowerService->all()]);
+        return view('elitvid.admin.flowers.index', ['flowers' => $this->flowerService->all(), 'groups' => $this->groupService->all()]);
     }
 
     public function create(): View
     {
-        return view('elitvid.admin.flowers.form', ['flower' => null]);
+        return view('elitvid.admin.flowers.form', ['flower' => null, 'groups' => $this->groupService->all()]);
     }
 
     public function store(CreateFlowerRequest $request): RedirectResponse
@@ -35,7 +37,7 @@ class FlowerController extends Controller
 
     public function edit(Flower $flower): View
     {
-        return view('elitvid.admin.flowers.form', ['flower' => $flower->load('product.images')]);
+        return view('elitvid.admin.flowers.form', ['flower' => $flower->load('product.images'), 'groups' => $this->groupService->all()]);
     }
 
     public function update(UpdateFlowerRequest $request, Flower $flower): RedirectResponse

@@ -20,7 +20,7 @@ class FlowerController extends Controller
         abort_if($flowers->currentPage() > max(1, $flowers->lastPage()), 404);
 
         return view('elitvid.site.flowers', [
-            'flowers' => $flowers,
+            'groups' => $flowers,
             'pageContent' => $this->pageContentRepository->getPageContent(page: 'flowers'),
         ]);
     }

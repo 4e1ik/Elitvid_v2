@@ -2700,3 +2700,269 @@ span.rd-pagination__arrow {
         flex: 1;
     }
 }
+
+/* «Цветы» — новый кадр: светлый фон списка, строка-группа со стрелками, попап цветка (спека 038) */
+.rd-light {
+    padding: 1px 0 64px;
+    background: #fffbf7;
+    /* фон на всю ширину окна, хотя main уже: тень по бокам, без прибавки к ширине страницы */
+    box-shadow: 0 0 0 100vmax #fffbf7;
+    clip-path: inset(0 -100vmax);
+    color: #1a1b20;
+}
+
+.rd-page .rd-light h2,
+.rd-page .rd-light .rd-seo,
+.rd-page .rd-light .rd-seo p,
+.rd-page .rd-light .rd-seo li,
+.rd-light .rd-plant,
+.rd-light .rd-pagination,
+.rd-light .rd-pagination__page,
+.rd-light .rd-pagination__arrow {
+    color: #1a1b20;
+}
+
+@media (hover: hover) {
+    .rd-light a.rd-pagination__page:hover,
+    .rd-light a.rd-pagination__arrow:hover {
+        background: rgba(26, 27, 32, 0.08);
+    }
+}
+
+/* размеры — кадр «цветы» 341:24617 и «поп ап» 341:24840 копии fFiAZXSmWpQpevTsjKSK9y */
+.rd-flower {
+    padding: 21px 0 9px 36px;
+}
+
+.rd-flower__variant {
+    display: flex;
+    flex: 1 1 auto;
+    align-items: center;
+    gap: 80px;
+    min-width: 0;
+}
+
+.rd-flower__variant[hidden] {
+    display: none;
+}
+
+.rd-flower__photo {
+    flex: 0 0 179px;
+    height: 179px;
+    padding: 0;
+    border: 0;
+    background: none;
+    cursor: zoom-in;
+}
+
+.rd-flower__photo img {
+    object-fit: cover;
+    object-position: center;
+}
+
+.rd-page .rd-section .rd-flower .rd-plant__size,
+.rd-page .rd-flower-popup .rd-plant__size {
+    font-family: "Montserrat-SemiBold", sans-serif;
+    font-weight: 600;
+}
+
+.rd-flower .rd-plant__cart {
+    margin-bottom: 26px;
+}
+
+.rd-flower__arrow {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 36px;
+    height: 36px;
+    padding: 0;
+    border: 0;
+    border-radius: 24px;
+    background: none;
+    color: inherit;
+    cursor: pointer;
+}
+
+.rd-flower__arrow:hover {
+    background: rgba(127, 127, 127, 0.2);
+}
+
+.rd-flower > .rd-flower__arrow {
+    position: absolute;
+    /* по центру фото: верхний отступ строки 21px + половина фото */
+    top: calc(21px + 89.5px - 18px);
+}
+
+.rd-flower > .rd-flower__arrow--prev {
+    left: 0;
+}
+
+.rd-flower > .rd-flower__arrow--next {
+    left: calc(36px + 179px);
+}
+
+.rd-cart-btn {
+    width: 269px;
+    height: 50px;
+    background: #b0ff8e;
+    color: #1a1b20;
+    font-size: 16px;
+}
+
+.rd-cart-btn--remove {
+    background: #bdbdbd;
+}
+
+@media (hover: hover) {
+    .rd-cart-btn:hover {
+        background: #c8ffb0;
+    }
+
+    .rd-cart-btn--remove:hover {
+        background: #d0d0d0;
+    }
+}
+
+.rd-flower-popup.is-open {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 80;
+    padding: 24px 16px;
+    box-sizing: border-box;
+    background: rgba(151, 151, 151, 0.18);
+}
+
+.rd-flower-popup__panel {
+    display: flex;
+    flex-direction: column;
+    width: min(570px, 100%);
+    max-height: calc(100vh - 48px);
+    margin: auto;
+    padding: 25px 37px 27px;
+    overflow: auto;
+    box-sizing: border-box;
+    background: #1a1b20;
+    border: 2px solid var(--rd-accent, #b0ff8e);
+    border-radius: 8px;
+    color: #fff;
+}
+
+.rd-flower-popup__media {
+    display: grid;
+    grid-template-columns: 36px 1fr 36px;
+    align-items: center;
+    gap: 5px;
+}
+
+.rd-flower-popup__img {
+    width: 100%;
+    aspect-ratio: 1;
+    object-fit: cover;
+}
+
+.rd-flower-popup__body {
+    display: flex;
+    flex-direction: column;
+    gap: 35px;
+    margin-top: 12px;
+    /* текст начинается по левому краю фото: стрелка 36px + зазор 5px */
+    padding: 0 41px;
+}
+
+.rd-flower-popup__body .rd-plant__info {
+    gap: 10px;
+}
+
+.rd-page .rd-flower-popup .rd-plant__name,
+.rd-page .rd-flower-popup .rd-plant__size {
+    margin: 0;
+    font-family: "Montserrat-SemiBold", sans-serif;
+    font-size: 18px;
+    font-weight: 600;
+    overflow-wrap: anywhere;
+}
+
+.rd-flower-popup .rd-plant__cart {
+    align-self: center;
+    margin: 0;
+}
+
+@media (max-width: 900px) {
+    .rd-flower {
+        padding-left: 36px;
+    }
+
+    .rd-flower__variant {
+        flex-wrap: wrap;
+        gap: 24px 60px;
+    }
+
+    .rd-flower__photo {
+        flex-basis: 120px;
+        height: 120px;
+    }
+
+    .rd-flower > .rd-flower__arrow {
+        top: calc(21px + 60px - 18px);
+    }
+
+    .rd-flower > .rd-flower__arrow--next {
+        left: calc(36px + 120px);
+    }
+
+    .rd-flower .rd-plant__info {
+        flex-basis: calc(100% - 180px);
+    }
+
+    .rd-flower .rd-plant__cart {
+        margin-bottom: 15px;
+    }
+}
+
+@media (max-width: 640px) {
+    .rd-cart-btn,
+    .rd-flower .rd-plant__cart {
+        width: 100%;
+    }
+
+    .rd-flower__variant {
+        gap: 16px;
+    }
+
+    /* рядом с фото на 320 px название рвётся посреди слова — текст под фото */
+    .rd-flower .rd-plant__info {
+        flex-basis: 100%;
+    }
+
+    .rd-flower-popup__panel {
+        padding: 16px 4px 20px;
+    }
+
+    .rd-flower-popup .rd-plant__cart,
+    .rd-flower-popup .rd-cart-btn {
+        width: 100%;
+    }
+
+    .rd-flower-popup .rd-plant__cart {
+        align-self: stretch;
+    }
+}
+
+/* заголовок «Коллекции цветов» стоит на тёмном фоне над светлой полосой, как в кадре */
+.rd-page h2.rd-flowers__title {
+    margin: 48px 0 24px;
+    font-size: 40px;
+}
+
+.rd-light .rd-flowers {
+    margin-top: 24px;
+}
+
+@media (max-width: 900px) {
+    .rd-page h2.rd-flowers__title {
+        margin-top: 32px;
+        font-size: 24px;
+    }
+}

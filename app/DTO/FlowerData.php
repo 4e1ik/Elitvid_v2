@@ -12,5 +12,6 @@ final readonly class FlowerData
         public ?string $size,
         public bool $active,
         public ?UploadedFile $image,
+        public int $groupId,
     ) {}
 }
