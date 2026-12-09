@@ -138,7 +138,7 @@
 | Проверка | `AddToCartRequest`, `UpdateCartRequest`, `PlaceOrderRequest` |
 | Запись | `app/Repositories/OrderRepository.php`, `app/Models/Order.php`, `app/Models/OrderItem.php` (`article` — артикул на момент заявки) |
 | Кнопки на карточке | `resources/views/components/elitvid/cart-buttons.blade.php` |
-| Без перезагрузки (039) | `components/elitvid/cart-toggle.blade.php` — обе формы товара (`data-cart-product`, `data-cart-action`), лишняя `hidden`; `redesign.js` шлёт фоном с `Accept: application/json` (`cart.add`, `cart.update` отвечают JSON), переключает формы товара; не 2xx / нет сети — обычная отправка. Используется в `cart-buttons`, `flowers`, `plants`; страница корзины — с перезагрузкой |
+| Без перезагрузки (039) | `components/elitvid/cart-toggle.blade.php` — обе формы товара (`data-cart-product`, `data-cart-action`), лишняя `hidden`; `redesign.js` шлёт фоном с `Accept: application/json` (`cart.add`, `cart.update` отвечают JSON), переключает формы товара; не 2xx / нет сети — обычная отправка. Используется в `cart-buttons`, `flowers`, `plants`. Страница корзины: формы «Удалить» и «Очистить» с `data-cart-refresh` — `redesign.js` шлёт фоном, сервер отвечает переходом на `/cart`, блок `section.cart-page` подменяется свежим; если впервые появилось окно заказа — полная загрузка |
 | Админка | `app/Http/Controllers/Admin/OrderController.php`, `app/Services/Admin/OrderService.php` (`/admin/orders`, `/admin/orders/export`) |
 
 ## Админка и пользователи

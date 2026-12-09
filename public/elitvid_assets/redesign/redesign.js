@@ -271,6 +271,50 @@ document.addEventListener("DOMContentLoaded", function () {
         });
     });
 
+    // Страница корзины: «Удалить» и «Очистить корзину» уходят фоном, сервер отвечает переходом на корзину —
+    // её свежий блок встаёт на место старого (пустая корзина, сообщения — как при загрузке). Спека 039.
+    document.addEventListener("submit", function (event) {
+        var form = event.target;
+        if (!form.hasAttribute || !form.hasAttribute("data-cart-refresh") || !window.fetch || !window.DOMParser) {
+            return;
+        }
+        event.preventDefault();
+        if (form.getAttribute("aria-busy") === "true") {
+            return;
+        }
+        form.setAttribute("aria-busy", "true");
+        var cartUrl = new URL(form.getAttribute("data-cart-refresh"), location.href);
+        fetch(form.action, { method: "POST", body: new FormData(form), credentials: "same-origin" })
+            .then(function (response) {
+                if (!response.ok || new URL(response.url).pathname !== cartUrl.pathname) {
+                    throw new Error(String(response.status));
+                }
+                return response.text();
+            })
+            .then(function (html) {
+                var page = new DOMParser().parseFromString(html, "text/html");
+                var fresh = page.querySelector("section.cart-page");
+                var old = document.querySelector("section.cart-page");
+                if (!fresh || !old) {
+                    throw new Error("no cart");
+                }
+                // окно заявки рисуется только с кнопкой «Оставить заявку»; появилась впервые — нужна полная страница
+                if (page.querySelector(".popup_order") && !document.querySelector(".popup_order")) {
+                    location.assign(cartUrl.href);
+                    return;
+                }
+                old.replaceWith(fresh);
+                var next = fresh.querySelector(".cart-page__remove button, .cart-page__cta");
+                if (next) {
+                    next.focus();
+                }
+            })
+            .catch(function () {
+                form.removeAttribute("aria-busy");
+                HTMLFormElement.prototype.submit.call(form);
+            });
+    });
+
     document.querySelectorAll("[data-rd-close]").forEach(function (button) {
         button.addEventListener("click", function () {
             if (form) {
