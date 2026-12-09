@@ -2435,7 +2435,6 @@ main .offered_products--urns .offered_product_slider .swiper-slide .direction__l
     flex: 0 0 177px;
     height: 220px;
     position: relative;
-    background: url("images/plant-circle.svg") center bottom / 177px 177px no-repeat;
 }
 
 .rd-plant__photo img {
@@ -2576,7 +2575,6 @@ span.rd-pagination__arrow {
     .rd-plant__photo {
         flex-basis: 120px;
         height: 150px;
-        background-size: 120px 120px;
     }
 
     .rd-plant__info {
@@ -2704,9 +2702,9 @@ span.rd-pagination__arrow {
 /* «Цветы» — новый кадр: светлый фон списка, строка-группа со стрелками, попап цветка (спека 038) */
 .rd-light {
     padding: 1px 0 64px;
-    background: #fffbf7;
+    background: #fffaf6;
     /* фон на всю ширину окна, хотя main уже: тень по бокам, без прибавки к ширине страницы */
-    box-shadow: 0 0 0 100vmax #fffbf7;
+    box-shadow: 0 0 0 100vmax #fffaf6;
     clip-path: inset(0 -100vmax);
     color: #1a1b20;
 }
