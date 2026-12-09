@@ -22,6 +22,7 @@
 | `DELETE` | `/admin/images/{image}/delete` | images.destroy | `Admin\ImageController@destroy` | auth; роли: admin, manager, viewer; роли: admin |
 | `PUT` | `/admin/images/{image}/update` | images.update | `Admin\ImageController@update` | auth; роли: admin, manager, viewer; кроме: viewer |
 | `GET` | `/admin/mails` | admin_mails.index | `Admin\MailController@index` | auth; роли: admin, manager, viewer; роли: admin, manager |
+| `GET` | `/admin/mails/{mail}/file` | admin_mails.file | `Admin\MailController@file` | auth; роли: admin, manager, viewer; роли: admin, manager |
 | `GET` | `/admin/orders` | admin_orders.index | `Admin\OrderController@index` | auth; роли: admin, manager, viewer; роли: admin, manager |
 | `GET` | `/admin/orders/export` | admin_orders.export | `Admin\OrderController@export` | auth; роли: admin, manager, viewer; роли: admin, manager |
 | `GET` | `/admin/page-contents` | admin_page_contents.index | `Admin\PageContentController@index` | auth; роли: admin, manager, viewer |

@@ -21,7 +21,6 @@ use App\Http\Controllers\BenchController;
 use App\Http\Controllers\BollardsAndFencingController;
 use App\Http\Controllers\CartController;
 use App\Http\Controllers\FlowerController;
-use App\Http\Controllers\MailAttachmentController;
 use App\Http\Controllers\MailController;
 use App\Http\Controllers\MainController;
 use App\Http\Controllers\PlantController;
@@ -126,10 +125,6 @@ Route::post('/cart/items/{product}', [CartController::class, 'update'])->whereNu
 Route::post('/cart/clear', [CartController::class, 'clear'])->name('cart.clear');
 Route::post('/cart/order', [CartController::class, 'place'])->name('cart.place');
 
-Route::get('/storage/files/{filename}', [MailAttachmentController::class, 'show'])
-    ->where('filename', '[^/]+')
-    ->name('mail_attachment.show');
-
 Route::middleware(['auth', 'role.access:admin,manager,viewer'])->prefix('admin')->group(function () {
     Route::get('/', [AdminController::class, 'index'])->name('admin');
 
@@ -174,6 +169,9 @@ Route::middleware(['auth', 'role.access:admin,manager,viewer'])->prefix('admin')
     Route::get('/mails', [AdminMailController::class, 'index'])
         ->middleware('role.access:admin,manager')
         ->name('admin_mails.index');
+    Route::get('/mails/{mail}/file', [AdminMailController::class, 'file'])
+        ->middleware('role.access:admin,manager')
+        ->name('admin_mails.file');
 
     Route::middleware('role.access:admin,manager')->group(function () {
         Route::get('/orders', [AdminOrderController::class, 'index'])->name('admin_orders.index');
