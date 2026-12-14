@@ -13,7 +13,7 @@
                     <p>{!! $pageContent?->subtitle ?: 'Изготовим изделие любой сложности с арнаментом, логотипом, металлической вставкой по Вашему эскизу или чертежу!' !!}</p>
                 </div>
                 <div class="submit-application">
-                    <button class="submit-application--button open_popup_application">
+                    <button class="rd-btn rd-btn--accent open_popup_application" type="button">
                         Оставить заявку
                     </button>
                 </div>
@@ -24,7 +24,7 @@
                          class="main-page-up" loading="lazy">
                 </div>
                 <div class="submit-application submit-application--mobile">
-                    <button class="submit-application--button open_popup_application1 submit-application-button--mobile">
+                    <button class="rd-btn rd-btn--accent open_popup_application1" type="button">
                         Оставить заявку
                     </button>
                 </div>

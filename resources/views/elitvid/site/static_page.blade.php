@@ -16,7 +16,7 @@
                     <p>{!! $pageContent->subtitle ?? 'Описание новой статической страницы'!!}</p>
                 </div>
                 <div class="submit-application">
-                    <button class="submit-application--button open_popup_application">
+                    <button class="rd-btn rd-btn--accent open_popup_application" type="button">
                         Оставить заявку
                     </button>
                 </div>
@@ -32,8 +32,7 @@
                     <div class="image-gradient-overlay"></div>
                 </div>
                 <div class="submit-application submit-application--mobile">
-                    <button
-                        class="submit-application--button open_popup_application1 submit-application-button--mobile">
+                    <button class="rd-btn rd-btn--accent open_popup_application1" type="button">
                         Оставить заявку
                     </button>
                 </div>
