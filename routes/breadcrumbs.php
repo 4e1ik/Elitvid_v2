@@ -31,7 +31,7 @@ Breadcrumbs::for('rotundas_and_colonnades', fn (Trail $trail) => $trail->parent(
 Breadcrumbs::for('small_architectural_forms', fn (Trail $trail) => $trail->parent('directions')->push('Малые архитектурные формы', route('small_architectural_forms'))
 );
 
-Breadcrumbs::for('benches', fn (Trail $trail) => $trail->parent('directions')->push('Скамьи из камня', route('benches'))
+Breadcrumbs::for('benches', fn (Trail $trail) => $trail->parent('directions')->push('Скамьи', route('benches'))
 );
 
 Breadcrumbs::for('verona_benches', fn (Trail $trail) => $trail->parent('benches')->push('Коллекция Verona', route('verona_benches'))
@@ -58,7 +58,7 @@ Breadcrumbs::for('show_blog_post', fn (Trail $trail, string $slug) => $trail->pa
 )
 );
 
-Breadcrumbs::for('pots', fn (Trail $trail) => $trail->parent('directions')->push('Вазоны и кашпо', route('pots'))
+Breadcrumbs::for('pots', fn (Trail $trail) => $trail->parent('directions')->push('Кашпо', route('pots'))
 );
 
 Breadcrumbs::for('square_rectangular_pots', fn (Trail $trail) => $trail->parent('pots')->push('Квадратные и прямоугольные кашпо', route('square_rectangular_pots'))
