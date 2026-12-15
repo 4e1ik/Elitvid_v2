@@ -9,6 +9,7 @@ use App\Models\Urn;
 use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Http\UploadedFile;
+use Illuminate\Support\Facades\Schema;
 use Illuminate\Support\Facades\Storage;
 use Tests\TestCase;
 
@@ -103,6 +104,26 @@ class FlowersAdminTest extends TestCase
 
         $this->assertNull(Product::find($productId));
         $this->assertNull(Flower::find($flower->id));
+    }
+
+    // Спека 018, FR-005: удаление не зависит от ON DELETE CASCADE у flowers.product_id.
+    public function test_admin_deletes_flower_when_product_link_does_not_cascade(): void
+    {
+        $flower = $this->storedFlower();
+        $productId = $flower->product_id;
+
+        Schema::table('flowers', function ($table) {
+            $table->dropForeign(['product_id']);
+        });
+        Schema::table('flowers', function ($table) {
+            $table->foreign('product_id')->references('id')->on('products')->restrictOnDelete();
+        });
+
+        $this->as('admin')->delete(route('admin_flowers.destroy', $flower))
+            ->assertRedirect(route('admin_flowers.index'));
+
+        $this->assertNull(Flower::find($flower->id));
+        $this->assertNull(Product::find($productId));
     }
 
     public function test_guest_and_viewer_and_manager_limits(): void
