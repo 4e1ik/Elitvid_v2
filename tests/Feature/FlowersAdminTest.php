@@ -7,10 +7,12 @@ use App\Models\FlowerGroup;
 use App\Models\Product;
 use App\Models\Urn;
 use App\Models\User;
+use Illuminate\Database\QueryException;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Facades\Schema;
 use Illuminate\Support\Facades\Storage;
+use PDOException;
 use Tests\TestCase;
 
 class FlowersAdminTest extends TestCase
@@ -121,6 +123,32 @@ class FlowersAdminTest extends TestCase
 
         $this->as('admin')->delete(route('admin_flowers.destroy', $flower))
             ->assertRedirect(route('admin_flowers.index'));
+
+        $this->assertNull(Flower::find($flower->id));
+        $this->assertNull(Product::find($productId));
+    }
+
+    // MariaDB 1615 на проде: подготовленный DELETE из products не выполняется.
+    public function test_admin_deletes_flower_when_prepared_product_delete_must_be_reprepared(): void
+    {
+        $flower = $this->storedFlower();
+        $productId = $flower->product_id;
+
+        Product::deleting(function () {
+            throw new QueryException(
+                'mysql',
+                'delete from `products`',
+                [],
+                new PDOException('SQLSTATE[HY000]: General error: 1615 Prepared statement needs to be re-prepared'),
+            );
+        });
+
+        try {
+            $this->as('admin')->delete(route('admin_flowers.destroy', $flower))
+                ->assertRedirect(route('admin_flowers.index'));
+        } finally {
+            Product::flushEventListeners();
+        }
 
         $this->assertNull(Flower::find($flower->id));
         $this->assertNull(Product::find($productId));

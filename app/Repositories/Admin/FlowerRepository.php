@@ -6,6 +6,8 @@ use App\DTO\FlowerData;
 use App\Models\Flower;
 use App\Models\Product;
 use Illuminate\Database\Eloquent\Collection;
+use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\QueryException;
 use Illuminate\Support\Facades\DB;
 
 class FlowerRepository
@@ -43,8 +45,28 @@ class FlowerRepository
         // Сначала строка цветка, потом товар. Иначе база отвечает 1451,
         // если у flowers.product_id нет ON DELETE CASCADE (спека 018, FR-005).
         $product = $flower->product;
-        $flower->delete();
-        $product?->delete();
+        $this->deleteRow($flower);
+        if ($product) {
+            $this->deleteRow($product);
+        }
+    }
+
+    /**
+     * MariaDB на проде отвечает 1615 на подготовленный DELETE из products.
+     * Повтор тем же текстом запроса, без подготовленного statement.
+     */
+    private function deleteRow(Model $model): void
+    {
+        try {
+            $model->delete();
+        } catch (QueryException $e) {
+            if (! str_contains($e->getMessage(), '1615')) {
+                throw $e;
+            }
+
+            $table = str_replace('`', '', $model->getTable());
+            DB::unprepared('DELETE FROM `'.$table.'` WHERE `id` = '.(int) $model->getKey());
+        }
     }
 
     /**
