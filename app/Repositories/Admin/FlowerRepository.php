@@ -40,8 +40,11 @@ class FlowerRepository
 
     public function delete(Flower $flower): void
     {
-        // строка flowers удаляется каскадом
-        $flower->product->delete();
+        // Сначала строка цветка, потом товар. Иначе база отвечает 1451,
+        // если у flowers.product_id нет ON DELETE CASCADE (спека 018, FR-005).
+        $product = $flower->product;
+        $flower->delete();
+        $product?->delete();
     }
 
     /**
