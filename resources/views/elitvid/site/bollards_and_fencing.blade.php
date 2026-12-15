@@ -41,7 +41,7 @@
             }
         </style>
         <section class="prev_direction">
-            <h2>Формы каменных ограждений</h2>
+            <h2>Формы ограждений</h2>
             <div class="prev_directions__forms">
                 <div class="prev_directions__form">
                     <img src="{{asset('/elitvid_assets/newDesign/newDesign/imgs/bollards/BL-1.webp')}}" alt="{{$static_images_arr['/elitvid_assets/newDesign/newDesign/imgs/bollards/BL-1.webp'] ?? ''}}" loading="lazy">

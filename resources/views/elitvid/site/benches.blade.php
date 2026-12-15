@@ -25,7 +25,7 @@
 
         <div class="rd-wrap">
             <section class="rd-section">
-                <h2>Коллекции каменных скамеек</h2>
+                <h2>Коллекции скамеек</h2>
                 <div class="rd-forms rd-forms--side">
                     <x-elitvid.form-row side width="500" height="260" :image="$collectionImage('verona')" :alt="$collectionAlt('verona')" title="Verona" :href="route('verona_benches')">
                         Коллекция с потрясающими природными формами, гармонично впишется в любой ландшафт.
