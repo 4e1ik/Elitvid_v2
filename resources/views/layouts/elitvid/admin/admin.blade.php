@@ -57,6 +57,12 @@
     <![endif]-->
 {{--    <script src="https://cdn.tiny.cloud/1/mdjp1eslo1j3haievd435v10sarfluypkdbgvsfg9v49pt1e/tinymce/6/tinymce.min.js" referrerpolicy="origin"></script>--}}
     <script src="https://cdn.tiny.cloud/1/5tqxeiuo652g8b1elyvstf5y8cvuzvr9c3oduhku638ncvqs/tinymce/6/tinymce.min.js" referrerpolicy="origin"></script>
+    <script>
+        tinymce.overrideDefaults({
+            font_family_formats: 'Montserrat=Montserrat-Regular,sans-serif; Andale Mono=andale mono,times; Arial=arial,helvetica,sans-serif; Arial Black=arial black,avant garde; Book Antiqua=book antiqua,palatino; Comic Sans MS=comic sans ms,sans-serif; Courier New=courier new,courier; Georgia=georgia,palatino; Helvetica=helvetica; Impact=impact,chicago; Symbol=symbol; Tahoma=tahoma,arial,helvetica,sans-serif; Terminal=terminal,monaco; Times New Roman=times new roman,times; Trebuchet MS=trebuchet ms,geneva; Verdana=verdana,geneva; Webdings=webdings; Wingdings=wingdings,zapf dingbats',
+            content_style: "@font-face{font-family:'Montserrat-Regular';src:url('{{ asset('/elitvid_assets/newDesign/newDesign/fonts/Montserrat-Regular.woff2') }}') format('woff2');font-weight:400;font-style:normal;font-display:swap}"
+        });
+    </script>
 </head>
 
 <body id="mimin" class="dashboard">
