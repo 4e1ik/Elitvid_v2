@@ -1,3 +1,6 @@
+@php
+    $tileUrl = fn (string $key) => \App\Models\StaticPage::tileUrl($key, $menuPages);
+@endphp
 <footer class="rd-footer">
     <div class="rd-footer__grid">
         <a href="{{ route('home') }}">
@@ -20,11 +23,14 @@
                 <a href="{{ route('pots') }}">Кашпо</a>
                 <a href="{{ route('urns') }}">Урны</a>
                 <a href="{{ route('flowers') }}">Цветы</a>
-                <a href="{{ route('static_page', ['slug' => 'kamennye-navesy-i-parklety']) }}">Парклеты, навесы</a>
+                <a href="{{ $tileUrl('kamennye-navesy-i-parklety') }}">Парклеты, навесы</a>
                 <a href="{{ route('plants') }}">Растения</a>
-                <a href="{{ route('static_page', ['slug' => 'stolby-i-nakryvki-iz-kamnya']) }}">Столбы и накрывки</a>
+                <a href="{{ $tileUrl('stolby-i-nakryvki-iz-kamnya') }}">Столбы и накрывки</a>
                 <a href="{{ route('benches') }}">Скамьи</a>
-                <a href="{{ route('static_page', ['slug' => 'kamennye-rotondy-kolonny']) }}">Ротонды и колоннады</a>
+                <a href="{{ $tileUrl('kamennye-rotondy-kolonny') }}">Ротонды и колоннады</a>
+                @foreach ($extraStaticPages as $page)
+                    <a href="{{ route('static_page', ['slug' => $page->slug]) }}">{{ $page->catalogLabel() }}</a>
+                @endforeach
                 <a href="{{ route('flowerbeds') }}">Сборные клумбы</a>
             </div>
         </div>
@@ -48,10 +54,13 @@
                     <li><a href="{{ route('flowers') }}">Цветы</a></li>
                     <li><a href="{{ route('plants') }}">Растения</a></li>
                     <li><a href="{{ route('benches') }}">Скамьи</a></li>
-                    <li><a href="{{ route('static_page', ['slug' => 'kamennye-rotondy-kolonny']) }}">Ротонды и колоннады</a></li>
+                    <li><a href="{{ $tileUrl('kamennye-rotondy-kolonny') }}">Ротонды и колоннады</a></li>
                     <li><a href="{{ route('urns') }}">Урны</a></li>
-                    <li><a href="{{ route('static_page', ['slug' => 'kamennye-navesy-i-parklety']) }}">Парклеты, навесы</a></li>
-                    <li><a href="{{ route('static_page', ['slug' => 'stolby-i-nakryvki-iz-kamnya']) }}">Столбы и накрывки</a></li>
+                    <li><a href="{{ $tileUrl('kamennye-navesy-i-parklety') }}">Парклеты, навесы</a></li>
+                    <li><a href="{{ $tileUrl('stolby-i-nakryvki-iz-kamnya') }}">Столбы и накрывки</a></li>
+                    @foreach ($extraStaticPages as $page)
+                        <li><a href="{{ route('static_page', ['slug' => $page->slug]) }}">{{ $page->catalogLabel() }}</a></li>
+                    @endforeach
                     <li><a href="{{ route('flowerbeds') }}">Сборные клумбы</a></li>
                 </ul>
             </div>
