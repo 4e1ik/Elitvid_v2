@@ -60,7 +60,12 @@
     <script>
         tinymce.overrideDefaults({
             font_family_formats: 'Montserrat=Montserrat-Regular,sans-serif; Andale Mono=andale mono,times; Arial=arial,helvetica,sans-serif; Arial Black=arial black,avant garde; Book Antiqua=book antiqua,palatino; Comic Sans MS=comic sans ms,sans-serif; Courier New=courier new,courier; Georgia=georgia,palatino; Helvetica=helvetica; Impact=impact,chicago; Symbol=symbol; Tahoma=tahoma,arial,helvetica,sans-serif; Terminal=terminal,monaco; Times New Roman=times new roman,times; Trebuchet MS=trebuchet ms,geneva; Verdana=verdana,geneva; Webdings=webdings; Wingdings=wingdings,zapf dingbats',
-            content_style: "@font-face{font-family:'Montserrat-Regular';src:url('{{ asset('/elitvid_assets/newDesign/newDesign/fonts/Montserrat-Regular.woff2') }}') format('woff2');font-weight:400;font-style:normal;font-display:swap}"
+            style_formats_merge: true,
+            style_formats: [
+                { title: 'Montserrat Light 24', inline: 'span', styles: { 'font-family': 'Montserrat-Light, sans-serif', 'font-size': '24px' } },
+                { title: 'Montserrat Medium 32', inline: 'span', styles: { 'font-family': 'Montserrat-Medium, sans-serif', 'font-size': '32px' } }
+            ],
+            content_style: "@font-face{font-family:'Montserrat-Regular';src:url('{{ asset('/elitvid_assets/newDesign/newDesign/fonts/Montserrat-Regular.woff2') }}') format('woff2');font-weight:400;font-style:normal;font-display:swap}@font-face{font-family:'Montserrat-Light';src:url('{{ asset('/elitvid_assets/newDesign/newDesign/fonts/Montserrat-Light-cyrillic.woff2') }}') format('woff2');font-weight:300;font-style:normal;font-display:swap;unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}@font-face{font-family:'Montserrat-Light';src:url('{{ asset('/elitvid_assets/newDesign/newDesign/fonts/Montserrat-Light-latin.woff2') }}') format('woff2');font-weight:300;font-style:normal;font-display:swap;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}@font-face{font-family:'Montserrat-Medium';src:url('{{ asset('/elitvid_assets/newDesign/newDesign/fonts/Montserrat-Medium.woff2') }}') format('woff2');font-weight:500;font-style:normal;font-display:swap}"
         });
     </script>
 </head>
@@ -980,7 +985,7 @@
     tinymce.init({
         selector: 'input#input',
         plugins: 'anchor autolink charmap codesample emoticons image link lists media searchreplace table visualblocks wordcount',
-        toolbar: 'undo redo | blocks fontfamily fontsize | bold italic underline strikethrough | link image media table | align lineheight | numlist bullist indent outdent | emoticons charmap | removeformat',
+        toolbar: 'undo redo | blocks styles fontfamily fontsize | bold italic underline strikethrough | link image media table | align lineheight | numlist bullist indent outdent | emoticons charmap | removeformat',
     });
 </script>
 <script>
