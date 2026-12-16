@@ -3098,3 +3098,11 @@ main .prev_direction .prev_directions__forms .prev_directions__form .submit-appl
         min-width: 234px;
     }
 }
+
+/* Текст из редактора лежит во flex-секции. Неразрывная строка (линия из «_»)
+   не даёт блоку сжаться, а main обрезает вылезшее — на узком экране виден только левый край. */
+main .description .text {
+    min-width: 0;
+    max-width: 100%;
+    overflow-wrap: anywhere;
+}
