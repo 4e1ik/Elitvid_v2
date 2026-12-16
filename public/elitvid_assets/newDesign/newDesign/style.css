@@ -656,14 +656,7 @@ main .main .stages {
   flex-direction: column;
 }
 main .main .stages .image .image-gradient-overlay {
-  position: absolute;
-  top: 2em;
-  right: 34.421875em;
-  width: 14.140625em;
-  height: calc(100% - 2em);
-  background: linear-gradient(to right, #1A1B20 0%, rgba(26, 27, 32, 0) 100%);
-  z-index: -1;
-  pointer-events: none;
+  display: none;
 }
 main .main .main-page-up {
   position: absolute;
@@ -671,6 +664,11 @@ main .main .main-page-up {
   top: 2em;
   right: -8em;
   z-index: -2;
+  -webkit-mask-image: linear-gradient(to bottom, transparent, #000 13%, #000 78%, transparent), linear-gradient(to right, transparent, #000 24%, #000 94%, transparent);
+  -webkit-mask-composite: source-in;
+  mask-image: linear-gradient(to bottom, transparent, #000 13%, #000 78%, transparent), linear-gradient(to right, transparent, #000 24%, #000 94%, transparent);
+  mask-composite: intersect;
+  mask-mode: alpha;
 }
 main .main .stages--text {
   display: flex;
@@ -2459,10 +2457,6 @@ main section.decor-bleed {
     max-width: calc(100% - 2 * var(--edge));
   }
 }
-main .decor-bleed .stages .image .image-gradient-overlay {
-  right: calc(34.421875em + var(--edge));
-}
-
 main .decor-bleed.technique-blitz .background-img {
   right: calc(var(--edge) - 8em);
   max-width: calc(100% - 2 * var(--edge));

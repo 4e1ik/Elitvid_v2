@@ -6,7 +6,7 @@
     <meta http-equiv="X-UA-Compatible" content="ie=edge">
     <meta name="yandex-verification" content="3d561315259a84fe"/>
     <!-- Preload критических ресурсов -->
-    <link rel="preload" href="{{asset('/elitvid_assets/newDesign/newDesign/style.css')}}?v=1.9" as="style">
+    <link rel="preload" href="{{asset('/elitvid_assets/newDesign/newDesign/style.css')}}?v=1.10" as="style">
     <link rel="preload" href="{{asset('/elitvid_assets/newDesign/newDesign/imgs/logo/logo.svg')}}" as="image">
     {{-- шрифты плашки cookies, шапки и заголовка первого экрана — вместе с CSS, иначе подмена шрифта сдвигает вёрстку (CLS, спека 033) --}}
     <link rel="preload" href="{{asset('/elitvid_assets/newDesign/newDesign/fonts/Montserrat-Regular.woff2')}}" as="font" type="font/woff2" crossorigin>
@@ -16,7 +16,7 @@
     <link rel="stylesheet" href="{{asset('/elitvid_assets/newDesign/newDesign/reset.css')}}">
     {{--    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css"/>--}}
     @stack('swiper')
-    <link rel="stylesheet" href="{{asset('/elitvid_assets/newDesign/newDesign/style.css')}}?v=1.9">
+    <link rel="stylesheet" href="{{asset('/elitvid_assets/newDesign/newDesign/style.css')}}?v=1.10">
     <link rel="stylesheet" href="{{asset('/elitvid_assets/redesign/redesign.css')}}?v=3.43">
 
     {{--<script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>--}}
