@@ -24,7 +24,6 @@
                 <a href="{{ route('plants') }}">Растения</a>
                 <a href="{{ route('static_page', ['slug' => 'stolby-i-nakryvki-iz-kamnya']) }}">Столбы и накрывки</a>
                 <a href="{{ route('benches') }}">Скамьи</a>
-                <span>Навесы и беседки</span>
                 <a href="{{ route('static_page', ['slug' => 'kamennye-rotondy-kolonny']) }}">Ротонды и колоннады</a>
                 <a href="{{ route('flowerbeds') }}">Сборные клумбы</a>
             </div>
@@ -53,7 +52,6 @@
                     <li><a href="{{ route('urns') }}">Урны</a></li>
                     <li><a href="{{ route('static_page', ['slug' => 'kamennye-navesy-i-parklety']) }}">Парклеты, навесы</a></li>
                     <li><a href="{{ route('static_page', ['slug' => 'stolby-i-nakryvki-iz-kamnya']) }}">Столбы и накрывки</a></li>
-                    <li><span>Навесы и беседки</span></li>
                     <li><a href="{{ route('flowerbeds') }}">Сборные клумбы</a></li>
                 </ul>
             </div>

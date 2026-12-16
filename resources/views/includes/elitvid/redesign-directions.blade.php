@@ -21,6 +21,5 @@
     <x-elitvid.direction-card :href="route('static_page', ['slug' => 'kamennye-rotondy-kolonny'])" :image="$tileImage('kamennye-rotondy-kolonny', 'rotunda')" :label="$tileLabel('kamennye-rotondy-kolonny', 'Ротонды и колоннады')" :alt="$tileAlt('kamennye-rotondy-kolonny')" />
     <x-elitvid.direction-card :href="route('static_page', ['slug' => 'kamennye-navesy-i-parklety'])" :image="$tileImage('kamennye-navesy-i-parklety', 'parklets')" :label="$tileLabel('kamennye-navesy-i-parklety', 'Парклеты, навесы')" :alt="$tileAlt('kamennye-navesy-i-parklety')" />
     <x-elitvid.direction-card :href="route('static_page', ['slug' => 'stolby-i-nakryvki-iz-kamnya'])" :image="$tileImage('stolby-i-nakryvki-iz-kamnya', 'pillars')" :label="$tileLabel('stolby-i-nakryvki-iz-kamnya', 'Столбы и накрывки')" :alt="$tileAlt('stolby-i-nakryvki-iz-kamnya')" />
-    <x-elitvid.direction-card :image="$photo('gazebo')" label="Навесы и беседки" />
     <x-elitvid.direction-card :href="route('urns')" :image="$tileImage('urns', 'urns')" :label="$tileLabel('urns', 'Урны')" :alt="$tileAlt('urns')" />
 </div>
