@@ -69,6 +69,6 @@ class CartController extends Controller
     {
         $this->cartService->place($request->toData());
 
-        return redirect()->route('cart.show')->with('success', 'Заявка принята.');
+        return redirect()->route('thank-you', ['referrer' => route('cart.show')]);
     }
 }

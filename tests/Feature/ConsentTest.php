@@ -76,7 +76,7 @@ class ConsentTest extends TestCase
     public function test_order_with_consent_is_accepted(): void
     {
         $this->cart()->post('/cart/order', $this->form(['consent' => '1']))
-            ->assertSessionHas('success', 'Заявка принята.');
+            ->assertRedirect(route('thank-you', ['referrer' => route('cart.show')]));
 
         $this->assertDatabaseCount('orders', 1);
     }

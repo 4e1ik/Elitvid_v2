@@ -160,7 +160,7 @@ class CartPageTest extends TestCase
                 'g-recaptcha-response' => 'token',
                 'consent' => '1',
             ])
-            ->assertRedirect(route('cart.show'));
+            ->assertRedirect(route('thank-you', ['referrer' => route('cart.show')]));
 
         $this->assertDatabaseHas('order_items', ['product_id' => $cube->id, 'article' => 'CH-0784']);
         $this->assertDatabaseHas('order_items', ['product_id' => $bench->id, 'article' => null]);

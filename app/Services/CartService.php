@@ -3,14 +3,13 @@
 namespace App\Services;
 
 use App\DTO\PlaceOrderData;
-use App\Mail\OrderMail;
+use App\Jobs\SendOrderMail;
 use App\Models\Order;
 use App\Models\Product;
 use App\Repositories\CartRepository;
 use App\Repositories\OrderRepository;
 use App\Repositories\ProductRepository;
 use Illuminate\Support\Facades\Log;
-use Illuminate\Support\Facades\Mail;
 use Illuminate\Validation\ValidationException;
 
 class CartService
@@ -176,14 +175,8 @@ class CartService
             $products
         ));
 
-        try {
-            // тот же адрес, что MailController::send
-            Mail::to('el_vid@mail.ru')->send(new OrderMail($order));
-        } catch (\Throwable $e) {
-            // заказ уже сохранён: сбой почты не должен его терять
-            Log::error(sprintf('Письмо по заказу #%d не отправлено: %s', $order->id, $e->getMessage()));
-            $this->orders->markMailFailed($order);
-        }
+        // письмо уходит после ответа, страница «спасибо» не ждёт почту
+        SendOrderMail::dispatch($order)->afterResponse();
 
         $this->clear();
 

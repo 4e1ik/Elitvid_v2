@@ -40,7 +40,7 @@ class CartOrderTest extends TestCase
                 'g-recaptcha-response' => 'token',
                 'consent' => '1',
             ])
-            ->assertRedirect(route('cart.show'));
+            ->assertRedirect(route('thank-you', ['referrer' => route('cart.show')]));
 
         $this->assertDatabaseHas('orders', [
             'name' => 'Тест',
@@ -149,7 +149,7 @@ class CartOrderTest extends TestCase
     {
         Mail::fake();
 
-        $this->placeOrder()->assertRedirect(route('cart.show'))->assertSessionHas('success', 'Заявка принята.');
+        $this->placeOrder()->assertRedirect(route('thank-you', ['referrer' => route('cart.show')]));
 
         Mail::assertSent(OrderMail::class, 1);
         Mail::assertSent(OrderMail::class, function (OrderMail $mail) {
@@ -171,8 +171,7 @@ class CartOrderTest extends TestCase
         $admin = User::factory()->create(['role' => 'admin']);
 
         $this->placeOrder()
-            ->assertRedirect(route('cart.show'))
-            ->assertSessionHas('success', 'Заявка принята.')
+            ->assertRedirect(route('thank-you', ['referrer' => route('cart.show')]))
             ->assertSessionHas('cart', []);
 
         $order = Order::firstOrFail();
