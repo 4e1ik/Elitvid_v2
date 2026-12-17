@@ -132,7 +132,7 @@
             @else
                 <ul class="cart-page__lines">
                     @foreach($lines as $line)
-                        <li class="cart-page__line">
+                        <li class="cart-page__line" data-cart-line>
                             @if(!empty($line['image']))
                                 <img class="cart-page__photo" src="{{ $line['image'] }}" alt="{{ $line['name'] }}" width="160" height="160" loading="lazy">
                             @endif
@@ -142,15 +142,15 @@
                                     <p class="cart-page__note cart-page__note--bad">Уберите этот товар, чтобы отправить заявку.</p>
                                 @endif
                                 <div class="cart-page__qty">
-                                    <form method="post" action="{{ route('cart.update', $line['product_id']) }}" data-cart-refresh="{{ route('cart.show') }}">
+                                    <form method="post" action="{{ route('cart.update', $line['product_id']) }}" data-cart-live>
                                         @csrf
-                                        <input type="hidden" name="quantity" value="{{ max(0, $line['quantity'] - 1) }}">
+                                        <input type="hidden" name="quantity" value="{{ max(0, $line['quantity'] - 1) }}" data-line-minus>
                                         <input type="hidden" name="size" value="{{ $line['line_size'] }}">
                                         <button class="rd-qty__side" type="submit" aria-label="Уменьшить количество">−</button>
                                     </form>
-                                    <span>{{ $line['quantity'] }} шт.</span>
+                                    <span data-line-qty>{{ $line['quantity'] }} шт.</span>
                                     @if($line['available'])
-                                        <form method="post" action="{{ route('cart.add') }}" data-cart-refresh="{{ route('cart.show') }}">
+                                        <form method="post" action="{{ route('cart.add') }}" data-cart-live>
                                             @csrf
                                             <input type="hidden" name="product_id" value="{{ $line['product_id'] }}">
                                             <input type="hidden" name="size" value="{{ $line['line_size'] }}">
@@ -192,7 +192,7 @@
                                     <p class="rd-plant__price">{{ $line['price'] }}</p>
                                 @endif
                             </div>
-                            <form class="cart-page__remove" method="post" action="{{ route('cart.update', $line['product_id']) }}" data-cart-refresh="{{ route('cart.show') }}">
+                            <form class="cart-page__remove" method="post" action="{{ route('cart.update', $line['product_id']) }}" data-cart-live>
                                 @csrf
                                 <input type="hidden" name="quantity" value="0">
                                 <input type="hidden" name="size" value="{{ $line['line_size'] }}">

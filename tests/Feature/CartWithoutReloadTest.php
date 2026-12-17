@@ -91,7 +91,8 @@ class CartWithoutReloadTest extends TestCase
         $urn = $this->urn();
 
         $html = $this->withSession(['cart' => [$urn->id => 1]])->get(route('cart.show'))->getContent();
-        $this->assertSame(4, substr_count($html, 'data-cart-refresh="'.route('cart.show').'"')); // «−», «+», «Удалить» и «Очистить корзину»
+        $this->assertSame(3, substr_count($html, 'data-cart-live')); // «−», «+» и «Удалить» меняют строку без перезагрузки
+        $this->assertSame(1, substr_count($html, 'data-cart-refresh="'.route('cart.show').'"')); // «Очистить корзину»
         $this->assertStringNotContainsString('data-cart-product', $html);
     }
 }

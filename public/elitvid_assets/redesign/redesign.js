@@ -354,8 +354,78 @@ document.addEventListener("DOMContentLoaded", function () {
         });
     });
 
-    // Страница корзины: «Удалить» и «Очистить корзину» уходят фоном, сервер отвечает переходом на корзину —
-    // её свежий блок встаёт на место старого (пустая корзина, сообщения — как при загрузке). Спека 039.
+    function replaceCartSection() {
+        return fetch(location.pathname + location.search, {
+            credentials: "same-origin",
+            headers: { "X-Requested-With": "XMLHttpRequest" }
+        }).then(function (response) {
+            if (!response.ok) {
+                throw new Error(String(response.status));
+            }
+            return response.text();
+        }).then(function (html) {
+            var page = new DOMParser().parseFromString(html, "text/html");
+            var fresh = page.querySelector("section.cart-page");
+            var old = document.querySelector("section.cart-page");
+            if (!fresh || !old) {
+                throw new Error("no cart");
+            }
+            old.replaceWith(fresh);
+            if (fresh.hasAttribute("data-cart-total")) {
+                setCartCount(fresh.getAttribute("data-cart-total"));
+            }
+        });
+    }
+
+    // «−», «+» и «Удалить» меняют только строку. Вся страница не перезагружается.
+    document.addEventListener("submit", function (event) {
+        var form = event.target;
+        if (!form.hasAttribute || !form.hasAttribute("data-cart-live") || !window.fetch) {
+            return;
+        }
+        event.preventDefault();
+        event.stopImmediatePropagation();
+        var line = form.closest("[data-cart-line]");
+        if (!line || line.getAttribute("aria-busy") === "true") {
+            return;
+        }
+        line.setAttribute("aria-busy", "true");
+        fetch(form.action, {
+            method: "POST",
+            body: new FormData(form),
+            headers: { "Accept": "application/json", "X-Requested-With": "XMLHttpRequest" },
+            credentials: "same-origin"
+        }).then(function (response) {
+            if (!response.ok) {
+                throw new Error(String(response.status));
+            }
+            return response.json();
+        }).then(function (data) {
+            line.removeAttribute("aria-busy");
+            setCartCount(data.count);
+            var qty = Number(data.quantity) || 0;
+            if (qty < 1) {
+                var hadOrder = !!document.querySelector(".open-order");
+                line.remove();
+                if (!document.querySelector("[data-cart-line]") || !hadOrder) {
+                    replaceCartSection();
+                }
+                return;
+            }
+            var label = line.querySelector("[data-line-qty]");
+            if (label) {
+                label.textContent = qty + " шт.";
+            }
+            var minus = line.querySelector("[data-line-minus]");
+            if (minus) {
+                minus.value = String(Math.max(0, qty - 1));
+            }
+        }).catch(function () {
+            line.removeAttribute("aria-busy");
+        });
+    });
+
+    // «Очистить корзину»: сервер отвечает переходом на корзину, свежий блок встаёт на место старого.
     document.addEventListener("submit", function (event) {
         var form = event.target;
         if (!form.hasAttribute || !form.hasAttribute("data-cart-refresh") || !window.fetch || !window.DOMParser) {
@@ -381,11 +451,6 @@ document.addEventListener("DOMContentLoaded", function () {
                 if (!fresh || !old) {
                     throw new Error("no cart");
                 }
-                // окно заявки рисуется только с кнопкой «Оставить заявку»; появилась впервые — нужна полная страница
-                if (page.querySelector(".popup_order") && !document.querySelector(".popup_order")) {
-                    location.assign(cartUrl.href);
-                    return;
-                }
                 old.replaceWith(fresh);
                 if (fresh.hasAttribute("data-cart-total")) {
                     setCartCount(fresh.getAttribute("data-cart-total"));
@@ -397,7 +462,6 @@ document.addEventListener("DOMContentLoaded", function () {
             })
             .catch(function () {
                 form.removeAttribute("aria-busy");
-                HTMLFormElement.prototype.submit.call(form);
             });
     });
 
