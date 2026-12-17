@@ -2959,11 +2959,14 @@ span.rd-pagination__arrow {
         width: 100%;
     }
 
-    .rd-flower .rd-plant__cart.rd-qty,
     .rd-plant__cart.rd-qty {
         width: auto;
-        align-self: flex-start;
         margin-right: 0;
+        margin-left: auto;
+    }
+
+    .rd-flower .rd-plant__cart.rd-qty {
+        align-self: flex-start;
         margin-left: 0;
     }
 
