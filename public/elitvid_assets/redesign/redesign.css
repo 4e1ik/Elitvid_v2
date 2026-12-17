@@ -3183,23 +3183,25 @@ main .description .text {
     overflow-wrap: anywhere;
 }
 
-/* счётчик в той же строке, справа от слова «Корзина» */
+/* бейдж на краю кнопки: ширина кнопки не зависит от числа */
 .rd-header__actions .js-cart-link {
-    gap: 6px;
-    width: auto;
-    min-width: 110px;
-    padding-right: 12px;
-    padding-left: 12px;
+    position: relative;
+    width: 110px;
+    overflow: visible;
 }
 
 .rd-cart-count {
+    position: absolute;
+    top: 50%;
+    right: 0;
+    transform: translate(50%, -50%);
     display: inline-flex;
-    flex: 0 0 auto;
     align-items: center;
     justify-content: center;
-    min-width: 18px;
+    box-sizing: border-box;
+    width: 22px;
     height: 18px;
-    padding: 0 5px;
+    padding: 0;
     border-radius: 9px;
     background: #b0ff8e;
     color: #1a1b20;
@@ -3211,6 +3213,14 @@ main .description .text {
 
 .rd-cart-count[hidden] {
     display: none;
+}
+
+.rd-header.is-open .rd-header__actions .js-cart-link {
+    padding-right: 26px;
+}
+
+.rd-header.is-open .rd-cart-count {
+    transform: translate(0, -50%);
 }
 
 /* одна сетка на все строки: одинаковые колонки, кнопки друг под другом */
