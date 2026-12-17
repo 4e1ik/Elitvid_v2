@@ -3192,9 +3192,8 @@ main .description .text {
 
 .rd-cart-count {
     position: absolute;
-    top: 50%;
-    right: 0;
-    transform: translate(50%, -50%);
+    top: -8px;
+    right: 6px;
     display: inline-flex;
     align-items: center;
     justify-content: center;
@@ -3220,7 +3219,8 @@ main .description .text {
 }
 
 .rd-header.is-open .rd-cart-count {
-    transform: translate(0, -50%);
+    top: -10px;
+    right: 0;
 }
 
 /* одна сетка на все строки: одинаковые колонки, кнопки друг под другом */
