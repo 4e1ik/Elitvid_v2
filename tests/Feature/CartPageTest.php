@@ -66,23 +66,59 @@ class CartPageTest extends TestCase
         $cube = $this->pot(['article' => 'CH-0784']);
         $bench = $this->bench();
 
-        $html = $this->withSession(['cart' => [$cube->id => 1, $bench->id => 1]])
+        $html = $this->withSession(['cart' => [
+            $cube->id => ['40x40x40' => 2],
+            $bench->id => ['L2875 мм B2630 мм H1200 мм' => 1],
+        ]])
             ->get(route('cart.show'))
             ->assertOk()
             ->assertSee('Ваша корзина')
             ->assertDontSee('Ваша корзина пуста')
             ->assertSee('storage/images/cube-main.webp')
             ->assertSee('CH-0784')
-            ->assertSeeInOrder(['40x40x40', '14 кг', '483,00 BYN', '50x50x50', '22 кг', '742,00 BYN'])
+            ->assertSee('40x40x40')
+            ->assertSee('14 кг')
+            ->assertSee('483,00 BYN')
+            ->assertSee('2 шт.')
+            ->assertSee('Уменьшить количество')
+            ->assertDontSee('50x50x50')
+            ->assertDontSee('742,00 BYN')
             ->assertSee('L2875 мм B2630 мм H1200 мм')
             ->assertSee('open-order')
             ->assertSee('Очистить корзину')
+            ->assertSee('data-cart-total="3"', false)
             ->getContent();
 
         // у скамейки нет цены — колонка «Стоимость» только у кашпо
         $this->assertSame(1, substr_count($html, '>Стоимость</th>'));
-        // пустой вариант кашпо не выводится: строк вариантов три (2 кашпо + 1 скамейка) плюс две строки заголовков
-        $this->assertSame(5, substr_count($html, '<tr>'));
+        // в корзине только добавленные размеры: один ряд кашпо, один ряд скамейки и две строки заголовков
+        $this->assertSame(4, substr_count($html, '<tr>'));
+    }
+
+    public function test_decreasing_on_the_cart_page_keeps_the_size(): void
+    {
+        $cube = $this->pot();
+
+        $this->withSession(['cart' => [$cube->id => ['40x40x40' => 2]]])
+            ->from(route('cart.show'))
+            ->post(route('cart.update', $cube), ['quantity' => 1, 'size' => '40x40x40'])
+            ->assertRedirect(route('cart.show'))
+            ->assertSessionHas('cart', [$cube->id => ['40x40x40' => 1]]);
+    }
+
+    public function test_pot_page_has_a_stepper_on_each_size(): void
+    {
+        $this->pot();
+
+        $html = $this->get(route('show_pot_product', ['collection' => 'square', 'slug' => 'cube']))
+            ->assertOk()
+            ->assertSee('Оставить заявку')
+            ->assertDontSee('Добавить в корзину')
+            ->getContent();
+
+        $this->assertSame(2, substr_count($html, 'data-cart-mode="size"'));
+        $this->assertStringContainsString('40x40x40', $html);
+        $this->assertStringContainsString('50x50x50', $html);
     }
 
     public function test_unavailable_product_has_no_details(): void

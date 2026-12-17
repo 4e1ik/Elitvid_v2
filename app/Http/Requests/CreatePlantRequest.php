@@ -24,6 +24,7 @@ class CreatePlantRequest extends FormRequest
             'length' => ['nullable', 'integer', 'min:1', 'max:9999'],
             'width' => ['nullable', 'integer', 'min:1', 'max:9999'],
             'height' => ['nullable', 'integer', 'min:1', 'max:9999'],
+            'price' => ['nullable', 'string', 'max:100'],
             'active' => ['nullable', 'boolean'],
             'image' => ['required', new UploadedImageRule],
         ];
@@ -41,6 +42,7 @@ class CreatePlantRequest extends FormRequest
             '*.integer' => 'Размер — целое число сантиметров.',
             '*.min' => 'Размер должен быть не меньше :min см.',
             '*.max' => 'Размер должен быть не больше :max см.',
+            'price.max' => 'Цена не должна превышать :max символов.',
             'image.required' => 'Загрузите фото растения.',
         ];
     }
@@ -55,6 +57,7 @@ class CreatePlantRequest extends FormRequest
             length: isset($data['length']) ? (int) $data['length'] : null,
             width: isset($data['width']) ? (int) $data['width'] : null,
             height: isset($data['height']) ? (int) $data['height'] : null,
+            price: filled($data['price'] ?? null) ? trim($data['price']) : null,
             active: (bool) ($data['active'] ?? false),
             image: $this->file('image'),
         );

@@ -26,16 +26,19 @@ class PlaceOrderRequest extends FormRequest
             ],
             'textarea' => 'max:100',
             'consent' => 'accepted',
-            'g-recaptcha-response' => ['required', function (string $attribute, mixed $value, \Closure $fail) {
-                $g_response = Http::asForm()->post('https://www.google.com/recaptcha/api/siteverify', [
-                    'secret' => config('services.recaptcha.secret_key'),
-                    'response' => $value,
-                    'remoteip' => request()->ip(),
-                ]);
-                if (! $g_response->json('success')) {
-                    $fail('Похоже, что вы - Робот!');
-                }
-            }],
+            // TEMP local: без ключей Google заказ не уходит. На проде (APP_ENV не local) проверка остаётся.
+            'g-recaptcha-response' => app()->environment('local')
+                ? ['nullable']
+                : ['required', function (string $attribute, mixed $value, \Closure $fail) {
+                    $g_response = Http::asForm()->post('https://www.google.com/recaptcha/api/siteverify', [
+                        'secret' => config('services.recaptcha.secret_key'),
+                        'response' => $value,
+                        'remoteip' => request()->ip(),
+                    ]);
+                    if (! $g_response->json('success')) {
+                        $fail('Похоже, что вы - Робот!');
+                    }
+                }],
         ];
     }
 

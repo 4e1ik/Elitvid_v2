@@ -21,6 +21,7 @@ class CreateFlowerRequest extends FormRequest
         return [
             'name' => ['required', 'string', 'max:255'],
             'size' => ['nullable', 'string', 'max:100'],
+            'price' => ['nullable', 'string', 'max:100'],
             'article' => ['nullable', 'string', 'max:50'],
             'active' => ['nullable', 'boolean'],
             'image' => ['required', new UploadedImageRule],
@@ -37,6 +38,7 @@ class CreateFlowerRequest extends FormRequest
             'name.required' => 'Укажите название цветка.',
             'name.max' => 'Название не должно превышать :max символов.',
             'size.max' => 'Размер не должен превышать :max символов.',
+            'price.max' => 'Цена не должна превышать :max символов.',
             'article.max' => 'Артикул не должен превышать :max символов.',
             'image.required' => 'Загрузите фото цветка.',
             'flower_group_id.required' => 'Выберите группу.',
@@ -52,6 +54,7 @@ class CreateFlowerRequest extends FormRequest
             name: $data['name'],
             article: $data['article'] ?? null,
             size: $data['size'] ?? null,
+            price: filled($data['price'] ?? null) ? trim($data['price']) : null,
             active: (bool) ($data['active'] ?? false),
             image: $this->file('image'),
             groupId: (int) $data['flower_group_id'],

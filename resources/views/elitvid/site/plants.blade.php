@@ -46,8 +46,9 @@
                                 @if ($product->article)
                                     <p class="rd-plant__article">{{ $product->article }}</p>
                                 @endif
+                                <p class="rd-plant__price" @unless(filled($product->plant->price)) aria-hidden="true" @endunless>{{ $product->plant->price }}</p>
                             </div>
-                            <x-elitvid.cart-toggle :product="$product->id" :in-cart="$product->in_cart" form-class="rd-plant__cart" button-class="rd-btn rd-cart-btn" remove-class="rd-cart-btn--remove" remove-label="Удалить" />
+                            <x-elitvid.cart-qty :product="$product->id" :qty="$product->cart_qty" form-class="rd-plant__cart" />
                         </li>
                     @endforeach
                 </ul>

@@ -33,10 +33,23 @@ class PlantsPageTest extends TestCase
             ->assertSee('Банановое дерево')
             ->assertSee('CH0001')
             ->assertSeeInOrder(['L', '95', 'W', '110', 'H', '135'])
-            ->assertSee('Добавить в корзину')
+            ->assertSee('В корзину')
             ->assertDontSee('Скрытая пальма')
             ->assertDontSee('Скачать каталог')
             ->assertDontSee('rd-pagination');
+    }
+
+    public function test_price_is_shown_only_when_filled(): void
+    {
+        $priced = $this->plant('Фикус');
+        $priced->plant->update(['price' => 'от 1 200 BYN']);
+        $this->plant('Кактус');
+
+        $html = $this->get(route('plants'))
+            ->assertSee('Кактус')
+            ->assertSeeInOrder(['Фикус', 'от 1 200 BYN'])
+            ->getContent();
+        $this->assertSame(1, substr_count($html, 'от 1 200 BYN'));
     }
 
     public function test_ten_per_page_in_order_of_adding(): void
@@ -95,7 +108,9 @@ class PlantsPageTest extends TestCase
             ->post(route('cart.add'), ['product_id' => $plant->id])
             ->assertRedirect(route('plants'));
 
-        $this->get(route('plants'))->assertSee('Удалить');
+        $plants = $this->get(route('plants'));
+        $plants->assertDontSee(' · 1', false);
+        $this->assertMatchesRegularExpression('/class="rd-qty__n"[^>]*>\s*1\s*</', $plants->getContent());
 
         $this->get(route('cart.show'))
             ->assertSee('Стрелиция')

@@ -2181,6 +2181,24 @@ main section.cart-page .cart-page__line::after {
     padding-bottom: 8px;
 }
 
+.cart-page__qty {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.cart-page__qty form {
+    display: flex;
+    margin: 0;
+}
+
+.cart-page__qty .rd-qty__side {
+    width: 36px;
+    height: 36px;
+    border-radius: 18px;
+    font-size: 18px;
+}
+
 .cart-page__remove {
     flex: 0 0 auto;
     margin: 0 0 0 auto;
@@ -2476,6 +2494,23 @@ main .offered_products--urns .offered_product_slider .swiper-slide .direction__l
     font-size: 18px;
     font-weight: 500;
     overflow-wrap: anywhere;
+}
+
+/* цена растения и цветка — под артикулом; пустая строка остаётся, чтобы карточка не прыгала */
+.rd-page .rd-section .rd-plant__price,
+.rd-page .rd-flower-popup .rd-plant__price,
+.cart-page .rd-plant__price {
+    margin: 0;
+    font-family: "Montserrat-SemiBold", sans-serif;
+    font-size: 18px;
+    font-weight: 600;
+    overflow-wrap: anywhere;
+}
+
+/* пустая цена занимает ту же строку, чтобы карточка не прыгала при смене вида */
+.rd-page .rd-section .rd-plant__price:empty::before,
+.rd-page .rd-flower-popup .rd-plant__price:empty::before {
+    content: "\00a0";
 }
 
 .rd-plant__cart {
@@ -2920,31 +2955,69 @@ span.rd-pagination__arrow {
 }
 
 @media (max-width: 640px) {
-    .rd-cart-btn,
-    .rd-flower .rd-plant__cart {
+    .rd-cart-btn {
         width: 100%;
+    }
+
+    .rd-flower .rd-plant__cart.rd-qty,
+    .rd-plant__cart.rd-qty {
+        width: auto;
+        align-self: flex-start;
+        margin-right: 0;
+        margin-left: 0;
     }
 
     .rd-flower__variant {
         gap: 16px;
     }
 
-    /* рядом с фото на 320 px название рвётся посреди слова — текст под фото */
+    /* фото и текст столбиком по центру строки; стрелки по краям фото */
+    .rd-flower {
+        --rd-flower-photo: min(240px, calc(100% - 88px));
+        padding-left: 0;
+    }
+
+    .rd-flower__variant {
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .rd-flower__photo {
+        width: var(--rd-flower-photo);
+        height: auto;
+        aspect-ratio: 1;
+        flex: 0 0 auto;
+    }
+
+    /* margin-top в процентах считается от ширины, поэтому стрелка садится на центр фото */
+    .rd-flower > .rd-flower__arrow {
+        top: 21px;
+        margin-top: calc((var(--rd-flower-photo) / 2) - 18px);
+    }
+
+    .rd-flower > .rd-flower__arrow--prev {
+        left: calc(50% - (var(--rd-flower-photo) / 2) - 36px);
+    }
+
+    .rd-flower > .rd-flower__arrow--next {
+        left: calc(50% + (var(--rd-flower-photo) / 2));
+    }
+
     .rd-flower .rd-plant__info {
         flex-basis: 100%;
+        align-items: flex-start;
+        align-self: stretch;
+        width: 100%;
+        text-align: left;
     }
 
     .rd-flower-popup__panel {
         padding: 16px 4px 20px;
     }
 
-    .rd-flower-popup .rd-plant__cart,
-    .rd-flower-popup .rd-cart-btn {
-        width: 100%;
-    }
-
-    .rd-flower-popup .rd-plant__cart {
-        align-self: stretch;
+    .rd-flower-popup .rd-plant__cart.rd-qty {
+        width: auto;
+        align-self: flex-start;
     }
 }
 
@@ -3105,4 +3178,264 @@ main .description .text {
     min-width: 0;
     max-width: 100%;
     overflow-wrap: anywhere;
+}
+
+/* счётчик в той же строке, справа от слова «Корзина» */
+.rd-header__actions .js-cart-link {
+    gap: 6px;
+    width: auto;
+    min-width: 110px;
+    padding-right: 12px;
+    padding-left: 12px;
+}
+
+.rd-cart-count {
+    display: inline-flex;
+    flex: 0 0 auto;
+    align-items: center;
+    justify-content: center;
+    min-width: 18px;
+    height: 18px;
+    padding: 0 5px;
+    border-radius: 9px;
+    background: #b0ff8e;
+    color: #1a1b20;
+    font-family: "Montserrat-Medium", sans-serif;
+    font-size: 11px;
+    line-height: 1;
+    pointer-events: none;
+}
+
+.rd-cart-count[hidden] {
+    display: none;
+}
+
+/* одна сетка на все строки: одинаковые колонки, кнопки друг под другом */
+body main .product .product__content .product_content__table .content_table__table:has(.rd-qty--size) {
+    align-items: stretch;
+    width: max-content;
+    max-width: 100%;
+}
+
+body main .product .product__content .product_content__table .table__row:has(.rd-qty--size),
+body main .product .product__content .product_content__table .content_table__table .table__row:has(.rd-qty--size) {
+    display: grid;
+    /* 1000x1000x1000 = 7.1em, 1000кг = 3em, «от 10 000,00 BYN» = 7.5em; кнопки 7.6em */
+    grid-template-columns: 7.4em 1px 3.3em 7.6em 7.6em;
+    column-gap: 1.1em;
+    align-items: center;
+    justify-content: stretch;
+    width: 100%;
+    box-sizing: border-box;
+}
+
+body main .product .product__content .product_content__table .table__row:has(.rd-qty--size) .table_row__size,
+body main .product .product__content .product_content__table .table__row:has(.rd-qty--size) .table_row__weight,
+body main .product .product__content .product_content__table .table__row:has(.rd-qty--size) .table_row__price,
+body main .product .product__content .product_content__table .content_table__table .table__row:has(.rd-qty--size) .table_row__size,
+body main .product .product__content .product_content__table .content_table__table .table__row:has(.rd-qty--size) .table_row__weight,
+body main .product .product__content .product_content__table .content_table__table .table__row:has(.rd-qty--size) .table_row__price {
+    width: auto;
+    max-width: 100%;
+    min-width: 0;
+}
+
+/* на узком экране кнопки не уезжают за край: они под размером, весом и ценой */
+@media (max-width: 900px) {
+    body main .product .product__content .product_content__table .content_table__table:has(.rd-qty--size) {
+        width: 100%;
+    }
+
+    body main .product .product__content .product_content__table .content_table__table .table__row:has(.rd-qty--size) {
+        grid-template-columns: minmax(0, 1.15fr) 1px minmax(0, 0.75fr) minmax(0, 1.4fr);
+        grid-template-areas:
+            "size line weight price"
+            "cart cart cart cart";
+        column-gap: 0.55em;
+        row-gap: 0.7em;
+        width: 100%;
+        padding: 0.75em 0.6em;
+    }
+
+    body main .product .product__content .product_content__table .content_table__table .table__row:has(.rd-qty--size) .table_row__size {
+        grid-area: size;
+    }
+
+    body main .product .product__content .product_content__table .content_table__table .table__row:has(.rd-qty--size) .table_row__vertical-line {
+        grid-area: line;
+        height: auto;
+        align-self: stretch;
+    }
+
+    body main .product .product__content .product_content__table .content_table__table .table__row:has(.rd-qty--size) .table_row__weight {
+        grid-area: weight;
+    }
+
+    body main .product .product__content .product_content__table .content_table__table .table__row:has(.rd-qty--size) .table_row__price {
+        grid-area: price;
+    }
+
+    body main .product .product__content .product_content__table .content_table__table .table__row:has(.rd-qty--size) .rd-qty--size {
+        grid-area: cart;
+        justify-self: end;
+    }
+}
+
+.rd-qty--size {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    flex: 0 0 auto;
+}
+
+.rd-qty--size form {
+    display: inline-flex;
+    margin: 0;
+}
+
+.rd-qty__side,
+.rd-qty__icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    height: 50px;
+    padding: 0;
+    border: 0;
+    border-radius: 35px;
+    background: #b0ff8e;
+    color: #1a1b20;
+    font-size: 22px;
+    line-height: 1;
+    cursor: pointer;
+}
+
+.rd-qty--size .rd-qty__side,
+.rd-qty--size .rd-qty__icon {
+    width: 36px;
+    height: 36px;
+    border-radius: 18px;
+    font-size: 18px;
+}
+
+.rd-qty__side:disabled {
+    opacity: 0.35;
+    cursor: default;
+}
+
+.rd-qty__icon,
+.rd-qty .rd-cart-btn {
+    position: relative;
+}
+
+.rd-qty__n {
+    position: absolute;
+    top: 0;
+    right: 12px;
+    transform: translateY(-50%);
+    box-sizing: border-box;
+    min-width: 18px;
+    height: 18px;
+    padding: 0 4px;
+    border-radius: 9px;
+    background: #1a1b20;
+    color: #fff;
+    font-size: 11px;
+    line-height: 1;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    pointer-events: none;
+}
+
+.rd-qty--size .rd-qty__n {
+    top: -4px;
+    right: -4px;
+    transform: none;
+    min-width: 16px;
+    height: 16px;
+    padding: 0;
+}
+
+.rd-qty__n:empty {
+    display: none;
+}
+
+/* растения и цветы: широкая подпись, боковые +/− только прячутся, чтобы ряд не прыгал */
+.rd-qty[data-cart-mode="plant"] {
+    display: grid;
+    grid-template-columns: 44px minmax(0, 269px) 44px;
+    column-gap: 8px;
+    align-items: center;
+    width: auto;
+}
+
+.rd-qty[data-cart-mode="plant"] form {
+    margin: 0;
+    min-width: 0;
+}
+
+.rd-qty[data-cart-mode="plant"] .rd-qty__hand {
+    display: none;
+}
+
+.rd-qty .rd-cart-btn {
+    width: 100%;
+    line-height: 1;
+}
+
+.rd-qty[data-cart-mode="plant"]:not(.is-in) .rd-qty__side {
+    visibility: hidden;
+    pointer-events: none;
+}
+
+.rd-qty .rd-cart-btn:disabled,
+.rd-qty .rd-cart-btn:disabled:hover {
+    background: #bdbdbd;
+    color: #1a1b20;
+    cursor: default;
+}
+
+@media (max-width: 640px) {
+    .rd-qty[data-cart-mode="plant"] {
+        display: inline-flex;
+        gap: 6px;
+        width: auto;
+    }
+
+    .rd-qty[data-cart-mode="plant"] form {
+        display: inline-flex;
+    }
+
+    .rd-qty[data-cart-mode="plant"] .rd-qty__wide {
+        display: none;
+    }
+
+    .rd-qty[data-cart-mode="plant"] .rd-qty__hand {
+        display: inline-flex;
+    }
+
+    .rd-qty[data-cart-mode="plant"] .rd-qty__side,
+    .rd-qty[data-cart-mode="plant"] .rd-qty__icon,
+    .rd-qty[data-cart-mode="plant"]:not(.is-in) .rd-qty__side {
+        width: 36px;
+        height: 36px;
+        border-radius: 18px;
+        font-size: 18px;
+        visibility: visible;
+        pointer-events: auto;
+    }
+
+    .rd-qty[data-cart-mode="plant"] .rd-qty__side:disabled {
+        pointer-events: none;
+    }
+
+    .rd-qty[data-cart-mode="plant"] .rd-qty__n {
+        top: -4px;
+        right: -4px;
+        transform: none;
+        min-width: 16px;
+        height: 16px;
+        padding: 0;
+    }
 }

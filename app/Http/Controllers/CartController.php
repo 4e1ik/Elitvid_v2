@@ -25,12 +25,16 @@ class CartController extends Controller
 
     public function add(AddToCartRequest $request)
     {
-        $this->cartService->add((int) $request->validated('product_id'));
+        $step = $this->cartService->add(
+            (int) $request->validated('product_id'),
+            (string) ($request->validated('size') ?? '')
+        );
 
         if ($request->expectsJson()) {
             return response()->json([
                 'success' => true,
                 'message' => 'Товар добавлен в корзину.',
+                ...$step,
             ]);
         }
 
@@ -39,11 +43,15 @@ class CartController extends Controller
 
     public function update(UpdateCartRequest $request, int $product)
     {
-        $this->cartService->changeQuantity($product, (int) $request->validated('quantity'));
+        $step = $this->cartService->changeQuantity(
+            $product,
+            (int) $request->validated('quantity'),
+            $request->exists('size') ? (string) $request->validated('size') : null
+        );
 
         // кнопки корзины на карточках и в списках шлют фоном и ждут короткий ответ (спека 039)
         if ($request->expectsJson()) {
-            return response()->json(['success' => true]);
+            return response()->json(['success' => true, ...$step]);
         }
 
         // карточка товара убирает товар и остаётся на месте; страница корзины возвращается к себе

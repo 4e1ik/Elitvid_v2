@@ -115,7 +115,7 @@
             </div>
         </section>
 
-        <section @class(['product', 'cart-page', 'cart-page--empty' => $lines === []])>
+        <section @class(['product', 'cart-page', 'cart-page--empty' => $lines === []]) data-cart-total="{{ collect($lines)->sum('quantity') }}">
             <h1>{{ $lines === [] ? 'Ваша корзина пуста' : 'Ваша корзина' }}</h1>
             <p class="cart-page__lead">Добавляйте товар и оставляйте заявку!</p>
 
@@ -141,13 +141,33 @@
                                 @if(!$line['available'])
                                     <p class="cart-page__note cart-page__note--bad">Уберите этот товар, чтобы отправить заявку.</p>
                                 @endif
-                                @if(!empty($line['size']))
-                                    <p class="rd-plant__size">{{ $line['size'] }}</p>
+                                <div class="cart-page__qty">
+                                    <form method="post" action="{{ route('cart.update', $line['product_id']) }}" data-cart-refresh="{{ route('cart.show') }}">
+                                        @csrf
+                                        <input type="hidden" name="quantity" value="{{ max(0, $line['quantity'] - 1) }}">
+                                        <input type="hidden" name="size" value="{{ $line['line_size'] }}">
+                                        <button class="rd-qty__side" type="submit" aria-label="Уменьшить количество">−</button>
+                                    </form>
+                                    <span>{{ $line['quantity'] }} шт.</span>
+                                    @if($line['available'])
+                                        <form method="post" action="{{ route('cart.add') }}" data-cart-refresh="{{ route('cart.show') }}">
+                                            @csrf
+                                            <input type="hidden" name="product_id" value="{{ $line['product_id'] }}">
+                                            <input type="hidden" name="size" value="{{ $line['line_size'] }}">
+                                            <button class="rd-qty__side" type="submit" aria-label="Увеличить количество">+</button>
+                                        </form>
+                                    @endif
+                                </div>
+                                @if(!empty($line['flower_size']))
+                                    <p class="rd-plant__size">{{ $line['flower_size'] }}</p>
                                 @endif
                                 @if(!empty($line['dimensions']))
                                     <x-elitvid.dimensions :sizes="$line['dimensions']" />
                                 @endif
-                                @if(!empty($line['variants']))
+                                @if(!empty($line['picked_size']) && empty($line['variant']))
+                                    <p class="rd-plant__size">{{ $line['picked_size'] }}</p>
+                                @endif
+                                @if(!empty($line['variant']))
                                     <table class="cart-page__variants">
                                         <thead>
                                             <tr>
@@ -157,23 +177,25 @@
                                             </tr>
                                         </thead>
                                         <tbody>
-                                            @foreach($line['variants'] as $variant)
-                                                <tr>
-                                                    @foreach($line['columns'] as $column)
-                                                        <td>{{ $variant[$column] ?? '' }}</td>
-                                                    @endforeach
-                                                </tr>
-                                            @endforeach
+                                            <tr>
+                                                @foreach($line['columns'] as $column)
+                                                    <td>{{ $line['variant'][$column] ?? '' }}</td>
+                                                @endforeach
+                                            </tr>
                                         </tbody>
                                     </table>
                                 @endif
                                 @if(!empty($line['article']))
                                     <p class="cart-page__article">{{ $line['article'] }}</p>
                                 @endif
+                                @if(!empty($line['price']))
+                                    <p class="rd-plant__price">{{ $line['price'] }}</p>
+                                @endif
                             </div>
                             <form class="cart-page__remove" method="post" action="{{ route('cart.update', $line['product_id']) }}" data-cart-refresh="{{ route('cart.show') }}">
                                 @csrf
                                 <input type="hidden" name="quantity" value="0">
+                                <input type="hidden" name="size" value="{{ $line['line_size'] }}">
                                 <button class="rd-btn rd-btn--ghost" type="submit">Удалить</button>
                             </form>
                         </li>
@@ -205,6 +227,11 @@
                     return;
                 }
                 consentError.innerHTML = '';
+                @if (app()->environment('local'))
+                    // TEMP local: форма уходит без reCAPTCHA. На проде этот блок не попадает в страницу.
+                    document.getElementById('order_form').submit();
+                    return;
+                @endif
                 try {
                     const token = await new Promise((resolve, reject) => {
                         recaptchaReady(async () => {

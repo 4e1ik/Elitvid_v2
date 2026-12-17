@@ -5,6 +5,51 @@ document.addEventListener("DOMContentLoaded", function () {
     var contactsToggle = document.querySelector(".rd-header__contacts-toggle");
     var form = document.querySelector(".rd-form");
 
+    function setCartCount(count) {
+        count = Number(count) || 0;
+        document.querySelectorAll("[data-cart-count]").forEach(function (badge) {
+            badge.textContent = String(count);
+            badge.hidden = count < 1;
+        });
+    }
+
+    var plantHand = window.matchMedia("(max-width: 640px)");
+
+    function applyQty(step, qty) {
+        qty = Number(qty) || 0;
+        var plant = step.getAttribute("data-cart-mode") === "plant";
+        var hand = plant && plantHand.matches;
+        step.setAttribute("data-qty", String(qty));
+        step.classList.toggle("is-in", qty > 0);
+        step.querySelectorAll("[data-qty-label]").forEach(function (el) {
+            var prefix = el.getAttribute("data-qty-prefix") || "";
+            el.textContent = qty > 0 ? prefix + qty : "";
+        });
+        var input = step.querySelector("[data-qty-input]");
+        if (input) {
+            input.value = String(Math.max(0, qty - 1));
+        }
+        step.querySelectorAll("[data-delta='-1']").forEach(function (btn) {
+            btn.disabled = qty < 1;
+        });
+        step.querySelectorAll(".rd-qty__side[data-delta='1']").forEach(function (btn) {
+            btn.disabled = plant && !hand && qty < 1;
+        });
+        var main = step.querySelector("[data-cart-main]");
+        if (main) {
+            main.disabled = !hand && qty > 0;
+        }
+    }
+
+    function syncPlantHands() {
+        document.querySelectorAll("[data-cart-step][data-cart-mode='plant']").forEach(function (step) {
+            applyQty(step, step.getAttribute("data-qty"));
+        });
+    }
+
+    syncPlantHands();
+    plantHand.addEventListener("change", syncPlantHands);
+
     if (burger && header) {
         var nav = header.querySelector(".rd-header__nav");
         var reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
@@ -271,6 +316,44 @@ document.addEventListener("DOMContentLoaded", function () {
         });
     });
 
+    // +/− и иконка корзины: сервер прибавляет или ставит количество и отдаёт новое число и общий счётчик.
+    document.addEventListener("submit", function (event) {
+        var submitted = event.target;
+        var step = submitted.closest && submitted.closest("[data-cart-step]");
+        if (!step || !window.fetch) {
+            return;
+        }
+        event.preventDefault();
+        if (step.getAttribute("aria-busy") === "true") {
+            return;
+        }
+        step.setAttribute("aria-busy", "true");
+        fetch(submitted.action, {
+            method: "POST",
+            body: new FormData(submitted),
+            headers: { "Accept": "application/json", "X-Requested-With": "XMLHttpRequest" },
+            credentials: "same-origin"
+        }).then(function (response) {
+            if (!response.ok) {
+                throw new Error(String(response.status));
+            }
+            return response.json();
+        }).then(function (data) {
+            step.removeAttribute("aria-busy");
+            var product = String(data.product_id);
+            var size = data.size || "";
+            document.querySelectorAll("[data-cart-step]").forEach(function (other) {
+                if (other.getAttribute("data-product") === product && (other.getAttribute("data-size") || "") === size) {
+                    applyQty(other, data.quantity);
+                }
+            });
+            setCartCount(data.count);
+        }).catch(function () {
+            step.removeAttribute("aria-busy");
+            HTMLFormElement.prototype.submit.call(submitted);
+        });
+    });
+
     // Страница корзины: «Удалить» и «Очистить корзину» уходят фоном, сервер отвечает переходом на корзину —
     // её свежий блок встаёт на место старого (пустая корзина, сообщения — как при загрузке). Спека 039.
     document.addEventListener("submit", function (event) {
@@ -304,6 +387,9 @@ document.addEventListener("DOMContentLoaded", function () {
                     return;
                 }
                 old.replaceWith(fresh);
+                if (fresh.hasAttribute("data-cart-total")) {
+                    setCartCount(fresh.getAttribute("data-cart-total"));
+                }
                 var next = fresh.querySelector(".cart-page__remove button, .cart-page__cta");
                 if (next) {
                     next.focus();

@@ -10,6 +10,7 @@ class Flower extends Model
     protected $fillable = [
         'product_id',
         'size',
+        'price',
         'flower_group_id',
     ];
 

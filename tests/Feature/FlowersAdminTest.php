@@ -58,6 +58,7 @@ class FlowersAdminTest extends TestCase
         $this->assertSame('flower', $flower->product->product_type);
         $this->assertSame('CH07848416', $flower->product->article);
         $this->assertSame('высота 60 см', $flower->size);
+        $this->assertNull($flower->price);
         $this->assertSame('Гортензии', $flower->group->name);
         $this->assertCount(1, $flower->product->images);
         Storage::disk('public')->assertExists(str_replace('public/', '', $flower->product->images->first()->image));

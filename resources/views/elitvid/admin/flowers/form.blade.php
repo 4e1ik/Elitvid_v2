@@ -49,6 +49,13 @@
                                 @error('size')<div class="text-danger">{{ $message }}</div>@enderror
                             </div>
                             <div class="form-group">
+                                <label for="price">Цена (необязательно)</label>
+                                <input class="form-control" type="text" id="price" name="price" maxlength="100"
+                                       placeholder="например, от 1 200 BYN"
+                                       value="{{ old('price', $flower?->price) }}">
+                                @error('price')<div class="text-danger">{{ $message }}</div>@enderror
+                            </div>
+                            <div class="form-group">
                                 <label for="article">Артикул</label>
                                 <input class="form-control" type="text" id="article" name="article" maxlength="50"
                                        value="{{ old('article', $flower?->product->article) }}">

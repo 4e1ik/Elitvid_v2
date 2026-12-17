@@ -5,6 +5,7 @@ namespace App\Providers;
 use App\Models\StaticPage;
 use App\Repositories\PageContentRepository;
 use App\Repositories\StaticPageRepository;
+use App\Services\CartService;
 use Illuminate\Support\ServiceProvider;
 
 class ViewServiceProvider extends ServiceProvider
@@ -22,6 +23,10 @@ class ViewServiceProvider extends ServiceProvider
      */
     public function boot(): void
     {
+        view()->composer('components.elitvid.header', function ($view) {
+            $view->with('cartCount', app(CartService::class)->count());
+        });
+
         view()->composer('layouts.elitvid.elitvid', function ($view) {
             $data = $view->getData();
             $view->with([

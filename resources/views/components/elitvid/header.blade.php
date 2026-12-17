@@ -26,7 +26,10 @@
             </li>
         </ul>
         <div class="rd-header__actions">
-            <a class="rd-btn rd-btn--ghost js-cart-link" href="{{ route('cart.show') }}">Корзина</a>
+            <a class="rd-btn rd-btn--ghost js-cart-link" href="{{ route('cart.show') }}">
+                Корзина
+                <span class="rd-cart-count" data-cart-count @if ($cartCount < 1) hidden @endif>{{ $cartCount }}</span>
+            </a>
             <button class="rd-btn rd-btn--light open_popup_application" type="button">Оставить заявку</button>
         </div>
         </div>

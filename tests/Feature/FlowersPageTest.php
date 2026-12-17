@@ -34,10 +34,20 @@ class FlowersPageTest extends TestCase
             ->assertOk()
             ->assertSee('Коллекция цветов')
             ->assertSeeInOrder(['Гортензия', '60 см', 'CH0001'])
-            ->assertSee('Добавить в корзину')
+            ->assertSee('В корзину')
             ->assertDontSee('Скрытая роза')
             ->assertDontSee('Скачать каталог')
             ->assertDontSee('rd-pagination');
+    }
+
+    public function test_price_is_shown_only_when_filled(): void
+    {
+        $priced = $this->flower('Пион');
+        $priced->flower->update(['price' => 'от 90 BYN']);
+        $this->flower('Ромашка без цены');
+
+        $html = $this->get(route('flowers'))->assertSee('от 90 BYN')->getContent();
+        $this->assertSame(1, substr_count($html, 'от 90 BYN'));
     }
 
     public function test_empty_size_and_article_are_not_shown(): void
@@ -105,7 +115,9 @@ class FlowersPageTest extends TestCase
             ->post(route('cart.add'), ['product_id' => $flower->id])
             ->assertRedirect(route('flowers'));
 
-        $this->get(route('flowers'))->assertSee('Удалить из корзины');
+        $flowers = $this->get(route('flowers'));
+        $flowers->assertDontSee(' · 1', false);
+        $this->assertMatchesRegularExpression('/class="rd-qty__n"[^>]*>\s*1\s*</', $flowers->getContent());
 
         $this->get(route('cart.show'))
             ->assertSeeInOrder(['Подсолнух', '60 см', 'CH0001']);

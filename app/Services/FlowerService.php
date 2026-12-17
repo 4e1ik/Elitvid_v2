@@ -23,7 +23,7 @@ class FlowerService
         $page = $this->flowers->activeGroupsPage(10);
         foreach ($page->items() as $group) {
             foreach ($group->flowers as $flower) {
-                $flower->product->setAttribute('in_cart', $this->cartService->has($flower->product->id));
+                $flower->product->setAttribute('cart_qty', $this->cartService->quantity($flower->product->id));
             }
         }
 

@@ -100,6 +100,7 @@ class PotController
             $static_images_arr = $this->staticImagesRepository->getStaticImagesForPage(page: 'pot_product_page');
             $canonicalUrl = route('show_pot_product', ['collection' => $collection, 'slug' => $product->slug]);
             $inCart = $this->cartService->has($product->id);
+            $cartSizes = $this->cartService->quantities($product->id);
 
             return WebResponse::success(view('elitvid.site.pots.pot_product_page',
                 compact('product',
@@ -110,7 +111,8 @@ class PotController
                     'canonicalUrl',
                     'static_pages',
                     'collection',
-                    'inCart'
+                    'inCart',
+                    'cartSizes'
                 )));
         } catch (\Exception $e) {
             return WebResponse::error($e);

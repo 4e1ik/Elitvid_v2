@@ -12,6 +12,7 @@ class Plant extends Model
         'length',
         'width',
         'height',
+        'price',
     ];
 
     /**

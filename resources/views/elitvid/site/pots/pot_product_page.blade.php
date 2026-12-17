@@ -162,6 +162,9 @@
                                         {{ filled($variant['price'] ?? null) ? 'от ' . $variant['price'] : '' }}
                                     </p>
                                 </div>
+                                @if (filled($variant['size'] ?? null))
+                                    <x-elitvid.cart-qty mode="size" :product="$product->id" :size="$variant['size']" :qty="$cartSizes[$variant['size']] ?? 0" />
+                                @endif
                             </div>
                         @endforeach
                     </div>
@@ -170,7 +173,7 @@
                     </div>
                 </div>
             </div>
-            <x-elitvid.cart-buttons :product="$product" :in-cart="$inCart" />
+            <x-elitvid.cart-buttons :product="$product" :in-cart="$inCart" legacy-request :show-cart="false" />
 
         </section>
         <section class="offered_products">

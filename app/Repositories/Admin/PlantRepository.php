@@ -53,10 +53,10 @@ class PlantRepository
     }
 
     /**
-     * @return array<string, int|null>
+     * @return array<string, int|string|null>
      */
     private function plantFields(PlantData $data): array
     {
-        return ['length' => $data->length, 'width' => $data->width, 'height' => $data->height];
+        return ['length' => $data->length, 'width' => $data->width, 'height' => $data->height, 'price' => $data->price];
     }
 }

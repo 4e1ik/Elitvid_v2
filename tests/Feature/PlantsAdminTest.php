@@ -55,6 +55,7 @@ class PlantsAdminTest extends TestCase
         $this->assertSame('plant', $plant->product->product_type);
         $this->assertSame('CH07848416', $plant->product->article);
         $this->assertSame([95, 110, 135], [$plant->length, $plant->width, $plant->height]);
+        $this->assertNull($plant->price);
         $this->assertCount(1, $plant->product->images);
         Storage::disk('public')->assertExists(str_replace('public/', '', $plant->product->images->first()->image));
 

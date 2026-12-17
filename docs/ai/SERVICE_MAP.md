@@ -128,12 +128,12 @@
 |---|---|
 | Маршруты | `GET /cart`, `POST /cart/items`, `POST /cart/items/{product}`, `POST /cart/clear`, `POST /cart/order` |
 | Контроллер | `app/Http/Controllers/CartController.php` |
-| Логика | `app/Services/CartService.php` (`lines()`: фото, артикул, варианты `data`, видимые колонки), хранение в сессии — `app/Repositories/CartRepository.php`, товары — `app/Repositories/ProductRepository.php` (`forCart()`) |
+| Логика | `app/Services/CartService.php` (спека 043: сессия `id → {размер: штуки}`, `lines()` — только выбранный размер, `count()` — все штуки), хранение — `app/Repositories/CartRepository.php`, товары — `app/Repositories/ProductRepository.php` (`forCart()`) |
 | Страница | `resources/views/elitvid/site/cart.blade.php`, стили `.cart-page*` в `redesign.css` (спека 016) |
 | Проверка | `AddToCartRequest`, `UpdateCartRequest`, `PlaceOrderRequest` |
 | Запись | `app/Repositories/OrderRepository.php`, `app/Models/Order.php`, `app/Models/OrderItem.php` (`article` — артикул на момент заявки) |
 | Кнопки на карточке | `resources/views/components/elitvid/cart-buttons.blade.php` |
-| Без перезагрузки (039) | `components/elitvid/cart-toggle.blade.php` — обе формы товара (`data-cart-product`, `data-cart-action`), лишняя `hidden`; `redesign.js` шлёт фоном с `Accept: application/json` (`cart.add`, `cart.update` отвечают JSON), переключает формы товара; не 2xx / нет сети — обычная отправка. Используется в `cart-buttons`, `flowers`, `plants`. Страница корзины: формы «Удалить» и «Очистить» с `data-cart-refresh` — `redesign.js` шлёт фоном, сервер отвечает переходом на `/cart`, блок `section.cart-page` подменяется свежим; если впервые появилось окно заказа — полная загрузка |
+| Без перезагрузки (039) | Урны: `cart-toggle` — обе формы (`data-cart-product`), лишняя `hidden`. Кашпо, скамейки, растения, цветы (043): `cart-qty` (`data-cart-step`), JSON `{quantity, count}`. `redesign.js` шлёт фоном; не 2xx / нет сети — обычная отправка. Страница корзины: «Удалить» и «Очистить» с `data-cart-refresh`, блок `section.cart-page` подменяется, счётчик шапки берётся из `data-cart-total` |
 | Админка | `app/Http/Controllers/Admin/OrderController.php`, `app/Services/Admin/OrderService.php` (`/admin/orders`, `/admin/orders/export`) |
 
 ## Админка и пользователи

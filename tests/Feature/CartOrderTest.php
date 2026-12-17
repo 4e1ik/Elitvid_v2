@@ -4,6 +4,7 @@ namespace Tests\Feature;
 
 use App\Mail\OrderMail;
 use App\Models\Order;
+use App\Models\Pot;
 use App\Models\Product;
 use App\Models\User;
 use App\Services\CartService;
@@ -50,7 +51,7 @@ class CartOrderTest extends TestCase
         $this->assertDatabaseHas('order_items', [
             'product_id' => $cube->id,
             'product_name' => 'CUBE',
-            'quantity' => 1,
+            'quantity' => 2,
         ]);
         $this->assertDatabaseHas('order_items', [
             'product_id' => $kolonna->id,
@@ -106,15 +107,23 @@ class CartOrderTest extends TestCase
             ->assertSessionHas('cart', []);
     }
 
-    public function test_adding_twice_keeps_one_line_without_quantity(): void
+    public function test_adding_a_size_twice_keeps_only_that_size(): void
     {
         $cube = Product::create(['name' => 'CUBE', 'slug' => 'cube', 'product_type' => 'pot', 'active' => true]);
+        Pot::create(['product_id' => $cube->id, 'material' => 'полистоун', 'collection' => 'square', 'data' => [
+            ['size' => '40x40x40', 'weight' => '14 кг', 'price' => '1'],
+            ['size' => '50x50x50', 'weight' => '22 кг', 'price' => '2'],
+        ]]);
 
-        $this->post(route('cart.add'), ['product_id' => $cube->id]);
-        $this->post(route('cart.add'), ['product_id' => $cube->id])
-            ->assertSessionHas('cart', [$cube->id => 1]);
+        $this->post(route('cart.add'), ['product_id' => $cube->id, 'size' => '40x40x40']);
+        $this->postJson(route('cart.add'), ['product_id' => $cube->id, 'size' => '40x40x40'])
+            ->assertOk()
+            ->assertJsonPath('quantity', 2)
+            ->assertJsonPath('count', 2)
+            ->assertSessionHas('cart', [$cube->id => ['40x40x40' => 2]]);
 
-        $this->assertTrue(app(CartService::class)->has($cube->id));
+        $this->post(route('cart.update', $cube), ['quantity' => 0, 'size' => '40x40x40'])
+            ->assertSessionHas('cart', []);
     }
 
     private function placeOrder(): TestResponse
@@ -147,8 +156,10 @@ class CartOrderTest extends TestCase
             $html = $mail->render();
 
             return $mail->hasTo('el_vid@mail.ru')
+                && str_contains($html, '<li>')
                 && str_contains($html, 'CUBE')
                 && str_contains($html, 'KOLONNA')
+                && str_contains($html, 'шт.')
                 && str_contains($html, '—');
         });
         $this->assertFalse(Order::firstOrFail()->mail_failed);

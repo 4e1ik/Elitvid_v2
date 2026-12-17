@@ -23,7 +23,7 @@ class OrderMail extends Mailable
     public function content(): Content
     {
         return new Content(
-            markdown: 'mail.order_mail',
+            view: 'mail.order_mail',
         );
     }
 }

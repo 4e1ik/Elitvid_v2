@@ -12,6 +12,7 @@ final readonly class PlantData
         public ?int $length,
         public ?int $width,
         public ?int $height,
+        public ?string $price,
         public bool $active,
         public ?UploadedFile $image,
     ) {}

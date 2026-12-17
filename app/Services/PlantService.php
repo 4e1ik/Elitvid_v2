@@ -22,7 +22,7 @@ class PlantService
     {
         $page = $this->plants->activePage(10);
         foreach ($page->items() as $product) {
-            $product->setAttribute('in_cart', $this->cartService->has($product->id));
+            $product->setAttribute('cart_qty', $this->cartService->quantity($product->id));
         }
 
         return $page;

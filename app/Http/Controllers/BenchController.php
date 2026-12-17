@@ -149,6 +149,7 @@ class BenchController
             $static_images_arr = $this->staticImagesRepository->getStaticImagesForPage(page: 'bench_product_page');
             $canonicalUrl = route('show_bench_product', ['collection' => $collection, 'slug' => $product->slug]);
             $inCart = $this->cartService->has($product->id);
+            $cartSizes = $this->cartService->quantities($product->id);
 
             return WebResponse::success(view('elitvid.site.benches.bench_product_page',
                 compact('product',
@@ -159,7 +160,8 @@ class BenchController
                     'canonicalUrl',
                     'static_pages',
                     'collection',
-                    'inCart'
+                    'inCart',
+                    'cartSizes'
                 )));
         } catch (\Exception $e) {
             return WebResponse::error($e);

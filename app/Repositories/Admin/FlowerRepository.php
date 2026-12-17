@@ -24,7 +24,7 @@ class FlowerRepository
     {
         return DB::transaction(function () use ($data, $slug) {
             $product = Product::query()->create($this->productFields($data) + ['product_type' => 'flower', 'slug' => $slug]);
-            $product->flower()->create(['size' => $data->size, 'flower_group_id' => $data->groupId]);
+            $product->flower()->create(['size' => $data->size, 'price' => $data->price, 'flower_group_id' => $data->groupId]);
 
             return $product;
         });
@@ -33,7 +33,7 @@ class FlowerRepository
     public function update(Flower $flower, FlowerData $data): Product
     {
         return DB::transaction(function () use ($flower, $data) {
-            $flower->update(['size' => $data->size, 'flower_group_id' => $data->groupId]);
+            $flower->update(['size' => $data->size, 'price' => $data->price, 'flower_group_id' => $data->groupId]);
             $flower->product->update($this->productFields($data));
 
             return $flower->product;

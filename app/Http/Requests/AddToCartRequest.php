@@ -24,6 +24,7 @@ class AddToCartRequest extends FormRequest
                         ->whereNull('deleted_at');
                 }),
             ],
+            'size' => ['nullable', 'string', 'max:255'],
         ];
     }
 

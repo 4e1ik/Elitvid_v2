@@ -77,8 +77,13 @@ class CartWithoutReloadTest extends TestCase
 
         $this->post(route('cart.add'), ['product_id' => $plant->id]);
 
-        $this->assertSame(['remove:shown' => 1, 'add:hidden' => 1], $this->forms($this->get(route('plants'))->getContent(), $plant->id));
-        $this->assertSame(['remove:hidden' => 1, 'add:shown' => 1], $this->forms($this->get(route('flowers'))->getContent(), $flower->id));
+        $plants = $this->get(route('plants'))->assertOk()->getContent();
+        $flowers = $this->get(route('flowers'))->assertOk()->getContent();
+
+        $this->assertMatchesRegularExpression('/data-product="'.$plant->id.'"\s+data-size=""\s+data-qty="1"/', $plants);
+        $this->assertMatchesRegularExpression('/data-cart-count[^>]*>\s*1\s*</', $plants);
+        $this->assertMatchesRegularExpression('/data-product="'.$flower->id.'"\s+data-size=""\s+data-qty="0"/', $flowers);
+        $this->assertStringContainsString('В корзину', $flowers);
     }
 
     public function test_cart_page_forms_refresh_in_place(): void
@@ -86,7 +91,7 @@ class CartWithoutReloadTest extends TestCase
         $urn = $this->urn();
 
         $html = $this->withSession(['cart' => [$urn->id => 1]])->get(route('cart.show'))->getContent();
-        $this->assertSame(2, substr_count($html, 'data-cart-refresh="'.route('cart.show').'"')); // «Удалить» и «Очистить корзину»
+        $this->assertSame(4, substr_count($html, 'data-cart-refresh="'.route('cart.show').'"')); // «−», «+», «Удалить» и «Очистить корзину»
         $this->assertStringNotContainsString('data-cart-product', $html);
     }
 }
