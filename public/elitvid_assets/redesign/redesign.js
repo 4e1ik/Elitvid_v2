@@ -204,7 +204,7 @@ document.addEventListener("DOMContentLoaded", function () {
             var img = variant.querySelector("img");
             popupImg.src = img.currentSrc || img.src;
             popupImg.alt = img.alt;
-            var parts = [variant.querySelector(".rd-plant__info")].concat(Array.prototype.slice.call(variant.querySelectorAll(".rd-plant__cart")));
+            var parts = [variant.querySelector(".rd-plant__info"), variant.querySelector(".rd-plant__buy")].filter(Boolean);
             popupBody.replaceChildren.apply(popupBody, parts.map(function (part) { return part.cloneNode(true); }));
             popupArrows.forEach(function (arrow) { arrow.hidden = variants(current).length < 2; });
         };

@@ -2496,9 +2496,38 @@ main .offered_products--urns .offered_product_slider .swiper-slide .direction__l
     overflow-wrap: anywhere;
 }
 
-/* цена растения и цветка — под артикулом; пустая строка остаётся, чтобы карточка не прыгала */
-.rd-page .rd-section .rd-plant__price,
-.rd-page .rd-flower-popup .rd-plant__price,
+/* цена над зелёной кнопкой, по её правому краю; боковые +/− в сетке не сдвигают цену */
+.rd-plant__buy {
+    display: grid;
+    flex: 0 0 auto;
+    grid-template-columns: 44px minmax(0, 269px) 44px;
+    column-gap: 8px;
+    justify-content: end;
+    row-gap: 12px;
+    margin: 0 25px 0 auto;
+}
+
+.rd-plant__buy .rd-plant__price {
+    grid-column: 2;
+    justify-self: end;
+}
+
+.rd-plant__buy .rd-plant__cart {
+    grid-column: 1 / -1;
+    margin: 0;
+}
+
+.rd-page .rd-section .rd-plant__buy .rd-plant__price,
+.rd-page .rd-flower-popup .rd-plant__buy .rd-plant__price {
+    margin: 0;
+    font-family: "Montserrat-SemiBold", sans-serif;
+    font-size: 28px;
+    font-weight: 700;
+    line-height: 1.1;
+    text-align: right;
+    overflow-wrap: anywhere;
+}
+
 .cart-page .rd-plant__price {
     margin: 0;
     font-family: "Montserrat-SemiBold", sans-serif;
@@ -2799,7 +2828,7 @@ span.rd-pagination__arrow {
     font-weight: 600;
 }
 
-.rd-flower .rd-plant__cart {
+.rd-flower .rd-plant__buy {
     margin-bottom: 26px;
 }
 
@@ -2949,7 +2978,7 @@ span.rd-pagination__arrow {
         flex-basis: calc(100% - 180px);
     }
 
-    .rd-flower .rd-plant__cart {
+    .rd-flower .rd-plant__buy {
         margin-bottom: 15px;
     }
 }
@@ -2959,15 +2988,36 @@ span.rd-pagination__arrow {
         width: 100%;
     }
 
-    .rd-plant__cart.rd-qty {
-        width: auto;
-        margin-right: 0;
-        margin-left: auto;
+    .rd-plant__buy {
+        display: flex;
+        flex-direction: row;
+        align-items: center;
+        justify-content: space-between;
+        width: 100%;
+        margin: 0;
     }
 
-    .rd-flower .rd-plant__cart.rd-qty {
-        align-self: flex-start;
-        margin-left: 0;
+    .rd-plant__buy .rd-plant__price {
+        grid-column: auto;
+        justify-self: auto;
+        font-size: 18px;
+        text-align: left;
+    }
+
+    .rd-plant__cart.rd-qty,
+    .rd-plant__buy .rd-plant__cart.rd-qty {
+        width: auto;
+        margin: 0;
+        align-self: center;
+    }
+
+    .rd-flower .rd-plant__buy {
+        flex-direction: row-reverse;
+        align-self: stretch;
+    }
+
+    .rd-flower .rd-plant__buy .rd-plant__price {
+        text-align: right;
     }
 
     .rd-flower__variant {
@@ -3016,6 +3066,13 @@ span.rd-pagination__arrow {
 
     .rd-flower-popup__panel {
         padding: 16px 4px 20px;
+    }
+
+    .rd-flower-popup .rd-plant__buy {
+        flex-direction: row-reverse;
+        align-self: stretch;
+        width: 100%;
+        margin: 0;
     }
 
     .rd-flower-popup .rd-plant__cart.rd-qty {
