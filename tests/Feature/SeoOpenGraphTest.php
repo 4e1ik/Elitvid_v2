@@ -86,7 +86,10 @@ class SeoOpenGraphTest extends TestCase
     {
         $this->urn('TITAN', 'titan');
         $html = $this->get(route('show_urn_product', ['slug' => 'titan']))->getContent();
-        $this->assertSame(asset('storage/images/titan.webp'), $this->og($html, 'image'));
+        $this->assertSame(
+            asset('storage/images/titan.webp').'?v='.Storage::disk('public')->lastModified('images/titan.webp'),
+            $this->og($html, 'image')
+        );
     }
 
     public function test_static_page_and_blog_post_use_their_photo(): void

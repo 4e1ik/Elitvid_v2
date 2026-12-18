@@ -35,10 +35,17 @@ class Image extends Model
         return filled($this->image) && Storage::disk('public')->exists(str_replace('public/', '', $this->image));
     }
 
-    // Адрес фото на сайте; файла на сервере нет — заглушка
+    // Адрес фото на сайте; файла на сервере нет — заглушка.
+    // nginx держит /storage 97 дней, а путь при замене файла тот же, поэтому в адресе дата файла.
     public function url(): string
     {
-        return $this->fileExists() ? asset('storage/'.str_replace('public/', '', $this->image)) : asset(self::PLACEHOLDER);
+        if (! $this->fileExists()) {
+            return asset(self::PLACEHOLDER);
+        }
+
+        $path = str_replace('public/', '', $this->image);
+
+        return asset('storage/'.$path).'?v='.Storage::disk('public')->lastModified($path);
     }
 
     /**

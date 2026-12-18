@@ -33,7 +33,7 @@ class PageHeaderFromAdminTest extends TestCase
         $this->get(route('pots'))->assertOk()
             ->assertSee('<h1>Кашпо<br>тест</h1>', false)
             ->assertSee('Подзаголовок из админки')
-            ->assertSee("--rd-hero-photo: url('".asset('storage/images/pots-hero-new.webp')."')", false)
+            ->assertSee("--rd-hero-photo: url('".asset('storage/images/pots-hero-new.webp').'?v='.Storage::disk('public')->lastModified('images/pots-hero-new.webp')."')", false)
             ->assertDontSee('<h1>Вазоны и кашпо</h1>', false);
     }
 
@@ -85,7 +85,7 @@ class PageHeaderFromAdminTest extends TestCase
 
         $this->get(route('decorations'))->assertOk()
             ->assertSee('<h1>Декор из админки</h1>', false)
-            ->assertSee('src="'.asset('storage/images/decor-new.webp').'"', false)
+            ->assertSee('src="'.asset('storage/images/decor-new.webp').'?v='.Storage::disk('public')->lastModified('images/decor-new.webp').'"', false)
             ->assertDontSee('imgs/decorations.webp', false);
     }
 
