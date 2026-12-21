@@ -17,7 +17,7 @@
     {{--    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css"/>--}}
     @stack('swiper')
     <link rel="stylesheet" href="{{asset('/elitvid_assets/newDesign/newDesign/style.css')}}?v=1.10">
-    <link rel="stylesheet" href="{{asset('/elitvid_assets/redesign/redesign.css')}}?v=3.75">
+    <link rel="stylesheet" href="{{asset('/elitvid_assets/redesign/redesign.css')}}?v=3.76">
 
     {{--<script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>--}}
     {{--<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>--}}
@@ -25,7 +25,7 @@
     <script defer src="{{asset('/elitvid_assets/newDesign/newDesign/js/jquery-migrate-1.4.1.min.js')}}"></script>
     <script defer src="{{asset('/elitvid_assets/newDesign/newDesign/js/popupSubmitApplication.js')}}?v=1.2"></script>
     {{--<script defer src="{{asset('/elitvid_assets/newDesign/newDesign/js/popupRequestCall.js')}}"></script>--}}
-    <script defer src="{{asset('/elitvid_assets/newDesign/newDesign/js/imageUpdater.js')}}?v=2"></script>
+    <script defer src="{{asset('/elitvid_assets/newDesign/newDesign/js/imageUpdater.js')}}?v=3"></script>
     <script defer src="{{asset('/elitvid_assets/newDesign/newDesign/js/test.js')}}"></script>
     <script defer src="{{asset('/elitvid_assets/redesign/redesign.js')}}?v=1.13"></script>
 

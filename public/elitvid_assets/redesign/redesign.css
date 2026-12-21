@@ -754,6 +754,38 @@
     text-transform: uppercase;
 }
 
+/* образец цвета при наведении показывает увеличенную копию, как фактура */
+.images_colors__images .image_color {
+    position: relative;
+}
+
+.images_colors__images .color_popup__image {
+    display: none;
+    position: absolute;
+    left: 50%;
+    bottom: calc(100% + 0.4em);
+    transform: translateX(-50%);
+    z-index: 3;
+    pointer-events: none;
+    border-radius: 5px;
+    box-shadow: 0 0 0 1px #fff;
+}
+
+/* длиннее правил «все img в ряду цветов», иначе копия остаётся 2.25em */
+body main .product .product__content .product_content__images .content_images__colors .images_colors__images img.color_popup__image {
+    width: 7.5em;
+    max-width: none;
+    height: auto;
+}
+
+.images_colors__images .image_color:hover .color_popup__image {
+    display: block;
+}
+
+.content_images__colors .images_colors__images .image_color::after {
+    bottom: calc(7.5em + 2.25em + 0.8em);
+}
+
 .rd-page .rd-section .rd-form-row p {
     margin: 0;
     font-size: 14px;

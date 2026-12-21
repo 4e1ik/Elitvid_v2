@@ -22,6 +22,13 @@ document.addEventListener('DOMContentLoaded', () => {
     });
 
     colors.forEach(div => {
+        const source = div.querySelector('img');
+        if (source) {
+            const copy = source.cloneNode();
+            copy.classList.add('color_popup__image');
+            copy.alt = '';
+            div.appendChild(copy);
+        }
         div.addEventListener('click', () => {
             currentColor = div.getAttribute('data-color'); // Получаем значение картинки цвета
             updateImage(currentColor, currentTexture); // Вызываем функцию и передаем туда значения текстуры и цвета
