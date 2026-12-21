@@ -784,6 +784,7 @@ body main .product .product__content .product_content__images .content_images__c
 .content_images__colors .images_colors__images .image_color::after {
     left: calc(50% - 2.5em);
     bottom: calc(5em + 2.25em + 0.8em);
+    white-space: nowrap;
 }
 
 .rd-page .rd-section .rd-form-row p {
