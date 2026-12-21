@@ -422,12 +422,14 @@
 
 .rd-footer__catalog {
     display: grid;
-    grid-template-columns: 206px 1fr;
-    gap: 13px 0;
+    /* не 206px: правой колонке оставалось 154px, «Ротонды и колоннады» переносилась и строка «Скамьи» становилась на линию выше */
+    grid-template-columns: max-content minmax(0, 1fr);
+    gap: 13px 28px;
 }
 
 .rd-footer__catalog a {
     justify-self: start; /* подчёркивание по ширине слова, а не колонки */
+    align-self: start;
 }
 
 .rd-page {
@@ -745,6 +747,11 @@
     font-size: 18px;
     font-weight: 600;
     text-transform: none;
+}
+
+/* на кашпо «Круглые» и «Квадратные и прямоугольные» — капсом; у скамеек названия коллекций остаются как есть */
+.rd-page .rd-forms:not(.rd-forms--side) .rd-form-row h3 {
+    text-transform: uppercase;
 }
 
 .rd-page .rd-section .rd-form-row p {
