@@ -61,6 +61,10 @@
                                 @endif
                                 <input type="file" id="image" name="image" accept="image/jpeg,image/png,image/webp" @unless($plant) required @endunless>
                                 <small class="text-muted">jpeg, png или webp, до 10 МБ</small>
+                                <div class="alert" style="margin-top: 10px; margin-bottom: 0; padding: 10px; font-size: 13px; background-color: #ff9800; color: #fff; border-color: #ff9800;">
+                                    <span class="fa fa-info-circle"></span>
+                                    <strong>Рекомендуемый размер:</strong> 1280x1920 пикселей
+                                </div>
                                 @error('image')<div class="text-danger">{{ $message }}</div>@enderror
                             </div>
                             <div class="form-group">

@@ -143,6 +143,10 @@
                     <div class="panel">
                         <div class="panel-body">
                             <h3>Галерея изображений</h3>
+                            <div class="alert" style="margin-bottom: 15px; padding: 10px; font-size: 13px; background-color: #ff9800; color: #fff; border-color: #ff9800;">
+                                <span class="fa fa-info-circle"></span>
+                                <strong>Рекомендуемый размер:</strong> 1180x575 пикселей
+                            </div>
                             <div class="form-check" style="margin-bottom: 20px;">
                                 <input class="form-check-input" type="checkbox" name="gallery_active" id="gallery_active" value="1" {{old('gallery_active', true) ? 'checked' : ''}}>
                                 <label class="form-check-label" for="gallery_active">

@@ -98,6 +98,10 @@
                     <div class="panel">
                         <div class="panel-body">
                             <h3>Добавить новую картинку{{ in_array($productType, ['pot', 'urn'], true) ? '' : '' }}</h3>
+                            <div class="alert" style="margin-bottom: 15px; padding: 10px; font-size: 13px; background-color: #ff9800; color: #fff; border-color: #ff9800;">
+                                <span class="fa fa-info-circle"></span>
+                                <strong>Рекомендуемый размер:</strong> 1200x900 пикселей
+                            </div>
                             <div class="col-md-12" style="margin-bottom: 20px;">
                                 <label style="display: flex; justify-content: center; align-items: center; padding: 20px; border: 2px dashed #ddd; border-radius: 5px; cursor: pointer; background: #fafafa;"
                                        for="images" class="dropzone dz-clickable">

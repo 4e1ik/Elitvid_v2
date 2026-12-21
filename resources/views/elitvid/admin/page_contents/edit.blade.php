@@ -333,6 +333,10 @@
                                     {{-- Добавление новых изображений --}}
                                     <div style="margin-top: 30px; padding-top: 20px; border-top: 2px solid #ddd;">
                                         <h4 style="margin-bottom: 15px;">Добавить новые изображения в галерею</h4>
+                                        <div class="alert" style="margin-bottom: 15px; padding: 10px; font-size: 13px; background-color: #ff9800; color: #fff; border-color: #ff9800;">
+                                            <span class="fa fa-info-circle"></span>
+                                            <strong>Рекомендуемый размер:</strong> 1180x575 пикселей
+                                        </div>
                                         <div class="form-group">
                                             <label style="display: flex; justify-content: center; align-items: center; padding: 20px; border: 2px dashed #ddd; border-radius: 5px; cursor: pointer; background: #fafafa;"
                                                    for="gallery_images" class="dropzone dz-clickable">
