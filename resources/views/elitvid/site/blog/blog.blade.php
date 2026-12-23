@@ -34,7 +34,7 @@
                 </div>
             </section>
             @if($category)
-                <section class="rd-section">{!! $category !!}</section>
+                <section class="rd-section editor-html">{!! $category !!}</section>
             @endif
         </div>
     </main>

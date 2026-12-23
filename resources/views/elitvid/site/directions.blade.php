@@ -20,7 +20,7 @@
             </section>
             @if($pageContent && $pageContent->category_description)
                 <section class="rd-section">
-                    <div class="text">{!! $pageContent->category_description !!}</div>
+                    <div class="text editor-html">{!! $pageContent->category_description !!}</div>
                 </section>
             @endif
         </div>
