@@ -291,7 +291,7 @@
             <x-elitvid.cart-buttons :product="$product" :in-cart="$inCart" legacy-request :show-cart="false" />
 
         </section>
-        <section class="offered_products">
+        <section class="offered_products offered_products--benches">
             <h2>Другие формы</h2>
             <div class="offered_product_slider">
                 <div style="height: 25em" class="offered_product__slider swiper">
