@@ -72,7 +72,7 @@
                 <x-elitvid.pagination :paginator="$groups" />
             </section>
             @if($pageContent && $pageContent->category_description)
-                <section class="rd-section rd-seo">{!! $pageContent->category_description !!}</section>
+                <section class="rd-section rd-seo editor-html">{!! $pageContent->category_description !!}</section>
             @endif
             @if(isset($pageContent->gallery) && $pageContent->gallery->active && $pageContent->gallery->images->isNotEmpty())
                 <x-elitvid.works title="Примеры работ" :images="$pageContent->gallery->images" />

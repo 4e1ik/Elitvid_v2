@@ -632,14 +632,87 @@
     background-size: 100% 100%, max(100%, 1440px) auto;
 }
 
-/* текст страницы «Сборные клумбы»: в кадре 32px, интерлиньяж 40px, обычный регистр */
+/* Текст из TinyMCE: обычный вид редактора, инлайн-стили HTML не перекрываем (спека 046). */
+.editor-html {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen, Ubuntu, Cantarell, "Open Sans", "Helvetica Neue", sans-serif;
+    font-size: 16px;
+    font-weight: 400;
+    line-height: 1.4;
+    text-transform: none;
+}
+
+.rd-page .rd-section.editor-html p,
+.rd-page .rd-section.editor-html li,
+.editor-html p,
+.editor-html li {
+    max-width: none;
+    font-family: inherit;
+    font-size: inherit;
+    font-weight: inherit;
+    line-height: inherit;
+    text-transform: none;
+}
+
+.rd-page .rd-section.editor-html h1,
+.rd-page .rd-section.editor-html h2,
+.rd-page .rd-section.editor-html h3,
+.rd-page .rd-section.editor-html h4,
+.rd-page .rd-section.editor-html h5,
+.rd-page .rd-section.editor-html h6,
+.editor-html h1,
+.editor-html h2,
+.editor-html h3,
+.editor-html h4,
+.editor-html h5,
+.editor-html h6 {
+    font-family: inherit;
+    font-weight: 700;
+    line-height: 1.4;
+    text-transform: none;
+}
+
+.rd-page .rd-section.editor-html h1, .editor-html h1 { font-size: 2em; }
+.rd-page .rd-section.editor-html h2, .editor-html h2 { font-size: 1.5em; }
+.rd-page .rd-section.editor-html h3, .editor-html h3 { font-size: 1.17em; }
+.rd-page .rd-section.editor-html h4, .editor-html h4 { font-size: 1em; }
+.rd-page .rd-section.editor-html h5, .editor-html h5 { font-size: 0.83em; }
+.rd-page .rd-section.editor-html h6, .editor-html h6 { font-size: 0.67em; }
+
+.editor-html strong,
+.editor-html b {
+    font-weight: 700;
+}
+
+.editor-html ul,
+.editor-html ol {
+    padding-left: 40px;
+}
+
+.editor-html ul { list-style: disc; }
+.editor-html ol { list-style: decimal; }
+.editor-html li { list-style: inherit; }
+
+.description .text.editor-html p,
+.description .text.editor-html li,
+.blog.editor-html p,
+.blog.editor-html li,
+.blog.editor-html h3 {
+    font-family: inherit;
+    font-size: inherit;
+    font-weight: inherit;
+    line-height: inherit;
+    text-transform: none;
+}
+
+.blog.editor-html h3 {
+    font-weight: 700;
+    font-size: 1.17em;
+}
+
 .rd-page .rd-text,
 .rd-page .rd-section.rd-text p,
 .rd-page .rd-text li {
     max-width: none;
-    font-family: "Montserrat-Regular", sans-serif;
-    font-size: 32px;
-    line-height: 40px;
 }
 
 .rd-page .rd-section.rd-text p {
@@ -649,21 +722,10 @@
 .rd-page .rd-text h2,
 .rd-page .rd-text h3 {
     margin: 0;
-    font-family: "Montserrat-Regular", sans-serif;
-    font-size: 32px;
-    font-weight: 400;
-    line-height: 40px;
-    text-transform: none;
 }
 
 .rd-page .rd-text ul {
     margin: 0 0 40px;
-    padding: 0;
-    list-style: none;
-}
-
-.rd-page .rd-text li::before {
-    content: "- ";
 }
 
 /* shortcut: у Verona нет кадра и экспорта фона — прежняя картинка коллекции с затемнением, до ответа заказчика (open-questions п. 17) */
@@ -912,30 +974,16 @@ body main .product .product__content .product_content__images .content_images__c
     text-transform: uppercase;
 }
 
-.rd-page .rd-seo {
-    font-family: "Montserrat-Light", sans-serif;
-    font-size: 20px;
-    line-height: 1.2;
-    text-transform: uppercase;
-}
-
 .rd-page .rd-seo h1,
 .rd-page .rd-seo h2,
 .rd-page .rd-seo h3 {
     margin: 32px 0 0;
-    font-family: "Montserrat-Medium", sans-serif;
-    font-size: 26px;
-    font-weight: 500;
-    line-height: 1.2;
 }
 
 .rd-page .rd-section.rd-seo p,
 .rd-page .rd-seo li {
     max-width: none;
     margin: 0;
-    font-family: "Montserrat-Light", sans-serif;
-    font-size: 20px;
-    line-height: 1.2;
 }
 
 .rd-page .rd-seo ul {
@@ -1723,15 +1771,6 @@ body main .product .product__content .product_content__images .content_images__c
     .rd-hero--plants .rd-hero__photo { background-image: url("images/plants-hero.webp"); }
     .rd-hero--flowers .rd-hero__photo { background-image: url("images/flowers-hero.webp"); }
 
-    .rd-page .rd-text,
-    .rd-page .rd-section.rd-text p,
-    .rd-page .rd-text li,
-    .rd-page .rd-text h2,
-    .rd-page .rd-text h3 {
-        font-size: 16px;
-        line-height: 22px;
-    }
-
     .rd-page .rd-section.rd-text p,
     .rd-page .rd-text ul {
         margin-bottom: 22px;
@@ -1814,18 +1853,6 @@ body main .product .product__content .product_content__images .content_images__c
         width: auto;
         height: 48px;
         margin: 0;
-    }
-
-    .rd-page .rd-seo,
-    .rd-page .rd-section.rd-seo p,
-    .rd-page .rd-seo li {
-        font-size: 14px;
-    }
-
-    .rd-page .rd-seo h1,
-    .rd-page .rd-seo h2,
-    .rd-page .rd-seo h3 {
-        font-size: 18px;
     }
 
     .rd-hero--catalog .rd-hero__photo {

@@ -147,7 +147,7 @@
                     <div class="vertical-line-2--decor"></div>
                 </div>
             </section>
-            <section id="blog" class="blog">
+            <section id="blog" class="blog editor-html">
                 {!! $blog->content !!}
             </section>
         <section @if(!$prevPost) style="justify-content: flex-end" @endif class="navigation">

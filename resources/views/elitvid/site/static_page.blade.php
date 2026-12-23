@@ -41,7 +41,7 @@
         </section>
         @if($pageContent->content)
             <section class="description description-products">
-                <div class="text">
+                <div class="text editor-html">
                     {!! $pageContent->content !!}
                 </div>
             </section>
