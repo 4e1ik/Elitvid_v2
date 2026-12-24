@@ -151,10 +151,18 @@
                                     <p>{{ $variant['size'] ?? '' }}</p>
                                 </div>
                                 <div class="table_row__vertical-line"></div>
+                                @if ($showPotVolume)
+                                    <div class="table_row__volume">
+                                        <p>Литраж</p>
+                                        <p>{{ $variant['volume'] ?? '' }}</p>
+                                    </div>
+                                    <div class="table_row__vertical-line"></div>
+                                @endif
                                 <div class="table_row__weight">
                                     <p>Вес</p>
                                     <p class="thumbnail">{{ $variant['weight'] ?? '' }}</p>
                                 </div>
+                                <div class="table_row__vertical-line"></div>
                                 <div class="table_row__price">
                                     <p>Цена</p>
                                     <p class="thumbnail price">{{ filled($variant['price'] ?? null) ? 'от ' . $variant['price'] : '' }}</p>

@@ -27,27 +27,6 @@
   font-style: normal;
   font-display: swap;
 }
-@font-face {
-  font-family: "Montserrat-Regular";
-  src: url("./fonts/Montserrat-SemiBold.woff2") format("woff2");
-  font-weight: 700;
-  font-style: normal;
-  font-display: swap;
-}
-@font-face {
-  font-family: "Montserrat-Medium";
-  src: url("./fonts/Montserrat-SemiBold.woff2") format("woff2");
-  font-weight: 700;
-  font-style: normal;
-  font-display: swap;
-}
-@font-face {
-  font-family: "Montserrat-SemiBold";
-  src: url("./fonts/Montserrat-SemiBold.woff2") format("woff2");
-  font-weight: 700;
-  font-style: normal;
-  font-display: swap;
-}
 .grecaptcha-badge {
   visibility: hidden;
 }
@@ -1232,6 +1211,9 @@ main .product .product__content .product_content__table .table__row {
 }
 main .product .product__content .product_content__table .table__row .table_row__size {
   width: 6em;
+}
+main .product .product__content .product_content__table .table__row .table_row__volume {
+  width: 4.5em;
 }
 main .product .product__content .product_content__table .table__row .table_row__weight {
   width: 5em;

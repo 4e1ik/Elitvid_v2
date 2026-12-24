@@ -52,7 +52,7 @@ class EditorPageTypographyTest extends TestCase
     public function test_layout_busts_css_cache(): void
     {
         $html = $this->get('/')->assertOk()->getContent();
-        $this->assertStringContainsString('redesign/redesign.css?v=3.83', $html);
+        $this->assertStringContainsString('redesign/redesign.css?v=3.84', $html);
     }
 
     public function test_catalog_static_and_blog_mark_editor_html_and_keep_saved_markup(): void

@@ -60,6 +60,9 @@
                                                                     @if(isset($variant['size']))
                                                                         <span>Размер: <strong>{{$variant['size']}}</strong></span><br>
                                                                     @endif
+                                                                    @if(($variant['volume'] ?? '') !== '')
+                                                                        <span>Литраж: <strong>{{$variant['volume']}}</strong></span><br>
+                                                                    @endif
                                                                     @if(isset($variant['weight']))
                                                                         <span>Вес: <strong>{{$variant['weight']}}</strong></span><br>
                                                                     @endif

@@ -172,7 +172,7 @@
                                         <thead>
                                             <tr>
                                                 @foreach($line['columns'] as $column)
-                                                    <th scope="col">{{ ['size' => 'Размер', 'weight' => 'Вес', 'price' => 'Стоимость'][$column] }}</th>
+                                                    <th scope="col">{{ ['size' => 'Размер', 'volume' => 'Литраж', 'weight' => 'Вес', 'price' => 'Стоимость'][$column] }}</th>
                                                 @endforeach
                                             </tr>
                                         </thead>

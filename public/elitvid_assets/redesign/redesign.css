@@ -3404,8 +3404,8 @@ body main .product .product__content .product_content__table .content_table__tab
 body main .product .product__content .product_content__table .table__row:has(.rd-qty--size),
 body main .product .product__content .product_content__table .content_table__table .table__row:has(.rd-qty--size) {
     display: grid;
-    /* 1000x1000x1000 = 7.1em, 1000кг = 3em, «от 10 000,00 BYN» = 7.5em; кнопки 7.6em */
-    grid-template-columns: 7.4em 1px 3.3em 7.6em 7.6em;
+    /* размер | вес | цена | кнопки; литраж добавляет колонку 4.2em */
+    grid-template-columns: 7.4em 1px 3.3em 1px 7.6em 7.6em;
     column-gap: 1.1em;
     align-items: center;
     justify-content: stretch;
@@ -3414,14 +3414,21 @@ body main .product .product__content .product_content__table .content_table__tab
 }
 
 body main .product .product__content .product_content__table .table__row:has(.rd-qty--size) .table_row__size,
+body main .product .product__content .product_content__table .table__row:has(.rd-qty--size) .table_row__volume,
 body main .product .product__content .product_content__table .table__row:has(.rd-qty--size) .table_row__weight,
 body main .product .product__content .product_content__table .table__row:has(.rd-qty--size) .table_row__price,
 body main .product .product__content .product_content__table .content_table__table .table__row:has(.rd-qty--size) .table_row__size,
+body main .product .product__content .product_content__table .content_table__table .table__row:has(.rd-qty--size) .table_row__volume,
 body main .product .product__content .product_content__table .content_table__table .table__row:has(.rd-qty--size) .table_row__weight,
 body main .product .product__content .product_content__table .content_table__table .table__row:has(.rd-qty--size) .table_row__price {
     width: auto;
     max-width: 100%;
     min-width: 0;
+}
+
+body main .product .product__content .product_content__table .table__row:has(.rd-qty--size):has(.table_row__volume),
+body main .product .product__content .product_content__table .content_table__table .table__row:has(.rd-qty--size):has(.table_row__volume) {
+    grid-template-columns: 7.4em 1px 4.2em 1px 4.6em 1px 7.6em 7.6em;
 }
 
 /* на узком экране кнопки не уезжают за край: они под размером, весом и ценой */
@@ -3431,10 +3438,10 @@ body main .product .product__content .product_content__table .content_table__tab
     }
 
     body main .product .product__content .product_content__table .content_table__table .table__row:has(.rd-qty--size) {
-        grid-template-columns: minmax(0, 1.15fr) 1px minmax(0, 0.75fr) minmax(0, 1.4fr);
+        grid-template-columns: minmax(0, 1.15fr) 1px minmax(0, 0.75fr) 1px minmax(0, 1.4fr);
         grid-template-areas:
-            "size line weight price"
-            "cart cart cart cart";
+            "size line weight line2 price"
+            "cart cart cart cart cart";
         column-gap: 0.55em;
         row-gap: 0.7em;
         width: 100%;
@@ -3451,12 +3458,35 @@ body main .product .product__content .product_content__table .content_table__tab
         align-self: stretch;
     }
 
+    body main .product .product__content .product_content__table .content_table__table .table__row:has(.rd-qty--size) .table_row__vertical-line + .table_row__weight + .table_row__vertical-line {
+        grid-area: line2;
+    }
+
     body main .product .product__content .product_content__table .content_table__table .table__row:has(.rd-qty--size) .table_row__weight {
         grid-area: weight;
     }
 
     body main .product .product__content .product_content__table .content_table__table .table__row:has(.rd-qty--size) .table_row__price {
         grid-area: price;
+    }
+
+    body main .product .product__content .product_content__table .content_table__table .table__row:has(.rd-qty--size):has(.table_row__volume) {
+        grid-template-columns: minmax(0, 1.15fr) 1px minmax(0, 0.85fr) 1px minmax(0, 0.8fr) 1px minmax(0, 1.35fr);
+        grid-template-areas:
+            "size line volume line2 weight line3 price"
+            "cart cart cart cart cart cart cart";
+    }
+
+    body main .product .product__content .product_content__table .content_table__table .table__row:has(.rd-qty--size):has(.table_row__volume) .table_row__volume {
+        grid-area: volume;
+    }
+
+    body main .product .product__content .product_content__table .content_table__table .table__row:has(.rd-qty--size):has(.table_row__volume) .table_row__volume + .table_row__vertical-line {
+        grid-area: line2;
+    }
+
+    body main .product .product__content .product_content__table .content_table__table .table__row:has(.rd-qty--size):has(.table_row__volume) .table_row__weight + .table_row__vertical-line {
+        grid-area: line3;
     }
 
     body main .product .product__content .product_content__table .content_table__table .table__row:has(.rd-qty--size) .rd-qty--size {
@@ -3496,10 +3526,10 @@ body main .product .product__content .product_content__table .content_table__tab
 
 .rd-qty--size .rd-qty__side,
 .rd-qty--size .rd-qty__icon {
-    width: 36px;
-    height: 36px;
-    border-radius: 18px;
-    font-size: 18px;
+    width: 28px;
+    height: 28px;
+    border-radius: 14px;
+    font-size: 16px;
 }
 
 .rd-qty__side:disabled {

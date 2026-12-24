@@ -101,6 +101,13 @@ class PotController
             $canonicalUrl = route('show_pot_product', ['collection' => $collection, 'slug' => $product->slug]);
             $inCart = $this->cartService->has($product->id);
             $cartSizes = $this->cartService->quantities($product->id);
+            $showPotVolume = false;
+            foreach ($product->pot->data ?? [] as $variant) {
+                if (($variant['volume'] ?? '') !== '') {
+                    $showPotVolume = true;
+                    break;
+                }
+            }
 
             return WebResponse::success(view('elitvid.site.pots.pot_product_page',
                 compact('product',
@@ -112,7 +119,8 @@ class PotController
                     'static_pages',
                     'collection',
                     'inCart',
-                    'cartSizes'
+                    'cartSizes',
+                    'showPotVolume'
                 )));
         } catch (\Exception $e) {
             return WebResponse::error($e);

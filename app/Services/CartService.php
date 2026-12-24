@@ -299,8 +299,10 @@ class CartService
                 default => null,
             },
             'columns' => array_values(array_filter(
-                ['size', 'weight', 'price'],
-                fn ($key) => $variant && filled($variant[$key] ?? null)
+                $type === 'pot' ? ['size', 'volume', 'weight', 'price'] : ['size', 'weight', 'price'],
+                fn ($key) => $variant && ($key === 'volume'
+                    ? (($variant['volume'] ?? '') !== '')
+                    : filled($variant[$key] ?? null))
             )),
         ];
     }
@@ -313,6 +315,10 @@ class CartService
             $label .= ', '.$line['picked_size'];
         } elseif (! empty($line['flower_size'])) {
             $label .= ', '.$line['flower_size'];
+        }
+
+        if (($line['variant']['volume'] ?? '') !== '') {
+            $label .= ', '.$line['variant']['volume'];
         }
 
         if (! empty($line['dimensions'])) {

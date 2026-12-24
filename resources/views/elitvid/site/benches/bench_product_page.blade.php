@@ -223,6 +223,7 @@
                                         <p>Вес</p>
                                         <p class="thumbnail">{{ $variant['weight'] ?? '' }}</p>
                                     </div>
+                                    <div class="table_row__vertical-line"></div>
                                     <div class="table_row__price">
                                         <p>Цена</p>
                                         <p class="thumbnail price">{{ filled($variant['price'] ?? null) ? 'от ' . $variant['price'] : '' }}</p>

@@ -31,9 +31,12 @@
                 <h3 style="margin-bottom: 20px;">Варианты товара</h3>
 
                 @php
-                    $oldData = old('data', $product->{$productType}->data ?? [['size' => '', 'weight' => '', 'price' => '']]);
+                    $emptyVariant = $productType === 'pot'
+                        ? ['size' => '', 'volume' => '', 'weight' => '', 'price' => '']
+                        : ['size' => '', 'weight' => '', 'price' => ''];
+                    $oldData = old('data', $product->{$productType}->data ?? [$emptyVariant]);
                     if (empty($oldData) || !is_array($oldData)) {
-                        $oldData = [['size' => '', 'weight' => '', 'price' => '']];
+                        $oldData = [$emptyVariant];
                     }
                 @endphp
 
@@ -42,6 +45,9 @@
                         <thead>
                             <tr>
                                 <th>Размер</th>
+                                @if($productType === 'pot')
+                                <th>Литраж</th>
+                                @endif
                                 <th>Вес</th>
                                 <th>Цена</th>
                                 <th style="width: 80px; text-align: center;">Действия</th>
@@ -61,6 +67,19 @@
                                         </div>
                                         @enderror
                                     </td>
+                                    @if($productType === 'pot')
+                                    <td>
+                                        <input class="form-control {{$errors->has('data.'.$index.'.volume') ? 'danger' : ''}}"
+                                               type="text"
+                                               name="data[{{$index}}][volume]"
+                                               value="{{ old('data.'.$index.'.volume', $variant['volume'] ?? '') }}">
+                                        @error('data.'.$index.'.volume')
+                                        <div class="text-danger" style="font-size: 11px; margin-top: 4px;">
+                                            {{$message}}
+                                        </div>
+                                        @enderror
+                                    </td>
+                                    @endif
                                     <td>
                                         <input class="form-control {{$errors->has('data.'.$index.'.weight') ? 'danger' : ''}}"
                                                type="text"

@@ -24,6 +24,7 @@ class ProductService
                 $data['slug'] = $this->slugGenerateHelper->slug($data['name']);
             }
 
+            $data = $this->withoutForeignVolume($data);
             $product = Product::create($data);
 
             $data['product_id'] = $product->id;
@@ -61,6 +62,8 @@ class ProductService
                 $data['slug'] = $this->slugGenerateHelper->slug($data['name']);
             }
 
+            $data['product_type'] = $data['product_type'] ?? $product->product_type;
+            $data = $this->withoutForeignVolume($data);
             $product->update($data);
 
             $productType = $data['product_type'] ?? $product->product_type ?? ($product->pot ? 'pot' : ($product->bench ? 'bench' : null));
@@ -120,6 +123,25 @@ class ProductService
 
             return $product;
         });
+    }
+
+    /**
+     * @param  array<string, mixed>  $data
+     * @return array<string, mixed>
+     */
+    private function withoutForeignVolume(array $data): array
+    {
+        if (($data['product_type'] ?? null) === 'pot' || empty($data['data']) || ! is_array($data['data'])) {
+            return $data;
+        }
+
+        foreach ($data['data'] as $index => $variant) {
+            if (is_array($variant)) {
+                unset($data['data'][$index]['volume']);
+            }
+        }
+
+        return $data;
     }
 
     public function destroy(Product $product): bool
